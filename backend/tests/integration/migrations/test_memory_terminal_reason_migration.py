@@ -7,7 +7,7 @@ from app.ai.generation_contracts import (
     OutputLimit,
 )
 from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobExecutionIdentity
-from tests.integration.migrations.migration_db import DisposableDatabase
+from tests.integration.migrations.migration_db import HEAD_REVISION, DisposableDatabase
 from tests.integration.migrations.test_generation_recovery_storage_migration import (
     JOB_ID,
     _seed_legacy_job,
@@ -65,6 +65,7 @@ async def test_018_adds_reason_without_backfilling_legacy_exhaustion() -> None:
         assert await database.fetch_one(
             "SELECT state, terminal_reason FROM memory_jobs WHERE id=:id", {"id": JOB_ID}
         ) == ("exhausted", None)
+        await database.upgrade(HEAD_REVISION)
         await database.require_model_schema()
 
 

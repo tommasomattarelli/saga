@@ -12,6 +12,7 @@ from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_document import MemorySummary
 from app.models.memory_fact import MemoryFact
+from app.models.turn import Turn
 from tests.integration.memory.batch_input_support import payload, recorded_turn
 from tests.integration.memory.job_support import outputs_for
 from tests.integration.memory.storage_support import HistoryFixture
@@ -64,7 +65,17 @@ def _facts_payload(npc_name: str, source_turn: str) -> str:
                     "temporal_references": [],
                     "importance": {"level": "ordinary", "reason": "A commitment with a location."},
                 },
-            ]
+            ],
+            "relations": [
+                {
+                    "src": {"type": "npc", "name": npc_name},
+                    "dst": {"type": "player", "name": "player"},
+                    "kind": "companion",
+                    "stance": 40,
+                    "label": "Trusted with the charter",
+                    "source_turns": [source_turn],
+                }
+            ],
         }
     )
 
@@ -131,7 +142,6 @@ async def _published_facts(
     _, claim, generations, item, _ = await _claimed_job(
         f,
         turns=tuple(turns),
-        manifest_hash=source.source_hash(),
         raw_by_role={
             "summary": json.dumps(
                 {
@@ -143,8 +153,23 @@ async def _published_facts(
             "facts": _facts_payload(npc_name, source_turn),
         },
     )
+    head = await f.session.get(Turn, item.source_head_turn_id)
+    assert head is not None
+    head = await f.turn(head)
+    head = await f.turn(head)
+    f.campaign.active_head_turn_id = head.id
+    await f.session.commit()
+
     assert await publish_job(f.session, claim, outputs_for(generations))
     await f.session.commit()
+    campaign = await f.session.get(Campaign, f.campaign.id)
+    assert campaign is not None
+    edges = campaign.world_state.get("relations", [])
+    assert any(
+        edge["src"] == {"type": "npc", "id": _npc_id(source, npc_name)}
+        and edge["dst"] == {"type": "player", "id": None}
+        for edge in edges
+    )
     assert (
         await f.session.scalar(
             select(func.count())

@@ -7,8 +7,7 @@ import pytest
 from sqlalchemy import select, text
 
 from app.ai.credentials import resolve_generation
-from app.memory.batch_input import load_batch_input
-from app.memory.batch_source_contracts import BatchInput, BatchTurnSource
+from app.memory.batch_input import load_batch_input, load_turn_input
 from app.memory.job_claims import JobClaim, claim_job
 from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import JobOutput, publish_job
@@ -39,7 +38,6 @@ async def _claimed_job(
     f: HistoryFixture,
     *,
     turns: tuple[Turn, ...] | None = None,
-    manifest_hash: str | None = None,
     raw_by_role: dict[str, str] | None = None,
     status_by_role: dict[str, str] | None = None,
 ) -> tuple[MemoryJob, JobClaim, tuple[MemoryGeneration, ...], MemoryBatch, MemoryState]:
@@ -47,25 +45,14 @@ async def _claimed_job(
         first = await f.turn()
         turns = (first, await f.turn(first))
     selected = turns
-    source = BatchInput(
-        turns=tuple(
-            BatchTurnSource(
-                reference=f"t{index}",
-                turn_id=turn.id,
-                player_action=turn.player_action,
-                narration=turn.narration,
-                operations=None,
-            )
-            for index, turn in enumerate(selected, start=1)
-        )
-    )
+    source = await load_turn_input(f.session, f.campaign.id, tuple(turn.id for turn in selected))
     item = MemoryBatch(
         id=uuid4(),
         campaign_id=f.campaign.id,
         policy_id=f.policy.id,
         previous_batch_id=None,
         source_head_turn_id=selected[-1].id,
-        manifest_hash=manifest_hash or source.source_hash(),
+        manifest_hash=source.source_hash(),
     )
     f.session.add(item)
     await f.session.flush()

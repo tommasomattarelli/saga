@@ -2,6 +2,7 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
 
+from app.memory.world_state import CURRENT_SCHEMA_VERSION
 from app.models.campaign import Campaign
 
 
@@ -82,6 +83,7 @@ async def test_reading_a_campaign_migrates_the_world_state(auth_client, db_sessi
     result = await db_session.execute(select(Campaign).where(Campaign.id == campaign_id))
     campaign = result.scalar_one()
     stale = dict(campaign.world_state)
+    authored_relations = stale["relations"]
     stale["meta"] = {**stale["meta"], "schema_version": 7}
     stale["npcs"] = {
         npc_id: {k: v for k, v in npc.items() if k not in {"hp", "max_hp", "defense"}}
@@ -92,5 +94,7 @@ async def test_reading_a_campaign_migrates_the_world_state(auth_client, db_sessi
 
     served = (await auth_client.get(f"/api/campaigns/{campaign_id}")).json()["world_state"]
 
-    assert served["meta"]["schema_version"] == 8
+    assert served["meta"]["schema_version"] == CURRENT_SCHEMA_VERSION
+    assert served["relations"] == authored_relations
+    assert "the-hollow" in served["factions"]
     assert all(npc["max_hp"] > 0 for npc in served["npcs"].values())
