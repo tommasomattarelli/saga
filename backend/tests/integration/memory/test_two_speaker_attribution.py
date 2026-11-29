@@ -12,6 +12,7 @@ from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_document import MemorySummary
 from app.models.memory_fact import MemoryFact
+from app.models.turn import Turn
 from tests.integration.memory.batch_input_support import payload, recorded_turn
 from tests.integration.memory.job_support import outputs_for
 from tests.integration.memory.storage_support import HistoryFixture
@@ -141,7 +142,6 @@ async def _published_facts(
     _, claim, generations, item, _ = await _claimed_job(
         f,
         turns=tuple(turns),
-        manifest_hash=source.source_hash(),
         raw_by_role={
             "summary": json.dumps(
                 {
@@ -153,6 +153,13 @@ async def _published_facts(
             "facts": _facts_payload(npc_name, source_turn),
         },
     )
+    head = await f.session.get(Turn, item.source_head_turn_id)
+    assert head is not None
+    head = await f.turn(head)
+    head = await f.turn(head)
+    f.campaign.active_head_turn_id = head.id
+    await f.session.commit()
+
     assert await publish_job(f.session, claim, outputs_for(generations))
     await f.session.commit()
     campaign = await f.session.get(Campaign, f.campaign.id)

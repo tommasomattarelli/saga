@@ -30,7 +30,7 @@ from app.models.base import Base
 
 BACKEND_DIR = Path(__file__).resolve().parents[3]
 REPO_ROOT = BACKEND_DIR.parent
-HEAD_REVISION = "020_generated_search_vector"
+HEAD_REVISION = "021_turn_game_minutes"
 _HEAD_SCHEMA_SNAPSHOT: SchemaSnapshot | None = None
 TEST_DATABASE_URL = make_url(
     os.getenv(
