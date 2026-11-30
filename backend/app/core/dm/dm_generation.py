@@ -23,6 +23,7 @@ from app.ai.generation_execution_ledger import (
     GenerationLedger,
     GenerationRecoveryPolicy,
 )
+from app.ai.prefix_style import apply_prefix_style
 from app.ai.response_contracts import ResponseContract, parse_json_document
 from app.ai.response_validation import (
     DiagnosticCode,
@@ -79,9 +80,10 @@ def build_dm_generation_request(
         ).encode()
     ).hexdigest()
     declarations = generation_tool_declarations(allowed_tools, taxonomy)
+    wire_system, wire_messages = apply_prefix_style(system_prompt, messages)
     return GenerationRequest.create(
-        system_prompt,
-        messages,
+        wire_system,
+        wire_messages,
         contract=DM_NARRATIVE_CONTRACT,
         provider=config.provider,
         model=config.model,

@@ -9,6 +9,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.prefix_style import visible_turn_ids
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, campaign_prompt_context
 from app.memory.document_contracts import GlobalPayload
 from app.memory.history import history_path
@@ -110,7 +111,10 @@ async def capture_turn_context(db: AsyncSession, campaign: Campaign) -> TurnCont
     ordered_summaries = [
         summaries[batch_id] for batch_id in intermediate_ids if batch_id in summaries
     ]
-    raw_set = set(raw_ids)
+    visible_ids = visible_turn_ids(
+        ancestry_ids, raw_ids, compacted=bool(intermediate_ids or global_summary)
+    )
+    raw_set = set(visible_ids)
     history: list[HistoryMessage] = []
     for turn in turns:
         if turn.id not in raw_set:

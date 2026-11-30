@@ -41,6 +41,9 @@ context:
     max_chars_per_step: 40000 # hard cap on raw reasoning text retained per step
   correction:
     echo_semantic_only: true # retry echoes text + tool calls; the full raw stays in provenance
+  prefix:
+    compaction_style: true # dynamic blocks ride the tail; history changes only at compaction
+    recent_turns: 8 # hard cap on raw turns kept before and after a compaction boundary
 
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #

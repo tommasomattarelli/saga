@@ -4,10 +4,10 @@ import json
 from dataclasses import dataclass
 
 from app.ai.generation_contracts import GenerationRequest
+from app.ai.prompt_prefix import split_at_instructions
 from app.config_loader import load_saga_config
 
 _EXPLICIT_CACHE_PREFIXES = ("anthropic/", "alibaba/")
-_INSTRUCTIONS_END = "</instructions>"
 _BREAKPOINTS_PER_REQUEST = 1
 
 
@@ -40,18 +40,17 @@ def apply_cache_control(
         return system_prompt
     if request.provider != "openrouter" or not request.model.startswith(_EXPLICIT_CACHE_PREFIXES):
         return system_prompt
-    split = system_prompt.find(_INSTRUCTIONS_END)
-    if split < 0:
+    parts = split_at_instructions(system_prompt)
+    if parts is None:
         return system_prompt
-    split += len(_INSTRUCTIONS_END)
-    prefix_chars = split + len(json.dumps(request.tool_declarations))
-    if prefix_chars // 4 < config.min_prefix_tokens:
+    static, dynamic = parts
+    if (len(static) + len(json.dumps(request.tool_declarations))) // 4 < config.min_prefix_tokens:
         return system_prompt
-    return [
-        {
-            "type": "text",
-            "text": system_prompt[:split],
-            "cache_control": {"type": "ephemeral"},
-        },
-        {"type": "text", "text": system_prompt[split:]},
-    ]
+    marked: dict[str, object] = {
+        "type": "text",
+        "text": static,
+        "cache_control": {"type": "ephemeral"},
+    }
+    if not dynamic:
+        return [marked]
+    return [marked, {"type": "text", "text": dynamic}]
