@@ -58,11 +58,13 @@ class LocalProvider(AIProvider):
         api_key: str | None = None,
         *,
         provider_kind: Literal["local", "openrouter"] = "local",
+        default_headers: dict[str, str] | None = None,
     ) -> None:
         self.provider_kind = provider_kind
         self.client = openai.AsyncOpenAI(
             base_url=base_url,
             api_key=api_key or "local",  # Many local servers accept any non-empty key
+            default_headers=default_headers,
         )
 
     async def send(self, request: GenerationRequest) -> RawGenerationReceipt:

@@ -45,6 +45,12 @@ context:
     compaction_style: true # dynamic blocks ride the tail; history changes only at compaction
     recent_turns: 8 # hard cap on raw turns kept before and after a compaction boundary
 
+# OpenRouter attribution — app identity on the public leaderboard
+openrouter:
+  app_referer: https://github.com/tommasomattarelli/saga
+  app_title: SAGA
+  app_visibility: hidden
+
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #
 # `allowed` is the single allowlist for generation and embeddings (all = every

@@ -19,6 +19,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 - [Memory & AI] Re-send per-step reasoning within a turn for model continuity, with per-step cap and eval capture.
 - [Memory & AI] Echo only semantic output on retry, keeping the full raw in provenance (#129).
 - [World & DM] Keep the frozen prompt prefix byte-identical until compaction by moving dynamic blocks to the tail.
+- [Memory & AI] Send configurable OpenRouter app attribution headers while leaving campaign session affinity intact.
 
 ### Internal
 

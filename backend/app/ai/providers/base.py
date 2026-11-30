@@ -137,12 +137,19 @@ def get_provider(
             )
         elif name == "openrouter":
             from app.ai.providers.local import LocalProvider
+            from app.ai.router import get_openrouter_attribution
             from app.config import settings
 
+            attribution = get_openrouter_attribution()
             _providers[cache_key] = LocalProvider(
                 base_url="https://openrouter.ai/api/v1",
                 api_key=api_key or settings.openrouter_api_key,
                 provider_kind="openrouter",
+                default_headers={
+                    "HTTP-Referer": attribution.referer,
+                    "X-OpenRouter-Title": attribution.title,
+                    "X-OpenRouter-App-Visibility": attribution.visibility,
+                },
             )
         else:
             raise ValueError(f"Unknown AI provider: {name}")

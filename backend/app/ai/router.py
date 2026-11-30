@@ -22,6 +22,22 @@ if TYPE_CHECKING:
 PROVIDER_NAMES = ("openai", "openrouter", "google", "local")
 
 
+@dataclass(frozen=True)
+class OpenRouterAttribution:
+    referer: str
+    title: str
+    visibility: str
+
+
+def get_openrouter_attribution() -> OpenRouterAttribution:
+    section = load_saga_config().get("openrouter", {})
+    return OpenRouterAttribution(
+        referer=str(section.get("app_referer", "https://github.com/tommasomattarelli/saga")),
+        title=str(section.get("app_title", "SAGA")),
+        visibility=str(section.get("app_visibility", "hidden")),
+    )
+
+
 @dataclass
 class ModelConfig:
     """The provider/model pair a generation call runs on (ADR 0018 A1)."""
