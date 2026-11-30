@@ -22,6 +22,7 @@ from app.ai.generation_execution_ledger import (
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, render_dm_prompt
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import usage_scope
+from app.ai.reasoning import attach_reasoning
 from app.ai.router import get_generation_recovery_policy, get_user_generation
 from app.ai.sanitizer import detect_injection, sanitize_player_input
 from app.ai.session_affinity import campaign_session_affinity
@@ -247,6 +248,7 @@ async def dm_node(state: GameState, config: RunnableConfig) -> dict[str, Any]:
         ai_msg.additional_kwargs[TOOL_CALL_SIGNATURES_KEY] = signatures
     if receipt.text_signature is not None:
         ai_msg.additional_kwargs[TEXT_SIGNATURE_KEY] = receipt.text_signature
+    attach_reasoning(ai_msg, receipt)
 
     public_text, removed = clean_narration(
         text, state["step_count"], state["narration_segments"], state.get("npc_lines", [])

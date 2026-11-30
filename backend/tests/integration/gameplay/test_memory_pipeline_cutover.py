@@ -12,7 +12,7 @@ from app.models.memory_document import MemoryGlobalCheckpoint, MemoryState, Memo
 from app.models.memory_job import MemoryJob
 from app.models.source_embedding import SourceEmbedding
 from app.models.turn import Turn
-from tests.integration.typed_generation_support import send_from_legacy
+from tests.integration.typed_generation_support import full_prompt, send_from_legacy
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 
@@ -37,7 +37,7 @@ class PipelineProvider(AIProvider):
 
     async def generate_with_tools(self, system_prompt, messages, **kwargs):
         self.check()
-        self.dm_prompts.append(system_prompt)
+        self.dm_prompts.append(full_prompt({"system_prompt": system_prompt, "messages": messages}))
         return AgentResponse(text="The courier waits beside the gate.")
 
     async def send(self, request):

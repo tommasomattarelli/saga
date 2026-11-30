@@ -8,6 +8,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 async def test_actor_intention_requires_a_later_real_mechanical_tool(
@@ -40,7 +41,7 @@ async def test_actor_intention_requires_a_later_real_mechanical_tool(
     ):
         result = await _take_turn(auth_client, created["id"], "I threaten Lyra.")
     assert len(requests) == 3 and provider.generate.await_count == 1
-    assert "Prepares to strike" in requests[1]["messages"][-1]["content"]
+    assert "Prepares to strike" in full_prompt(requests[1])
     assert result["character_data"]["hp"]["current"] < created["character_data"]["hp"]["current"]
     assert result["tool_events"][0]["tool"] == "attack"
     assert "The strike lands." in result["narration"]

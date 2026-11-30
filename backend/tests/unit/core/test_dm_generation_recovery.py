@@ -130,7 +130,8 @@ async def test_invalid_tool_response_is_recorded_then_corrected(
     assert len(provider.requests) == 2
     assert result.sends[0].receipt is invalid
     assert result.sends[0].receipt.tool_calls[0].arguments == call.arguments
-    assert "original invalid tool response" in repr(provider.requests[1].messages)
+    assert call.name is not None
+    assert call.name in repr(provider.requests[1].messages)
 
 
 @pytest.mark.parametrize(

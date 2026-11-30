@@ -15,6 +15,7 @@ from app.models.campaign import Campaign
 from app.models.save import Save
 from app.security.auth import decode_token
 from tests.action_support import action_body
+from tests.integration.typed_generation_support import full_prompt
 
 pytestmark = pytest.mark.asyncio
 
@@ -187,7 +188,7 @@ async def test_a_real_turn_persists_one_record_per_id_and_drives_the_next_prompt
 
     await _take_turn(auth_client, campaign_id, "I wait for dawn")
 
-    prompt = captured[2]["system_prompt"]
+    prompt = full_prompt(captured[2])
     assert '<quest id="dragon_hunt">Slay the dragon.</quest>' in prompt
     assert "who_am_i" not in prompt
     assert "Who Am I?" not in prompt
@@ -232,7 +233,7 @@ async def test_manual_save_restore_replaces_the_registry_and_the_next_prompt(
 
     await _take_turn(auth_client, campaign_id, "I retrace my steps")
 
-    prompt = captured[2]["system_prompt"]
+    prompt = full_prompt(captured[2])
     assert '<quest id="who_am_i">' in prompt
     assert "later_quest" not in prompt
 
@@ -283,7 +284,7 @@ async def test_autosave_restore_removes_later_registry_changes(
 
     await _take_turn(auth_client, campaign_id)
 
-    prompt = captured[2]["system_prompt"]
+    prompt = full_prompt(captured[2])
     assert "First version." in prompt
     assert "Second version." not in prompt
 

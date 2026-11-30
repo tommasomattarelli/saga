@@ -9,6 +9,7 @@ from typing import Literal
 import openai
 import structlog
 
+from app.ai.cache_control import apply_cache_control
 from app.ai.exceptions import ContentPolicyError
 from app.ai.generation_attempt import generation_attempt_is_single
 from app.ai.generation_contracts import (
@@ -57,11 +58,13 @@ class LocalProvider(AIProvider):
         api_key: str | None = None,
         *,
         provider_kind: Literal["local", "openrouter"] = "local",
+        default_headers: dict[str, str] | None = None,
     ) -> None:
         self.provider_kind = provider_kind
         self.client = openai.AsyncOpenAI(
             base_url=base_url,
             api_key=api_key or "local",  # Many local servers accept any non-empty key
+            default_headers=default_headers,
         )
 
     async def send(self, request: GenerationRequest) -> RawGenerationReceipt:
@@ -78,12 +81,14 @@ class LocalProvider(AIProvider):
             )
             system_prompt += f"\n\nReturn a JSON value matching this schema:\n{canonical_schema}"
 
+        system_content = apply_cache_control(system_prompt, request)
+        messages: list[dict[str, object]] = [
+            {"role": "system", "content": system_content},
+            *strip_provider_metadata(request.messages),
+        ]
         kwargs: dict[str, object] = {
             "model": request.model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                *strip_provider_metadata(request.messages),
-            ],
+            "messages": messages,
             "max_tokens": request.output_limit.effective,
         }
         if request.format_mode is FormatMode.STRICT_NATIVE:
@@ -107,11 +112,19 @@ class LocalProvider(AIProvider):
         if self.provider_kind == "openrouter" and provider_enforced:
             kwargs["extra_body"] = {"provider": {"require_parameters": True}}
 
-        raw_response = await (
-            self.client.with_options(max_retries=0).chat.completions.with_raw_response.create(
-                **kwargs
-            )  # type: ignore[call-overload]
-        )
+        client = self.client.with_options(max_retries=0)
+        try:
+            raw_response = await client.chat.completions.with_raw_response.create(**kwargs)  # type: ignore[call-overload]
+        except openai.BadRequestError as exc:
+            if not isinstance(system_content, list) or "cache_control" not in str(exc):
+                raise
+            logger.info(
+                "cache_marker_omitted",
+                provider=self.provider_kind,
+                model=request.model,
+            )
+            messages[0] = {"role": "system", "content": system_prompt}
+            raw_response = await client.chat.completions.with_raw_response.create(**kwargs)  # type: ignore[call-overload]
         response = raw_response.parse()
         capture_usage(response, model=request.model)
         usage = extract_usage_metadata(response, model=request.model)

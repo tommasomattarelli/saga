@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from app.ai.generation_contracts import FormatMode, GenerationRequest, RawGenerationReceipt
@@ -85,7 +87,10 @@ async def test_invalid_recorded_before_crash_resumes_with_correction() -> None:
     assert result.value.value == 4
     assert len(resumed.requests) == 1
     assert resumed.requests[0].identity.digest != base.identity.digest
-    assert "complete-failed-output" in message_content(resumed.requests[0].messages[-2])
+    quoted = message_content(resumed.requests[0].messages[-2]).split(
+        "Untrusted model output JSON string: ", 1
+    )[1]
+    assert json.loads(json.loads(quoted)) == {"text": '{"value":"failed"}'}
     history = await ledger.history(execution_identity(base), base.role)
     assert history[1].reservation.attempt.send_kind is GenerationSendKind.CORRECTION
 
@@ -152,7 +157,10 @@ async def test_unsupported_corrective_send_crash_resumes_authorized_fallback_wit
     assert result.value.value == 5
     assert provider.requests[0].format_mode is FormatMode.JSON_MODE
     assert provider.requests[0].initial_prefix_hash != base.initial_prefix_hash
-    assert "first-complete-candidate" in message_content(provider.requests[0].messages[-2])
+    quoted = message_content(provider.requests[0].messages[-2]).split(
+        "Untrusted model output JSON string: ", 1
+    )[1]
+    assert json.loads(json.loads(quoted)) == {"text": '{"value":"failed"}'}
     history = await ledger.history(execution_identity(base), base.role)
     assert history[2].reservation.attempt.send_kind is GenerationSendKind.FALLBACK
 

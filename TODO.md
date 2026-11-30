@@ -11,7 +11,7 @@
 
 Ordine di ripresa concordato (2026-10-20), prima di nuove funzionalita':
 
-[ ] **analisi prompt e cache — blocchi fissi/variabili + reasoning retention (F13/F15)**: mappare istruzioni, tool, stato, summary globale, summary precedenti, recall, dialogo e conversazione per massimizzare il prefisso riutilizzabile; valutare ordine dei blocchi e sliding window/compattazione senza congelare il mondo o rendere obsoleti i dati; misurare costi e qualità prima di modificare la produzione. Il reasoning del provider arriva nella raw response ma `raw_response.parse()` lo scarta e la history non ha un campo dedicato: valutare di conservare **solo il reasoning dello step corrente, per la durata del turno**, poi buttarlo, con toggle in config per debug, così il modello vede perché ha prodotto l'output nello step precedente invece di ripartire da zero. Verificare prima come fanno gli harness (OpenCode e simili).
+[ ] **watchlist cache/reasoning (baseline 2026-11-30)**: cached token, costo e latenza con marker espliciti, e il confronto input con/senza replay del reasoning, restano `UNVERIFIED` — nessuna run live autorizzata. Trigger: se un confronto causale su OpenRouter non mostra hit aggiuntivi, disattivare `context.cache.enabled`; se `all_turns` alza i token input senza beneficio qualitativo, passare a `context.reasoning.context: current_turn`. Numeri e caveat in `scratch/context-cache-baseline/REPORT.md`; ogni run live richiede autorizzazione owner dedicata.
 
 GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimangono i dettagli del backlog esistente.
 
@@ -32,8 +32,6 @@ GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimang
 ## follow-up eval integrata ADR 0023 (2026-11-27)
 
 [ ] **playtest S5 / sessione reale**: ADR 0023 e' validata solo da eval offline e due run integrated-memory (r1b + r2-cap50); giocare una sessione vera per verificare che il grafo relazionale arrivi effettivamente nel prompt DM nei tre blocchi e che la resa resti leggibile con world state crescente. Le run live non catturano i prompt DM (turni con provider offline), ma esiste una cattura offline in `scratch/adr-0023-relational-graph/dm-prompts.jsonl` (66 prompt con tutti i blocchi): resta da verificare il rendering con memoria attiva in sessione reale.
-
-[ ] **retry di memoria in produzione: costo del reasoning rimbalzato**: verificare come si comporta il retry reale. Nell'unico output invalido dell'eval la richiesta di correzione rimbalza il payload provider completo (`inputs.jsonl` riga 31: `message.reasoning` + `reasoning_details[0].text`, 21.740 caratteri; ~18k token di input per la correzione contro ~3.5k per l'echo del raw): un retry puo' moltiplicare i token. Misurare sul provider reale e decidere se conservare solo l'output valido o anche il reasoning. Analisi lasciata qui, non implementata.
 
 [ ] **volume fatti e deadline producer (playtest ADR 0020, F8/F9)**: con R8/B4/K2 e `facts.max_per_batch=6` sono usciti 6 fatti su 4 turni, di cui micro-delta di trust (±1), primo incontro e branch snap atmosferico — troppo rumore per batch cosi' corti. Valutare B=8, o max=3-4, o combinazione B=6/max=4, misurando con l'eval. Inoltre il deadline condiviso `jobs.request_timeout_seconds` copre summary+facts nella stessa claim: con questo modello free summary 25s + facts 95s sforano, i facts finiscono `uncertain` e la pubblicazione atomica non avviene (summary #2 generato ma mai nel prompt). Misurare la latenza per ruolo; il valore di config e' stato alzato a 300s (lease 360s) per le nuove campagne, ma le campagne gia' avviate hanno policy congelata e restano a 120s.
 
@@ -61,6 +59,8 @@ GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimang
 
 ## avvertimenti operativi
 <!-- Cose che non stanno in nessun ADR e che ci si dimentica. -->
+[!] **`context.prefix.recent_turns` non limita la history prima della compaction**: con `compaction_style: true` i turni restano tutti finche' non arriva un summary (nessun turno viene perso senza riassunto). Se la memoria di produzione si ferma, la coda cresce senza limite e il prefisso si allunga — da tenere d'occhio con campagne molto lunghe.
+
 [!] **vulture**: e' euristico. Se un falso positivo blocca una PR (route FastAPI, fixture pytest, `relationship` SQLAlchemy, attributi dinamici) **NON abbassare la soglia** — aggiungere un file whitelist (equivalente di `knip.json`). NB: a `--min-confidence 80` NON ha intercettato `decrypt_api_key`, funzione pubblica mai chiamata (vedi #65) — la soglia lascia passare proprio il caso che sarebbe servito.
 
 ## follow-up fuori scope ADR 0020 (owner, 2026-11-12)

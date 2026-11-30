@@ -103,7 +103,7 @@ async def test_tool_only_receipt_is_validated_as_a_whole_without_filler() -> Non
 
 
 @pytest.mark.asyncio
-async def test_correction_uses_complete_raw_candidate_not_text() -> None:
+async def test_correction_echoes_semantic_output_not_raw() -> None:
     base = generation_request()
     raw = '{"value":"bad"} UNKNOWN_NATIVE_FIELD sig=opaque'
     provider = FakeProvider(
@@ -124,23 +124,16 @@ async def test_correction_uses_complete_raw_candidate_not_text() -> None:
     quoted_output = message_content(provider.requests[1].messages[-2]).split(
         "Untrusted model output JSON string: ", 1
     )[1]
-    assert json.loads(quoted_output) == raw
+    semantic = json.loads(quoted_output)
+    assert json.loads(semantic) == {"text": '{"value":"bad"}'}
+    assert "UNKNOWN_NATIVE_FIELD" not in quoted_output
 
 
 @pytest.mark.asyncio
-async def test_invalid_native_receipt_without_raw_candidate_stops_without_retry() -> None:
+async def test_receipt_without_semantic_output_stops_without_retry() -> None:
 
     base = generation_request()
-    receipt = RawGenerationReceipt(
-        text='{"value":"invalid"}',
-        tool_calls=(
-            GenerationToolReceipt(
-                call_id="call-1",
-                name="unknown",
-                arguments=RawToolArguments.raw_text("{unparsed"),
-            ),
-        ),
-    )
+    receipt = RawGenerationReceipt(text=None, tool_calls=())
     provider = FakeProvider([receipt, RawGenerationReceipt(text='{"value":1}')], [])
     ledger = InMemoryGenerationLedger()
     with pytest.raises(GenerationExecutionError, match="no complete correction candidate"):

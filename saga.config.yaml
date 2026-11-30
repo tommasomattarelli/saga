@@ -25,6 +25,32 @@ generation:
   allow_prompt_only_fallback: false
 
 # ---------------------------------------------------------------------------
+# Context — explicit prompt-cache breakpoints (owner decision 2026-11-30)
+#
+# One breakpoint on the stable prefix; TTLs stay provider-default because
+# OpenRouter does not translate them across upstreams.
+context:
+  cache:
+    enabled: true
+    min_prefix_tokens: 1024
+    max_breakpoints: 4
+  reasoning:
+    keep_current_step: true
+    eval_capture: true # derived eval field only; raw_candidate is captured independently
+    context: all_turns # kill switch: current_turn drops replay of earlier steps
+    max_chars_per_step: 40000 # hard cap on raw reasoning text retained per step
+  correction:
+    echo_semantic_only: true # retry echoes text + tool calls; the full raw stays in provenance
+  prefix:
+    compaction_style: true # dynamic blocks ride the tail; history changes only at compaction
+    recent_turns: 8 # hard cap on raw turns kept before and after a compaction boundary
+
+# OpenRouter attribution — app identity on the public leaderboard
+openrouter:
+  app_referer: https://github.com/tommasomattarelli/saga
+  app_title: SAGA
+  app_visibility: hidden
+
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #
 # `allowed` is the single allowlist for generation and embeddings (all = every

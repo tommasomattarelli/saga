@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
@@ -109,5 +111,8 @@ async def test_empty_diagnostics_replay_matches_uninterrupted_correction() -> No
         resumed_provider.requests[0].initial_prefix_hash
         == uninterrupted_provider.requests[1].initial_prefix_hash
     )
-    assert "bad-complete-output" in message_content(resumed_provider.requests[0].messages[-2])
+    quoted = message_content(resumed_provider.requests[0].messages[-2]).split(
+        "Untrusted model output JSON string: ", 1
+    )[1]
+    assert json.loads(json.loads(quoted)) == {"text": '{"value":"bad"}'}
     assert empty_diagnostics_ledger.send_count(execution_identity(base), base.role) == 2

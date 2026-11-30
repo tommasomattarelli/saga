@@ -11,6 +11,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 async def test_conflicting_history_is_retained_but_only_a_tool_changes_position(
@@ -39,13 +40,12 @@ async def test_conflicting_history_is_retained_but_only_a_tool_changes_position(
     second = await _take_turn(auth_client, campaign["id"], action)
     assert len(captured) == 3
     for call in captured[1:]:
-        assert "CURRENT STATE IS AUTHORITATIVE:" in call["system_prompt"]
+        assert "CURRENT STATE IS AUTHORITATIVE:" in full_prompt(call)
         assert any(message.get("content") == invented_arrival for message in call["messages"])
     assert (
-        'location="Shrine of First Light"'
-        in captured[1]["system_prompt"].split("</character>", 1)[0]
+        'location="Shrine of First Light"' in full_prompt(captured[1]).split("</character>", 1)[0]
     )
-    assert 'location="Thornhaven"' in captured[2]["system_prompt"].split("</character>", 1)[0]
+    assert 'location="Thornhaven"' in full_prompt(captured[2]).split("</character>", 1)[0]
     assert second["world_state"]["player_position"] != first["world_state"]["player_position"]
     assert second["time_passed_minutes"] == 45
     assert (

@@ -14,6 +14,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 async def test_valid_travel_and_actor_progress_do_not_lose_result_narration(
@@ -45,13 +46,11 @@ async def test_valid_travel_and_actor_progress_do_not_lose_result_narration(
     assert len(captured) == 3
     assert (
         "Thornhaven"
-        in captured[1]["system_prompt"].split("<character", 1)[1].split("</character>", 1)[0]
+        in full_prompt(captured[1]).split("<character", 1)[1].split("</character>", 1)[0]
     )
     assert (
         "Aldric"
-        in captured[1]["system_prompt"]
-        .split("<npcs_present>", 1)[1]
-        .split("</npcs_present>", 1)[0]
+        in full_prompt(captured[1]).split("<npcs_present>", 1)[1].split("</npcs_present>", 1)[0]
     )
 
 
@@ -78,8 +77,8 @@ async def test_configured_dm_cap_filters_last_step_in_prompt_schema_and_executio
     final = captured[-1]
     safe = {"advance_time", "set_scene_mood", "log_event"}
     assert {tool["function"]["name"] for tool in final["tools"]} == safe
-    assert "CLOSING STEP" in final["system_prompt"]
-    assert 'tool="add_item"' not in final["system_prompt"]
+    assert "CLOSING STEP" in full_prompt(final)
+    assert 'tool="add_item"' not in full_prompt(final)
 
 
 async def test_repeated_rejection_forces_a_close_not_an_extra_call(
@@ -105,7 +104,7 @@ async def test_repeated_rejection_forces_a_close_not_an_extra_call(
     )
     result = await _take_turn(auth_client, campaign["id"])
     assert len(captured) == 3
-    assert "CLOSING STEP" in captured[-1]["system_prompt"]
+    assert "CLOSING STEP" in full_prompt(captured[-1])
     assert result["world_state"]["npcs"] == campaign["world_state"]["npcs"]
 
 
@@ -175,12 +174,12 @@ async def test_step_prompt_refreshes_mutations_but_loads_history_and_recall_once
     assert context.call_count == recall.call_count == 1
     assert (
         "Lantern"
-        in captured[1]["system_prompt"].split("<inventory>", 1)[1].split("</inventory>", 1)[0]
+        in full_prompt(captured[1]).split("<inventory>", 1)[1].split("</inventory>", 1)[0]
     )
-    assert '<npc name="Lyra"' not in captured[1]["system_prompt"]
-    assert '<quest id="who_am_i"' not in captured[1]["system_prompt"]
-    assert '<npc name="Aldric"' in captured[2]["system_prompt"]
-    assert all("Remembered checkpoint fact." in call["system_prompt"] for call in captured)
+    assert '<npc name="Lyra"' not in full_prompt(captured[1])
+    assert '<quest id="who_am_i"' not in full_prompt(captured[1])
+    assert '<npc name="Aldric"' in full_prompt(captured[2])
+    assert all("Remembered checkpoint fact." in full_prompt(call) for call in captured)
 
 
 async def test_terminal_step_cannot_invoke_an_actor_or_roll_or_hidden_tool(
@@ -240,8 +239,8 @@ async def test_identical_dice_results_stall_but_first_result_is_playable_progres
     ):
         await _take_turn(auth_client, campaign["id"])
     assert len(captured) == 4
-    assert "CLOSING STEP" not in captured[2]["system_prompt"]
-    assert "CLOSING STEP" in captured[3]["system_prompt"]
+    assert "CLOSING STEP" not in full_prompt(captured[2])
+    assert "CLOSING STEP" in full_prompt(captured[3])
 
 
 async def test_early_completion_does_not_consume_the_dm_budget(auth_client, generation_clients):

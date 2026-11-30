@@ -13,6 +13,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 @pytest.mark.parametrize(
@@ -46,7 +47,7 @@ async def test_actor_failure_does_not_persist_a_completed_conversation(
     assert result["world_state"]["npcs"][npc_id] == before
     assert "..." not in result["narration"]
     assert result["narration"] == "The clearing is quiet."
-    assert "did not answer" in requests[1]["messages"][-1]["content"]
+    assert "did not answer" in full_prompt(requests[1])
     async with get_db_context() as db:
         campaign = await db.get(Campaign, uuid.UUID(created["id"]))
         assert campaign.world_state["npcs"][npc_id] == before

@@ -11,6 +11,7 @@ TOOL_CALL_SIGNATURES_KEY = "tool_call_signatures"
 # Gemini 2.5 may put the signature on the first part whatever its type, so a text
 # part can carry one too; it rides message entries under this second key.
 TEXT_SIGNATURE_KEY = "text_thought_signature"
+REASONING_KEY = "reasoning"
 
 
 @dataclass

@@ -23,6 +23,27 @@ from app.ai.tools.tools_world import ChangeNpcPsychology
 from app.ai.wire_contracts import encode_wire
 
 
+def full_prompt(call: dict) -> str:
+    """System prompt plus the dynamic tail carried in the trailing user message."""
+    parts = [str(call.get("system_prompt") or "")]
+    for message in call.get("messages") or ():
+        content = message.get("content") if isinstance(message, dict) else None
+        if isinstance(content, str):
+            parts.append(content)
+    return "\n".join(parts)
+
+
+def player_action_message(call: dict) -> str:
+    """The player action, before the dynamic tail appended to the wire messages."""
+    messages = call.get("messages") or ()
+    last = messages[-1] if messages else {}
+    content = last.get("content") if isinstance(last, dict) else None
+    if isinstance(content, str) and "<character" in content:
+        previous = messages[-2] if len(messages) > 1 else {}
+        content = previous.get("content") if isinstance(previous, dict) else None
+    return str(content or "")
+
+
 def _npc_wire_text(raw: str) -> str:
     try:
         payload = parse_json_document(raw)

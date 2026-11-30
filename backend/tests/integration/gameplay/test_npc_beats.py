@@ -11,6 +11,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 def call(call_id: str, tool: str, **args: object) -> ToolCall:
@@ -240,7 +241,7 @@ async def test_penultimate_actor_intention_cannot_resolve_damage_in_final_step(
     result = await _take_turn(auth_client, created["id"])
     assert len(dm) == 3
     assert result["character_data"]["hp"] == created["character_data"]["hp"]
-    assert "Prepares to strike" in dm[1]["messages"][-1]["content"]
+    assert "Prepares to strike" in full_prompt(dm[1])
     lyra = next(n for n in result["world_state"]["npcs"].values() if n["name"] == "Lyra")
     assert lyra["met_player"] and len(lyra["last_interactions"]) == 1
     assert not [

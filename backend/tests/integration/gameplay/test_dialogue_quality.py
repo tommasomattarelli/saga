@@ -9,6 +9,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 async def test_public_observation_is_clean_before_next_beat_but_provider_message_stays_raw(
@@ -45,8 +46,8 @@ async def test_public_observation_is_clean_before_next_beat_but_provider_message
         if m["role"] == "assistant" and json.loads(m.get("content") or "{}").get("text") == raw
     )
     assert original["text_thought_signature"] == b"signed"
-    assert "<dialogue_state>" in dm[1]["system_prompt"]
-    assert "[[npc:Lyra:1]]" in dm[1]["system_prompt"]
+    assert "<dialogue_state>" in full_prompt(dm[1])
+    assert "[[npc:Lyra:1]]" in full_prompt(dm[1])
 
 
 async def test_closing_reminder_places_remaining_handles_without_inviting_another_beat(
@@ -61,5 +62,5 @@ async def test_closing_reminder_places_remaining_handles_without_inviting_anothe
     provider.generate.return_value = speaking("Wait.")
     dm = _script(provider, [_reply("", actor("Lyra")), _reply("[[npc:Lyra:1]]")])
     await _take_turn(auth_client, created["id"])
-    assert "No further actor calls" in dm[-1]["system_prompt"]
-    assert "Reactions to new words may use a subsequent beat" not in dm[-1]["system_prompt"]
+    assert "No further actor calls" in full_prompt(dm[-1])
+    assert "Reactions to new words may use a subsequent beat" not in full_prompt(dm[-1])
