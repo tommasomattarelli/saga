@@ -56,7 +56,7 @@ async def affinity_client(
             else:
                 message["content"] = '{"text":"The square is quiet."}'
         if "tools" in body:
-            if body["messages"][-1]["role"] == "user":
+            if not any(m["role"] == "tool" for m in body["messages"]):
                 message = {
                     "role": "assistant",
                     "content": '{"text":null}',

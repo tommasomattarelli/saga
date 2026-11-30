@@ -19,6 +19,7 @@ from tests.integration.gameplay.test_quest_persistence import (
     _script,
     _take_turn,
 )
+from tests.integration.typed_generation_support import full_prompt
 
 
 async def _create(client: AsyncClient, **fields: object) -> dict:
@@ -199,7 +200,7 @@ async def test_language_reaches_real_dm_and_actor_and_survives_autosave_restore(
 
     provider.generate.side_effect = actor_reply
     first = await _take_turn(auth_client, campaign_id, "Hello, Lyra!")
-    assert "Italian (it)" in captured[0]["system_prompt"]
+    assert "Italian (it)" in full_prompt(captured[0])
     actor = provider.generate.call_args.kwargs
     assert "Italian (it)" in actor["messages"][0]["content"]
     assert (
@@ -214,4 +215,4 @@ async def test_language_reaches_real_dm_and_actor_and_survives_autosave_restore(
     await auth_client.patch(f"/api/campaigns/{campaign_id}", json={"language": "en"})
     assert (await auth_client.post(f"/api/saves/{campaign_id}/load/{save_id}")).status_code == 200
     await _take_turn(auth_client, campaign_id, "Aspetto.")
-    assert "English (en)" in captured[-1]["system_prompt"]
+    assert "English (en)" in full_prompt(captured[-1])

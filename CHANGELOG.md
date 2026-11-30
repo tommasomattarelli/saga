@@ -25,3 +25,4 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 - Record owner-authorized clarification of ADR 0021's failed-output contract in a dated note (#129).
 - Record owner-authorized placement change for ADR 0022's recalled block in a dated note.
+- Align integration fixtures with the dynamic prompt tail; remove a fixture loop that exhausted the generation budget.
