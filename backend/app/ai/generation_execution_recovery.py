@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -17,6 +18,7 @@ from app.ai.generation_execution_ledger import (
     SendReservation,
 )
 from app.ai.response_validation import Normalization, ValidatedResponse
+from app.config_loader import load_saga_config
 
 
 @dataclass(frozen=True)
@@ -109,12 +111,39 @@ def correction_request(
     return base.derive(messages=base.messages, format_mode=format_mode)
 
 
+@dataclass(frozen=True)
+class CorrectionConfig:
+    echo_semantic_only: bool
+
+
+def get_correction_config() -> CorrectionConfig:
+    section = load_saga_config().get("context", {}).get("correction", {})
+    enabled = section.get("echo_semantic_only", True)
+    if not isinstance(enabled, bool):
+        raise ValueError("saga.config.yaml: context.correction.echo_semantic_only must be boolean")
+    return CorrectionConfig(enabled)
+
+
 def correction_candidate(receipt: RawGenerationReceipt) -> str | None:
-    if receipt.raw_candidate is not None:
+    if not get_correction_config().echo_semantic_only:
         return receipt.raw_candidate
-    if not receipt.tool_calls:
-        return receipt.text
-    return None
+    if receipt.text is None and not receipt.tool_calls:
+        return None
+    value: dict[str, object] = {"text": receipt.text}
+    if receipt.tool_calls:
+        value["tool_calls"] = [
+            {
+                "id": call.call_id,
+                "name": call.name,
+                "arguments": (
+                    call.arguments.raw_text_value
+                    if call.arguments.kind == "raw_text"
+                    else call.arguments.structured_value
+                ),
+            }
+            for call in receipt.tool_calls
+        ]
+    return json.dumps(value, ensure_ascii=False)
 
 
 def next_fallback(base: GenerationRequest, mode: FormatMode) -> FormatMode | None:

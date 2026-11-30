@@ -39,6 +39,8 @@ context:
     eval_capture: true # derived eval field only; raw_candidate is captured independently
     context: all_turns # kill switch: current_turn drops replay of earlier steps
     max_chars_per_step: 40000 # hard cap on raw reasoning text retained per step
+  correction:
+    echo_semantic_only: true # retry echoes text + tool calls; the full raw stays in provenance
 
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #

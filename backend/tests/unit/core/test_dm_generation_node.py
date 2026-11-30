@@ -147,7 +147,8 @@ async def test_invalid_tool_call_is_corrected_before_node_admission(
         result = await dm_node(state, config={})
 
     assert len(provider.requests) == 2
-    assert "invalid call" in repr(provider.requests[1].messages)
+    assert call.name is not None
+    assert call.name in repr(provider.requests[1].messages)
     assert result["step_count"] == 2
     accepted = result["messages"][0]
     assert isinstance(accepted, AIMessage)

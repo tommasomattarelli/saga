@@ -136,6 +136,8 @@ Guidance may describe mechanically known structural requirements, such as an exp
 
 Stable prefixes favor caching but do not guarantee hits. Mode changes, routing and provider implementation may affect caching.
 
+**Sn note (2026-11-30, implementation).** "Complete failed output" is interpreted as the semantic output — text plus parsed tool calls (id, name, arguments) — rather than the provider's full HTTP body: reasoning, usage and response-id are excluded from the corrective echo. The complete raw stays in eval traces and in the `raw_candidate` column, subject to the terminal one-day retention; no new persistence is introduced. This is an explicit owner-authorized deviation from the wording at :127, :131 and :496; a new ADR was rejected. Config `context.correction.echo_semantic_only` (default true). Tracked in issue #129.
+
 For a tool-enabled response, narrative prose may be absent or empty when tool calls are present. Any present nonempty prose must satisfy its response contract. A response without tool calls must contain valid, nonempty prose. Absence in a tool-bearing step must not be replaced by fabricated filler or an implicit second generation. Merely wrapping arbitrary provider text in a local Pydantic object must not be advertised as provider-native structured output enforcement.
 
 ### D7. Frozen result identity
