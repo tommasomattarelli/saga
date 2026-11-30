@@ -16,3 +16,4 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Highlights
 
 - [Memory & AI] Add gated prompt-cache breakpoints on the stable system prefix for Anthropic and Alibaba models routed through OpenRouter.
+- [Memory & AI] Re-send per-step reasoning within a turn for model continuity, with per-step cap and eval capture.

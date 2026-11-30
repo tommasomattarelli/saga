@@ -34,6 +34,11 @@ context:
     enabled: true
     min_prefix_tokens: 1024
     max_breakpoints: 4
+  reasoning:
+    keep_current_step: true
+    eval_capture: true # derived eval field only; raw_candidate is captured independently
+    context: all_turns # kill switch: current_turn drops replay of earlier steps
+    max_chars_per_step: 40000 # hard cap on raw reasoning text retained per step
 
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #

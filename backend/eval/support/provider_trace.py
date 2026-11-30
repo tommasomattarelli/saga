@@ -2,6 +2,7 @@ import base64
 import json
 from collections.abc import AsyncIterator
 
+from app.ai import reasoning as reasoning_support
 from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
@@ -48,6 +49,11 @@ def _receipt_evidence(receipt: RawGenerationReceipt) -> dict:
         "response_id": receipt.response_id,
         "model_id": receipt.model_id,
         "raw_candidate": receipt.raw_candidate,
+        "reasoning": (
+            reasoning_support.extract_reasoning(receipt)
+            if reasoning_support.get_reasoning_config().eval_capture
+            else None
+        ),
         "text_signature": (
             base64.b64encode(receipt.text_signature).decode("ascii")
             if receipt.text_signature is not None
