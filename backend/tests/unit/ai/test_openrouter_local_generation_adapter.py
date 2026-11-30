@@ -392,3 +392,61 @@ async def test_factory_selects_provider_kind_by_name_not_endpoint_url(
     assert isinstance(local, LocalProvider) and local.provider_kind == "local"
     _, body, _ = await _send(local, _request(provider="local"), _completion())
     assert "provider" not in body
+
+
+@pytest.mark.asyncio
+async def test_rejected_cache_marker_resends_plain_system(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from dataclasses import replace
+
+    from app.ai.cache_control import get_cache_config
+
+    config = replace(get_cache_config(), min_prefix_tokens=1)
+    monkeypatch.setattr("app.ai.cache_control.get_cache_config", lambda: config)
+
+    generation = GenerationRequest.create(
+        "<instructions>fixed</instructions><scene>live</scene>",
+        [{"role": "user", "content": "Return the result."}],
+        contract=CONTRACT,
+        provider="openrouter",
+        model="anthropic/claude-test",
+        destination_fingerprint="cache-test",
+        role="adapter-test",
+        logical_result_id="cache-result",
+        output_limit=OutputLimit(60000),
+        wire_schema=WIRE_SCHEMA,
+        format_mode=FormatMode.STRICT_NATIVE,
+    )
+    seen: list[httpx.Request] = []
+
+    async def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        if len(seen) == 1:
+            return httpx.Response(
+                400,
+                json={
+                    "error": {
+                        "message": "cache_control is not supported",
+                        "type": "invalid_request_error",
+                        "code": "bad_request",
+                    }
+                },
+            )
+        return httpx.Response(200, json=_completion())
+
+    provider = LocalProvider(provider_kind="openrouter")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as http:
+        provider.client = openai.AsyncOpenAI(
+            api_key="fixture-key",
+            base_url="https://openrouter.ai/api/v1",
+            http_client=http,
+        )
+        receipt = await provider.send(generation)
+
+    assert receipt.text == '{"result":"ok"}'
+    assert len(seen) == 2
+    first = json.loads(seen[0].content)["messages"][0]["content"]
+    second = json.loads(seen[1].content)["messages"][0]["content"]
+    assert isinstance(first, list) and first[0]["cache_control"] == {"type": "ephemeral"}
+    assert second == generation.system_prompt

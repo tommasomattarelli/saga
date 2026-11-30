@@ -12,3 +12,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Highlights
+
+- [Memory & AI] Add gated prompt-cache breakpoints on the stable system prefix for Anthropic and Alibaba models routed through OpenRouter.

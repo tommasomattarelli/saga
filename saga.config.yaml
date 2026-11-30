@@ -25,6 +25,16 @@ generation:
   allow_prompt_only_fallback: false
 
 # ---------------------------------------------------------------------------
+# Context — explicit prompt-cache breakpoints (owner decision 2026-11-30)
+#
+# One breakpoint on the stable prefix; TTLs stay provider-default because
+# OpenRouter does not translate them across upstreams.
+context:
+  cache:
+    enabled: true
+    min_prefix_tokens: 1024
+    max_breakpoints: 4
+
 # Providers — instance policy (ADR 0018 A3/A4/A5/A7)
 #
 # `allowed` is the single allowlist for generation and embeddings (all = every
