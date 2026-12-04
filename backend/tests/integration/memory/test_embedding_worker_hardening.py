@@ -12,7 +12,7 @@ import pytest
 from sqlalchemy import func, select, text
 
 from app import dependencies
-from app.ai.embeddings import reset_adapter_cache
+from app.ai.embeddings.embeddings import reset_adapter_cache
 from app.memory import embedding_batch as batch
 from app.memory import embedding_queue, embedding_worker
 from app.memory.embedding_lifecycle import (

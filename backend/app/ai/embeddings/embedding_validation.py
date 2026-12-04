@@ -11,7 +11,7 @@ from app.ai.exceptions import PROVIDER_SDK_ERRORS, provider_failure_message
 from app.exceptions import AIProviderError
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import EmbeddingPolicy
+    from app.ai.embeddings.embedding_config import EmbeddingPolicy
 
 TRANSIENT_STATUS = frozenset({500, 502, 503, 504})
 IN_BAND_REJECTION = "the provider rejected the embedding request; check your embedding settings."

@@ -23,7 +23,7 @@ from app.models.embedding_index import EmbeddingRebuildState as State
 from app.models.source_embedding import EmbeddingWorkState, SourceEmbedding
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import (
+    from app.ai.embeddings.embedding_config import (
         EmbeddingBatch,
         EmbeddingRebuildConfig,
         EmbeddingSpace,
@@ -79,7 +79,7 @@ class Claim:
 
 def manifest_space(claim: Claim) -> EmbeddingSpace:
     """Build the space from the index manifest, never from the user's profile."""
-    from app.ai.embedding_config import (
+    from app.ai.embeddings.embedding_config import (
         LEGACY_DIMENSIONS,
         LEGACY_PIPELINE,
         EmbeddingSpace,

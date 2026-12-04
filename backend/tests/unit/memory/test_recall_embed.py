@@ -2,7 +2,7 @@ import uuid
 
 import pytest
 
-from app.ai.embedding_config import EmbeddingBatch, legacy_space
+from app.ai.embeddings.embedding_config import EmbeddingBatch, legacy_space
 from app.memory.recall import RecallSnapshot, embed_recall_query
 
 

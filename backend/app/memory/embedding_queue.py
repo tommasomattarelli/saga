@@ -23,7 +23,7 @@ from app.models.source_embedding import (
 )
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import (
+    from app.ai.embeddings.embedding_config import (
         EmbeddingBatch,
         EmbeddingRebuildConfig,
         EmbeddingSpace,
@@ -34,7 +34,7 @@ _OPEN_STATES = (EmbeddingRebuildState.QUEUED, EmbeddingRebuildState.RUNNING)
 
 
 def get_rebuild_config() -> EmbeddingRebuildConfig:
-    from app.ai.embedding_config import get_embedding_rebuild_config
+    from app.ai.embeddings.embedding_config import get_embedding_rebuild_config
 
     return get_embedding_rebuild_config()
 
@@ -50,7 +50,7 @@ async def resolve_embedding(
 async def embed_texts_via_provider(
     texts: list[str], resolved: ResolvedEmbedding
 ) -> EmbeddingBatch:
-    from app.ai.embeddings import embed_batch
+    from app.ai.embeddings.embeddings import embed_batch
 
     return await embed_batch(texts, resolved)
 

@@ -18,7 +18,7 @@ from eval.integrated_memory.plan import (
 )
 from eval.integrated_memory.provider_guard import guard_embedding_attempts
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingCredential,
     ResolvedEmbedding,
     build_space,
@@ -131,7 +131,7 @@ async def test_frozen_retry_limit_counts_attempts_and_stops_before_a_third(
     )
     with (
         patch("openai.resources.embeddings.AsyncEmbeddings.create", side_effect=respond),
-        patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()),
+        patch("app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()),
         ledger.scope(scope),
         guard_embedding_attempts(
             ledger,

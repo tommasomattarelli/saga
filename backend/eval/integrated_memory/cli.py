@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from uuid import UUID
 
-from app.ai.embedding_config import EmbeddingSpace
+from app.ai.embeddings.embedding_config import EmbeddingSpace
 
 from .plan import load_plan, prepare_plan, write_plan
 from .report import write_report

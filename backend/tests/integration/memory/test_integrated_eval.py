@@ -11,7 +11,7 @@ from eval.integrated_memory.runner import run_plan
 from eval.memory_scenarios.build import build_scenario
 from eval.support.dialogue_affinity import session_id_for_model
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingCredential,
     ResolvedEmbedding,
     build_space,
@@ -152,7 +152,9 @@ async def test_guarded_integrated_runner_uses_real_api_jobs_and_embedding_queue_
             "app.ai.providers.base._providers",
             {("openrouter", "offline", None): provider},
         )
-        monkeypatch.setattr("app.ai.embeddings.get_embedding_adapter", lambda _: adapter)
+        monkeypatch.setattr(
+            "app.ai.embeddings.embeddings.get_embedding_adapter", lambda _: adapter
+        )
         monkeypatch.setattr(
             "eval.dialogue.limits.FreeRequestLimiter.wait", AsyncMock(return_value=0.0)
         )

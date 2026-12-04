@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingCredential,
     EmbeddingPolicy,
     ResolvedEmbedding,
@@ -15,7 +15,7 @@ from app.ai.embedding_config import (
     legacy_space,
     local_space,
 )
-from app.ai.embeddings import (
+from app.ai.embeddings.embeddings import (
     embed_batch,
     embed_query_for_index,
     embed_texts,
@@ -60,7 +60,7 @@ class FakeAdapter:
 class TestEmbedBatch:
     async def test_rejects_empty_and_blank_inputs_before_any_call(self):
         fake = FakeAdapter()
-        with patch("app.ai.embeddings.get_embedding_adapter", return_value=fake):
+        with patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake):
             with pytest.raises(ValidationError):
                 await embed_batch([], resolved())
             with pytest.raises(ValidationError):
@@ -69,7 +69,7 @@ class TestEmbedBatch:
 
     async def test_passes_texts_in_order_and_carries_the_space(self):
         fake = FakeAdapter()
-        with patch("app.ai.embeddings.get_embedding_adapter", return_value=fake):
+        with patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake):
             batch = await embed_batch(["first", "second"], resolved())
         assert fake.calls == [("openai/mistral-embed", ["first", "second"], None)]
         assert batch.space is not None
@@ -79,14 +79,14 @@ class TestEmbedBatch:
 
     async def test_legacy_space_requests_384_and_checks_the_pinned_dimension(self):
         fake = FakeAdapter(dimension=384, vectors=[[0.1] * 384])
-        with patch("app.ai.embeddings.get_embedding_adapter", return_value=fake):
+        with patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake):
             batch = await embed_batch(["q"], resolved(legacy_space(), key="openai-key"))
         assert fake.calls[0][2] == 384
         assert batch.dimension == 384
 
         wrong = FakeAdapter(dimension=1536)
         with (
-            patch("app.ai.embeddings.get_embedding_adapter", return_value=wrong),
+            patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=wrong),
             pytest.raises(AIProviderError, match="pins 384"),
         ):
             await embed_batch(["q"], resolved(legacy_space(), key="openai-key"))
@@ -96,7 +96,9 @@ class TestEmbedBatch:
         moved = replace(stale, endpoint_identity="http://10.0.0.9:11434/v1")
         fake = FakeAdapter()
         with (
-            patch("app.ai.embeddings.get_embedding_adapter", return_value=fake) as factory,
+            patch(
+                "app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake
+            ) as factory,
             pytest.raises(ValidationError, match="no longer authorized"),
         ):
             await embed_batch(["t"], resolved(moved, key=None, source="not_required"))
@@ -136,7 +138,7 @@ class TestWrappers:
             patch(
                 "app.ai.router.get_user_embedding", new=AsyncMock(return_value=resolved(space))
             ) as resolve,
-            patch("app.ai.embeddings.get_embedding_adapter", return_value=fake),
+            patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake),
         ):
             batch = await embed_texts(space, ["a", "b"], user_id="user-1")
         resolve.assert_awaited_once_with("user-1", space=space)
@@ -151,7 +153,7 @@ class TestWrappers:
                 "app.ai.router.get_user_embedding",
                 new=AsyncMock(return_value=resolved(space, key="openai-key")),
             ),
-            patch("app.ai.embeddings.get_embedding_adapter", return_value=fake),
+            patch("app.ai.embeddings.embeddings.get_embedding_adapter", return_value=fake),
         ):
             batch = await embed_query_for_index(space, "the inn is closed", user_id="user-1")
         assert fake.calls == [("text-embedding-3-small", ["the inn is closed"], 384)]

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from app.ai.context import build_context
-from app.ai.embedding_config import legacy_space
+from app.ai.embeddings.embedding_config import legacy_space
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, RecalledFact
 from app.ai.recalled_memories import _canonical_refs, _fact_ages, recall_facts
 from app.memory.context_snapshot import TurnContextSnapshot

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     LEGACY_BASE_URL,
     LEGACY_MODEL,
     EmbeddingBatch,
@@ -16,7 +16,7 @@ from app.ai.embedding_config import (
     legacy_space,
     local_space,
 )
-from app.ai.embeddings import embed_texts
+from app.ai.embeddings.embeddings import embed_texts
 from app.models.campaign import Campaign
 from app.models.embedding_index import EmbeddingIndex
 from app.models.memory_fact import MemoryFact

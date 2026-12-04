@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from app.ai.credentials import resolve_embedding, resolve_generation
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     NEW_PIPELINE,
     EmbeddingSpace,
     build_space,
@@ -91,7 +91,10 @@ class TestPersonalProfile:
 
     def test_disabled_provider_is_rejected_at_resolution(self):
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["google"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["google"],
+            ),
             pytest.raises(ValidationError, match="not enabled"),
         ):
             resolve_embedding(
@@ -247,7 +250,7 @@ class TestStoredSpaceManifest:
         stored = local_space("ollama", "nomic-embed-text")
         with (
             patch(
-                "app.ai.embedding_config.get_local_endpoints",
+                "app.ai.embeddings.embedding_config.get_local_endpoints",
                 lambda: {"other": "http://localhost:11435/v1"},
             ),
             pytest.raises(ValidationError, match="not authorized on this instance"),
@@ -262,7 +265,10 @@ class TestStoredSpaceManifest:
             embedding_model="openai/mistral-embed",
         )
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["google"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["google"],
+            ),
             pytest.raises(ValidationError, match="not enabled"),
         ):
             resolve_embedding(user, stored)

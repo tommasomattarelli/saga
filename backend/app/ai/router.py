@@ -16,7 +16,7 @@ from app.exceptions import ValidationError
 from app.models.user import User
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import EmbeddingSpace, ResolvedEmbedding
+    from app.ai.embeddings.embedding_config import EmbeddingSpace, ResolvedEmbedding
     from app.ai.generation.generation_execution import GenerationRecoveryPolicy
 
 PROVIDER_NAMES = ("openai", "openrouter", "google", "local")
@@ -188,7 +188,9 @@ async def get_user_embedding(
 
 def validate_embedding_config() -> None:
     """Startup validation entry point; registration lives with the rebuild agent."""
-    from app.ai.embedding_config import validate_embedding_config as _validate
+    from app.ai.embeddings.embedding_config import (
+        validate_embedding_config as _validate,
+    )
 
     _validate()
 

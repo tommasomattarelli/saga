@@ -14,7 +14,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingPolicy,
     EmbeddingSpace,
     ResolvedEmbedding,

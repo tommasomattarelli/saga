@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from app.ai.embedding_config import legacy_space
+from app.ai.embeddings.embedding_config import legacy_space
 from app.memory.recall import PreparedRecallQuery
 
 

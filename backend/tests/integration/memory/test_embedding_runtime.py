@@ -15,8 +15,8 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.credentials import resolve_embedding
-from app.ai.embedding_config import legacy_space
-from app.ai.embeddings import embed_batch, reset_adapter_cache
+from app.ai.embeddings.embedding_config import legacy_space
+from app.ai.embeddings.embeddings import embed_batch, reset_adapter_cache
 from app.ai.router import get_user_embedding
 from app.config import settings
 from app.exceptions import AIProviderError, ValidationError
@@ -82,7 +82,7 @@ async def test_two_users_share_the_space_but_never_the_credential(db_session: As
     assert resolved_two.credential.key == "key-two"
     assert resolved_one.credential.key != resolved_two.credential.key
 
-    from app.ai.embeddings import get_embedding_adapter
+    from app.ai.embeddings.embeddings import get_embedding_adapter
 
     adapter_one = get_embedding_adapter(resolved_one)
     adapter_two = get_embedding_adapter(resolved_two)
@@ -232,14 +232,14 @@ async def test_auth_error_is_one_attempt_and_never_the_server_key(
 
     with (
         patch("openai.resources.embeddings.AsyncEmbeddings.create", side_effect=reject),
-        patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()),
+        patch("app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()),
         pytest.raises(AIProviderError) as error,
     ):
         await embed_batch(["x"], resolved)
 
     assert attempts == ["call"]
     assert "private-payload" not in str(error.value)
-    from app.ai import embeddings as runtime
+    from app.ai.embeddings import embeddings as runtime
 
     cached_keys = {key for key in runtime._openai_adapters}
     assert ("openrouter", "https://openrouter.ai/api/v1", "server-or-key") not in cached_keys

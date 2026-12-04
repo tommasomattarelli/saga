@@ -21,7 +21,7 @@ from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import EmbeddingSpace, ResolvedEmbedding
+    from app.ai.embeddings.embedding_config import EmbeddingSpace, ResolvedEmbedding
     from app.memory.embedding_status import IndexStatus
 
 OPEN_STATES = (State.QUEUED, State.RUNNING)

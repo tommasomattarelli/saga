@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     LEGACY_DIMENSIONS,
     LEGACY_PIPELINE,
     NEW_PIPELINE,
@@ -49,7 +49,10 @@ class TestEmbeddingDefaultSpace:
         space = build_space("openai", "text-embedding-3-small")
         assert space.pipeline_version == NEW_PIPELINE
         assert space.requested_dimensions is None
-        with patch("app.ai.embedding_config.get_allowed_providers", lambda: ["openai"]):
+        with patch(
+            "app.ai.embeddings.embedding_config.get_allowed_providers",
+            lambda: ["openai"],
+        ):
             check_space_contract(space)
 
     def test_native_openai_small_with_explicit_dimensions_is_rejected(self):
@@ -57,7 +60,10 @@ class TestEmbeddingDefaultSpace:
 
         space = replace(build_space("openai", "text-embedding-3-small"), requested_dimensions=384)
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["openai"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["openai"],
+            ),
             pytest.raises(ValidationError, match="never request explicit dimensions"),
         ):
             check_space_contract(space)
@@ -66,7 +72,7 @@ class TestEmbeddingDefaultSpace:
         from dataclasses import replace
 
         allowed = ["openai", "openrouter", "google", "local"]
-        with patch("app.ai.embedding_config.get_allowed_providers", lambda: allowed):
+        with patch("app.ai.embeddings.embedding_config.get_allowed_providers", lambda: allowed):
             for space in (
                 replace(build_space("openai", "m"), api_family="google"),
                 replace(build_space("google", "m"), api_family="openai"),
@@ -107,13 +113,17 @@ class TestLegacySpaceContract:
     def test_native_profiles_never_request_dimensions(self):
         space = build_space("openrouter", "openai/text-embedding-3-small")
         assert space.requested_dimensions is None
-        with patch("app.ai.embedding_config.get_allowed_providers", lambda: ["openrouter"]):
+        with patch(
+            "app.ai.embeddings.embedding_config.get_allowed_providers",
+            lambda: ["openrouter"],
+        ):
             check_space_contract(space)
 
     def test_legacy_label_cannot_export_384_to_other_providers(self):
         with (
             patch(
-                "app.ai.embedding_config.get_allowed_providers", lambda: ["openrouter", "local"]
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["openrouter", "local"],
             ),
             pytest.raises(ValidationError, match="dimensions=384` applies only"),
         ):
@@ -124,14 +134,20 @@ class TestLegacySpaceContract:
 
         space = replace(build_space("openrouter", "m"), requested_dimensions=768)
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["openrouter"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["openrouter"],
+            ),
             pytest.raises(ValidationError, match="Native embedding profiles never request"),
         ):
             check_space_contract(space)
 
     def test_unauthorized_provider_is_rejected(self):
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["google"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["google"],
+            ),
             pytest.raises(ValidationError, match="not enabled"),
         ):
             check_space_contract(build_space("openrouter", "m"))
@@ -151,7 +167,7 @@ class TestLegacySpaceContract:
         instance_alias = replace(space, endpoint_name="alias-now-removed")
         with (
             patch(
-                "app.ai.embedding_config.get_local_endpoints",
+                "app.ai.embeddings.embedding_config.get_local_endpoints",
                 lambda: {"ollama": "http://localhost:11434/v1"},
             ),
             pytest.raises(ValidationError, match="not authorized on this instance"),
@@ -163,7 +179,10 @@ class TestLegacySpaceContract:
 
         space = replace(build_space("openrouter", "m"), pipeline_version="legacy-384")
         with (
-            patch("app.ai.embedding_config.get_allowed_providers", lambda: ["openrouter"]),
+            patch(
+                "app.ai.embeddings.embedding_config.get_allowed_providers",
+                lambda: ["openrouter"],
+            ),
             pytest.raises(ValidationError, match="Unknown embedding pipeline"),
         ):
             check_space_contract(space)
@@ -222,7 +241,7 @@ class TestEmbeddingRebuildConfig:
 
 
 def _with_config(config: dict):
-    return patch("app.ai.embedding_config.load_saga_config", return_value=config)
+    return patch("app.ai.embeddings.embedding_config.load_saga_config", return_value=config)
 
 
 class TestValidateEmbeddingConfig:

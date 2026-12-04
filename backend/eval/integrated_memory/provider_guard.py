@@ -9,7 +9,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import contextmanager
 from typing import TypeVar
 
-from app.ai.embedding_config import EmbeddingPolicy
+from app.ai.embeddings.embedding_config import EmbeddingPolicy
 from app.ai.generation.generation_attempt import single_generation_attempt
 from app.ai.providers import embeddings_google, embeddings_openai
 from app.ai.providers.base import AIProvider

@@ -19,7 +19,7 @@ import pytest
 from eval.integrated_memory.ledger import AttemptScope, IntegratedLedger, LedgerBlockedError
 from eval.integrated_memory.provider_guard import guard_embedding_attempts
 
-from app.ai.embedding_config import EmbeddingPolicy, build_space
+from app.ai.embeddings.embedding_config import EmbeddingPolicy, build_space
 from app.ai.providers.embeddings_google import GoogleEmbeddingAdapter
 from app.ai.providers.embeddings_openai import OpenAICompatEmbeddingAdapter
 from app.exceptions import AIProviderError, ValidationError
@@ -177,7 +177,9 @@ class TestOpenAICompatAdapter:
 
         with (
             patch("openai.resources.embeddings.AsyncEmbeddings.create", side_effect=flaky),
-            patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()) as sleep,
+            patch(
+                "app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()
+            ) as sleep,
         ):
             built = adapter()
             assert built.client.max_retries == 0  # nested SDK retries cannot multiply this count
@@ -205,7 +207,7 @@ class TestOpenAICompatAdapter:
             patch(
                 "openai.resources.embeddings.AsyncEmbeddings.create", side_effect=always_transient
             ),
-            patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()),
+            patch("app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()),
             ledger.scope(
                 AttemptScope(
                     run_id="r",
@@ -246,7 +248,7 @@ class TestOpenAICompatAdapter:
             patch(
                 "openai.resources.embeddings.AsyncEmbeddings.create", side_effect=once_transient
             ),
-            patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()),
+            patch("app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()),
             ledger.scope(
                 AttemptScope(
                     run_id="r",
@@ -281,7 +283,10 @@ class TestOpenAICompatAdapter:
 
             with (
                 patch("openai.resources.embeddings.AsyncEmbeddings.create", side_effect=reject),
-                patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()) as sleep,
+                patch(
+                    "app.ai.embeddings.embedding_validation.asyncio.sleep",
+                    new=AsyncMock(),
+                ) as sleep,
                 pytest.raises(AIProviderError) as error,
             ):
                 await adapter().embed("m", ["a"], dimensions=384)
@@ -387,7 +392,9 @@ class TestGoogleAdapter:
 
         with (
             patch("app.ai.providers.embeddings_google.genai.Client", new=fake_client),
-            patch("app.ai.embedding_validation.asyncio.sleep", new=AsyncMock()) as sleep,
+            patch(
+                "app.ai.embeddings.embedding_validation.asyncio.sleep", new=AsyncMock()
+            ) as sleep,
         ):
             google_adapter = GoogleEmbeddingAdapter(api_key="k", policy=policy())
             embed.side_effect = flaky

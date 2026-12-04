@@ -25,7 +25,7 @@ from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import EmbeddingRebuildConfig
+    from app.ai.embeddings.embedding_config import EmbeddingRebuildConfig
     from app.memory.embedding_batch import Claim
 
 logger = structlog.get_logger()

@@ -6,7 +6,7 @@ resolution entry point is the router (short session, never held across network).
 
 import uuid
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingAdapter,
     EmbeddingBatch,
     EmbeddingSpace,
