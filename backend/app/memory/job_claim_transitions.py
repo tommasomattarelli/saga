@@ -6,7 +6,10 @@ from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.generation_execution_ledger import GenerationOutcomeStatus, GenerationSendKind
+from app.ai.generation.generation_execution_ledger import (
+    GenerationOutcomeStatus,
+    GenerationSendKind,
+)
 from app.memory.generation_receipts import decode_receipt
 from app.memory.job_contracts import (
     MemoryGenerationRequestIdentitySnapshot,

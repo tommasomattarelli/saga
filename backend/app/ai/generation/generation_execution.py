@@ -13,6 +13,7 @@ from app.ai.generation.generation_contracts import (
     GenerationRequest,
     RawGenerationReceipt,
 )
+from app.ai.generation.generation_correction import CorrectionFailure
 from app.ai.generation.generation_errors import (
     Adapter,
     FailureAction,
@@ -20,8 +21,7 @@ from app.ai.generation.generation_errors import (
     SchemaModeUnsupportedBeforeIO,
     classify_failure,
 )
-from app.ai.generation_correction import CorrectionFailure
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationAttempt,
     GenerationExecutionError,
     GenerationExecutionIdentity,
@@ -31,7 +31,7 @@ from app.ai.generation_execution_ledger import (
     GenerationSendKind,
     SendOutcome,
 )
-from app.ai.generation_execution_recovery import (
+from app.ai.generation.generation_execution_recovery import (
     correction_candidate,
     correction_request,
     next_fallback,

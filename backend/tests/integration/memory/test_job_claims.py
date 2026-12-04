@@ -12,7 +12,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
 )
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
+from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
 from app.memory.batch_input import load_batch_input
 from app.memory.generation_ledger import DurableMemoryGenerationLedger
 from app.memory.generation_receipts import encode_receipt

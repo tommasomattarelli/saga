@@ -13,11 +13,11 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.generation_correction import (
+from app.ai.generation.generation_correction import (
     CorrectionFailure,
     build_correction_request,
 )
-from app.ai.generation_execution_recovery import (
+from app.ai.generation.generation_execution_recovery import (
     correction_candidate,
     get_correction_config,
 )
@@ -113,7 +113,7 @@ def test_raw_candidate_mode_is_available_as_kill_switch(
 ) -> None:
     config = replace(get_correction_config(), echo_semantic_only=False)
     monkeypatch.setattr(
-        "app.ai.generation_execution_recovery.get_correction_config", lambda: config
+        "app.ai.generation.generation_execution_recovery.get_correction_config", lambda: config
     )
 
     assert correction_candidate(_receipt()) == _RAW

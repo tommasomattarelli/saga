@@ -8,7 +8,7 @@ import pytest
 
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationAttempt,
     GenerationLedger,
     GenerationOutcomeStatus,

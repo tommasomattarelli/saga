@@ -263,7 +263,7 @@ async def test_integrated_fault_injection_recovers_invalid_facts(tmp_path) -> No
 
     from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
     from app.ai.generation.generation_errors import Adapter
-    from app.ai.generation_execution_ledger import (
+    from app.ai.generation.generation_execution_ledger import (
         GenerationRecoveryPolicy,
         InMemoryGenerationLedger,
     )

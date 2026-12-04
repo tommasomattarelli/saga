@@ -11,8 +11,8 @@ from app.ai.generation.generation_contracts import (
     GenerationRequest,
     RawGenerationReceipt,
 )
-from app.ai.generation_correction import CorrectionFailure, build_correction_request
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_correction import CorrectionFailure, build_correction_request
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationLedger,
     GenerationOutcomeStatus,

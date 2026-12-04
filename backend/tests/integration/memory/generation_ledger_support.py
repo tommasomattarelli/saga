@@ -10,7 +10,7 @@ from app.ai.generation.generation_contracts import (
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,
 )

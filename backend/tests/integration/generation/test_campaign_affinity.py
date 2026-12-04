@@ -10,7 +10,7 @@ from httpx import AsyncClient
 
 from app.ai.generation.generation_context import generation_context
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation_execution_ledger import InMemoryGenerationLedger
+from app.ai.generation.generation_execution_ledger import InMemoryGenerationLedger
 from app.ai.providers import base
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_generation, get_generation_recovery_policy, get_user_generation

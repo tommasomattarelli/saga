@@ -17,7 +17,7 @@ from app.models.user import User
 
 if TYPE_CHECKING:
     from app.ai.embedding_config import EmbeddingSpace, ResolvedEmbedding
-    from app.ai.generation_execution import GenerationRecoveryPolicy
+    from app.ai.generation.generation_execution import GenerationRecoveryPolicy
 
 PROVIDER_NAMES = ("openai", "openrouter", "google", "local")
 
@@ -73,7 +73,7 @@ def get_instance_default() -> ModelConfig:
 
 
 def get_generation_recovery_policy() -> GenerationRecoveryPolicy:
-    from app.ai.generation_execution import GenerationRecoveryPolicy
+    from app.ai.generation.generation_execution import GenerationRecoveryPolicy
 
     value = _load_config().get("generation", {}).get("max_sends_per_result")
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:

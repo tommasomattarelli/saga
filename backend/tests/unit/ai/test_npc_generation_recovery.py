@@ -10,7 +10,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
 )
 from app.ai.generation.generation_errors import SchemaModeUnsupportedBeforeIO
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationOutcomeStatus,
     InMemoryGenerationLedger,
 )
@@ -99,7 +99,7 @@ async def test_send_budget_is_per_actor_and_parallel_results_keep_order(
     monkeypatch.setattr(
         "app.ai.npc_director.get_generation_recovery_policy",
         lambda: __import__(
-            "app.ai.generation_execution_ledger", fromlist=["GenerationRecoveryPolicy"]
+            "app.ai.generation.generation_execution_ledger", fromlist=["GenerationRecoveryPolicy"]
         ).GenerationRecoveryPolicy(2),
     )
     import uuid

@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 from app.ai.generation.generation_context import generation_context
 from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationRecoveryPolicy,
     InMemoryGenerationLedger,

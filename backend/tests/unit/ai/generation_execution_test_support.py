@@ -10,7 +10,7 @@ from app.ai.generation.generation_contracts import (
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationLedger,
     GenerationSendKind,
 )
@@ -45,7 +45,7 @@ def generation_request(*, allow_json: bool = False) -> GenerationRequest:
 
 
 def execution_identity(base: GenerationRequest, limit: int = 3) -> str:
-    from app.ai.generation_execution_ledger import (
+    from app.ai.generation.generation_execution_ledger import (
         GenerationExecutionIdentity,
         GenerationRecoveryPolicy,
     )

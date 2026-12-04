@@ -8,7 +8,7 @@ from app.ai.generation.generation_contracts import (
     RawToolArguments,
 )
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationExecutionIdentity,
     GenerationOutcomeStatus,

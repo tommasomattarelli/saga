@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import dependencies
 from app.ai.generation.generation_contracts import GenerationIdentity, OutputLimit
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationAttempt,
     GenerationExecutionError,
     GenerationExecutionIdentity,

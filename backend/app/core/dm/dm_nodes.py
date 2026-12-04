@@ -14,12 +14,12 @@ from langchain_core.runnables import RunnableConfig
 
 from app.ai.context import build_context
 from app.ai.generation.generation_errors import Adapter
-from app.ai.generation.reasoning import attach_reasoning
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationOutcomeStatus,
     InMemoryGenerationLedger,
 )
+from app.ai.generation.reasoning import attach_reasoning
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, render_dm_prompt
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import usage_scope

@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,
     InMemoryGenerationLedger,
@@ -81,7 +81,7 @@ async def invoke_with(
             )
         ),
     )
-    from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
+    from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
 
     monkeypatch.setattr(
         "app.ai.npc_director.get_generation_recovery_policy",
