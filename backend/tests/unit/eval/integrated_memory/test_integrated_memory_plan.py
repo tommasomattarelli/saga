@@ -97,7 +97,7 @@ def test_integrated_fingerprint_includes_root_config(monkeypatch) -> None:
 
     from eval.integrated_memory.plan import _fingerprint
 
-    root = Path(__file__).resolve().parents[3]
+    root = Path(__file__).resolve().parents[4]
     original = _fingerprint(root)
     read_bytes = Path.read_bytes
     monkeypatch.setattr(
