@@ -20,7 +20,7 @@ from app.ai.generation.generation_errors import (
     classify_failure,
 )
 from app.ai.providers.usage import UsageMetadata
-from app.memory.generation_receipts import decode_receipt, encode_receipt
+from app.memory.generation.generation_receipts import decode_receipt, encode_receipt
 from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
 from app.models.memory_generation import MemoryGeneration
 from tests.integration.memory.job_support import job_sources, new_identity_job, send_identity

@@ -10,7 +10,7 @@ from app.ai.generation.generation_contracts import (
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.memory.generation_receipts import encode_receipt
+from app.memory.generation.generation_receipts import encode_receipt
 from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryJobExecutionIdentity,

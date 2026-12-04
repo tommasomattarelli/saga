@@ -14,8 +14,8 @@ from app.ai.generation.generation_contracts import (
 from app.ai.generation.generation_errors import Adapter
 from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
 from app.memory.batch.batch_input import load_batch_input
-from app.memory.generation_ledger import DurableMemoryGenerationLedger
-from app.memory.generation_receipts import encode_receipt
+from app.memory.generation.generation_ledger import DurableMemoryGenerationLedger
+from app.memory.generation.generation_receipts import encode_receipt
 from app.memory.jobs.job_claims import claim_job, fail_claim, retry_job
 from app.memory.jobs.job_requests import restore_job_requests
 from app.memory.jobs.job_scheduler import coordinate_memory

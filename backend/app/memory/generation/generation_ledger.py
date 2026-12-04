@@ -23,7 +23,7 @@ from app.ai.generation.generation_execution_ledger import (
     SendReservation,
 )
 from app.ai.response.response_validation import DiagnosticCode, Normalization, ValidationDiagnostic
-from app.memory.generation_receipts import decode_receipt, encode_receipt
+from app.memory.generation.generation_receipts import decode_receipt, encode_receipt
 from app.memory.jobs.job_claims import JobClaim, load_claim
 from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,

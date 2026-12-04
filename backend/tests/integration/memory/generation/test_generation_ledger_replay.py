@@ -16,7 +16,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationSendKind,
     SendOutcome,
 )
-from app.memory.generation_ledger import DurableMemoryGenerationLedger
+from app.memory.generation.generation_ledger import DurableMemoryGenerationLedger
 from app.memory.jobs.job_claims import claim_job, fail_claim
 from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
 from app.models.memory_generation import MemoryGeneration

@@ -9,7 +9,7 @@ from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.generation.reasoning import attach_reasoning, extract_reasoning, get_reasoning_config
 from app.ai.providers.schemas import REASONING_KEY
 from app.core.dm.dm_helpers import messages_to_raw
-from app.memory.generation_receipts import encode_receipt
+from app.memory.generation.generation_receipts import encode_receipt
 
 
 def _raw(reasoning: str = "the hidden chain") -> str:

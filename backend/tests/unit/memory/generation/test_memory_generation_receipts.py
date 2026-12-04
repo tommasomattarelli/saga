@@ -9,7 +9,7 @@ from app.ai.generation.generation_contracts import (
     RawToolArguments,
 )
 from app.ai.providers.usage import UsageMetadata
-from app.memory.generation_receipts import decode_receipt, encode_receipt
+from app.memory.generation.generation_receipts import decode_receipt, encode_receipt
 
 
 def test_raw_receipt_round_trips_without_candidate_duplication() -> None:

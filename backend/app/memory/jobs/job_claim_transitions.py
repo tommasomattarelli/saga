@@ -10,7 +10,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationOutcomeStatus,
     GenerationSendKind,
 )
-from app.memory.generation_receipts import decode_receipt
+from app.memory.generation.generation_receipts import decode_receipt
 from app.memory.jobs.job_contracts import (
     MemoryGenerationRequestIdentitySnapshot,
     MemoryJobExecutionIdentity,

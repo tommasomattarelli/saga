@@ -238,6 +238,6 @@ def verify_generation_send_snapshots(
             ):
                 raise ValueError("A durable generation request identity is invalid.")
         if generation.receipt is not None:
-            from app.memory.generation_receipts import decode_receipt
+            from app.memory.generation.generation_receipts import decode_receipt
 
             decode_receipt(generation.receipt, generation.raw_candidate)

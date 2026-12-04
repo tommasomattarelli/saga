@@ -30,7 +30,7 @@ from app.ai.response.response_validation import (
     Normalization,
     ValidationDiagnostic,
 )
-from app.memory.generation_ledger import DurableMemoryGenerationLedger
+from app.memory.generation.generation_ledger import DurableMemoryGenerationLedger
 from app.models.memory_generation import MemoryGeneration
 from tests.integration.memory.generation_ledger_support import (
     LedgerPayload,

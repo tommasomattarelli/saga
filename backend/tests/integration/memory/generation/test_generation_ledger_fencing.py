@@ -11,7 +11,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationSendKind,
     SendOutcome,
 )
-from app.memory.generation_ledger import DurableMemoryGenerationLedger
+from app.memory.generation.generation_ledger import DurableMemoryGenerationLedger
 from tests.integration.memory.generation_ledger_support import create_ledger_fixture
 from tests.integration.memory.storage_support import HistoryFixture
 
