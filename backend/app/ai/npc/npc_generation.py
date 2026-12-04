@@ -17,6 +17,7 @@ from pydantic import (
 )
 from pydantic.fields import FieldInfo
 
+from app.ai.context.session_affinity import campaign_session_affinity
 from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
@@ -39,7 +40,6 @@ from app.ai.response.response_validation import (
     validation_diagnostics,
 )
 from app.ai.router import ModelConfig
-from app.ai.session_affinity import campaign_session_affinity
 from app.core.psychology import DEFAULT_PSYCHOLOGY
 from app.models.psychology import PsychologyDef
 

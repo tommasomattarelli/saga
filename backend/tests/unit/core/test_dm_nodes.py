@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from app.ai.context import GameContext
+from app.ai.context.context import GameContext
 
 
 def _make_state(**overrides) -> dict:

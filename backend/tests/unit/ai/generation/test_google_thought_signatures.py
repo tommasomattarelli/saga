@@ -16,7 +16,7 @@ from uuid import UUID
 import pytest
 from google.genai import types as genai_types
 
-from app.ai.context import GameContext
+from app.ai.context.context import GameContext
 from app.ai.prompts.dm import DMPromptContext, DMPromptState
 from app.ai.providers.google import GoogleProvider
 from app.ai.router import ModelConfig

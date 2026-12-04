@@ -320,7 +320,7 @@ async def test_empty_absent_refusal_and_truncated_text_are_preserved() -> None:
 
 @pytest.mark.asyncio
 async def test_session_affinity_survives_send_on_resolved_copy() -> None:
-    from app.ai.session_affinity import campaign_provider, campaign_session
+    from app.ai.context.session_affinity import campaign_provider, campaign_session
 
     original = LocalProvider(provider_kind="openrouter")
     requests: list[httpx.Request] = []

@@ -211,7 +211,7 @@ async def get_user_generation(user_id: uuid.UUID | str) -> tuple[AIProvider, Mod
     if config.provider == "openrouter" and _load_config().get("generation", {}).get(
         "openrouter_session_affinity", True
     ):
-        from app.ai.session_affinity import campaign_provider
+        from app.ai.context.session_affinity import campaign_provider
 
         provider = campaign_provider(provider)
     return provider, config

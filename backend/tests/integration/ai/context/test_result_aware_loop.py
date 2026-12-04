@@ -2,7 +2,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.ai.context import build_context
+from app.ai.context.context import build_context
 from app.ai.prompts.dm import RecalledFact
 from app.ai.providers.schemas import ToolCall
 from app.ai.router import get_gameplay_config
@@ -166,7 +166,7 @@ async def test_step_prompt_refreshes_mutations_but_loads_history_and_recall_once
     with (
         patch("app.core.dm.dm_nodes.build_context", wraps=build_context) as context,
         patch(
-            "app.ai.context.recall_facts",
+            "app.ai.context.context.recall_facts",
             new=AsyncMock(return_value=(RecalledFact(content="Remembered checkpoint fact."),)),
         ) as recall,
     ):

@@ -8,6 +8,7 @@ from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import select
 
 from app import dependencies
+from app.ai.context.session_affinity import campaign_session
 from app.ai.credentials import resolve_generation
 from app.ai.generation.generation_errors import Adapter
 from app.ai.generation.generation_execution import GenerationExecutionError, GenerationProvider
@@ -15,7 +16,6 @@ from app.ai.generation.generation_execution_ledger import GenerationRecoveryPoli
 from app.ai.providers.base import AIProvider, get_provider
 from app.ai.providers.local import LocalProvider
 from app.ai.router import ModelConfig
-from app.ai.session_affinity import campaign_session
 from app.config_loader import load_saga_config
 from app.exceptions import ForbiddenError, UnauthorizedError, ValidationError
 from app.memory.batch_input import load_batch_input

@@ -6,10 +6,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.ai.context import build_context
+from app.ai.context.context import build_context
+from app.ai.context.recalled_memories import _canonical_refs, _fact_ages, recall_facts
 from app.ai.embeddings.embedding_config import legacy_space
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, RecalledFact
-from app.ai.recalled_memories import _canonical_refs, _fact_ages, recall_facts
 from app.memory.context_snapshot import TurnContextSnapshot
 from app.memory.document_contracts import (
     CanonicalReference,
@@ -91,16 +91,16 @@ def _hit() -> HybridHit:
 @pytest.fixture
 def env(mocker):
     config = RecallConfig()
-    mocker.patch("app.ai.recalled_memories.get_recall_config", return_value=config)
+    mocker.patch("app.ai.context.recalled_memories.get_recall_config", return_value=config)
     lexical = mocker.patch(
-        "app.ai.recalled_memories.build_lexical_query", return_value="lyra:* | map"
+        "app.ai.context.recalled_memories.build_lexical_query", return_value="lyra:* | map"
     )
-    search = mocker.patch("app.ai.recalled_memories.search_hybrid_facts", return_value=[])
-    ages = mocker.patch("app.ai.recalled_memories._fact_ages", return_value={})
+    search = mocker.patch("app.ai.context.recalled_memories.search_hybrid_facts", return_value=[])
+    ages = mocker.patch("app.ai.context.recalled_memories._fact_ages", return_value={})
     rank = mocker.patch(
-        "app.ai.recalled_memories.rank_hits", side_effect=lambda hits, **kwargs: list(hits)
+        "app.ai.context.recalled_memories.rank_hits", side_effect=lambda hits, **kwargs: list(hits)
     )
-    logger = mocker.patch("app.ai.recalled_memories.logger")
+    logger = mocker.patch("app.ai.context.recalled_memories.logger")
     return SimpleNamespace(
         config=config, lexical=lexical, search=search, ages=ages, rank=rank, logger=logger
     )
@@ -246,7 +246,8 @@ async def test_recall_failure_never_breaks_build_context(env, mocker):
 @pytest.mark.asyncio
 async def test_disabled_recall_skips_retrieval(env, mocker):
     mocker.patch(
-        "app.ai.recalled_memories.get_recall_config", return_value=RecallConfig(enabled=False)
+        "app.ai.context.recalled_memories.get_recall_config",
+        return_value=RecallConfig(enabled=False),
     )
     snapshot = _snapshot()
     prepared = _prepared(snapshot.campaign_id, snapshot.recall_snapshot.index_id)
@@ -260,7 +261,8 @@ async def test_disabled_recall_skips_retrieval(env, mocker):
 @pytest.mark.asyncio
 async def test_unexpected_config_failure_returns_empty_facts(env, mocker):
     mocker.patch(
-        "app.ai.recalled_memories.get_recall_config", side_effect=RuntimeError("bad config")
+        "app.ai.context.recalled_memories.get_recall_config",
+        side_effect=RuntimeError("bad config"),
     )
     snapshot = _snapshot()
 

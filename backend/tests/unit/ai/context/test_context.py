@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from app.ai.context import build_context
+from app.ai.context.context import build_context
 from app.ai.prompts.dm import DMPromptContext, DMPromptState
 from app.memory.context_snapshot import HistoryMessage, TurnContextSnapshot
 from app.models.quest import QuestRegistry
@@ -42,7 +42,7 @@ async def test_build_context_uses_frozen_snapshot_without_campaign_reads(mocker)
     db.execute = mocker.AsyncMock(
         side_effect=AssertionError("snapshot path queried campaign/history")
     )
-    mocker.patch("app.ai.context.recall_facts", mocker.AsyncMock(return_value=()))
+    mocker.patch("app.ai.context.context.recall_facts", mocker.AsyncMock(return_value=()))
 
     context = await build_context(turn_context, "Current action", db)
 
@@ -60,7 +60,7 @@ async def test_build_context_preserves_all_history_without_token_truncation(mock
     turn_context = snapshot(
         (HistoryMessage("user", "x" * 5000), HistoryMessage("assistant", "y" * 5000))
     )
-    mocker.patch("app.ai.context.recall_facts", mocker.AsyncMock(return_value=()))
+    mocker.patch("app.ai.context.context.recall_facts", mocker.AsyncMock(return_value=()))
 
     context = await build_context(turn_context, "current", mocker.Mock())
 

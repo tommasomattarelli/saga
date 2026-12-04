@@ -2,6 +2,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import cast
 
+from app.ai.context.session_affinity import campaign_session_affinity
 from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
@@ -24,7 +25,6 @@ from app.ai.response.response_validation import (
     validate_response,
 )
 from app.ai.router import ModelConfig
-from app.ai.session_affinity import campaign_session_affinity
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
 from app.memory.producer_contracts import (
     BatchPayload,

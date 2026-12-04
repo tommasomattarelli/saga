@@ -8,10 +8,10 @@ import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.context.session_affinity import campaign_session
 from app.ai.generation.generation_context import generation_context
 from app.ai.prompts.dm import DMPromptContext
 from app.ai.router import get_gameplay_config, validate_user_generation
-from app.ai.session_affinity import campaign_session
 from app.api.rate_limit import limiter, turns_limit
 from app.core.action_policy import get_action_policy
 from app.core.dm.dm_graph import dm_graph

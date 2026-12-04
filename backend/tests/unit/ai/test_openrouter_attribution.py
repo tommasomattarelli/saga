@@ -4,9 +4,9 @@ from uuid import uuid4
 import pytest
 
 from app.ai import router
+from app.ai.context.session_affinity import campaign_provider, campaign_session
 from app.ai.providers import base as provider_base
 from app.ai.providers.local import LocalProvider
-from app.ai.session_affinity import campaign_provider, campaign_session
 
 
 def test_openrouter_client_sends_attribution_headers(monkeypatch: pytest.MonkeyPatch) -> None:

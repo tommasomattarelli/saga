@@ -12,7 +12,8 @@ import structlog
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 
-from app.ai.context import build_context
+from app.ai.context.context import build_context
+from app.ai.context.session_affinity import campaign_session_affinity
 from app.ai.generation.generation_errors import Adapter
 from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
@@ -25,7 +26,6 @@ from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KE
 from app.ai.providers.usage import usage_scope
 from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 from app.ai.router import get_generation_recovery_policy, get_user_generation
-from app.ai.session_affinity import campaign_session_affinity
 from app.core.death import check_player_death
 from app.core.dm.dialogue_composition import clean_narration, compose_segments, transcript
 from app.core.dm.dialogue_reminder import dialogue_reminder
