@@ -8,12 +8,15 @@ from sqlalchemy import text
 from app.models.base import Base
 from app.models.memory_document import MemorySummary
 from app.models.turn import Turn
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
 from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.jobs.test_job_reconciliation import outputs
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
+)
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
 )
 
 

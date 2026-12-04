@@ -12,8 +12,8 @@ from app.models.quest import QuestRegistry
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
 from app.schemas.campaign import TurnResponse, TurnSubmit
-from app.services.action_claims import ActionClaim, load_action_claim
-from app.services.action_errors import context_changed
+from app.services.actions.action_claims import ActionClaim, load_action_claim
+from app.services.actions.action_errors import context_changed
 from app.services.save_service import create_campaign_save
 
 

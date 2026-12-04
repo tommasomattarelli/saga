@@ -7,7 +7,10 @@ from app.api.journal import get_journal
 from app.api.saves import create_save, load_save
 from app.models.campaign import Campaign
 from app.schemas.save import SaveCreate
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 

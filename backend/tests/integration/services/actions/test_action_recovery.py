@@ -7,7 +7,10 @@ from sqlalchemy import func, select
 from app.core.rules.action_policy import ActionPolicy
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 

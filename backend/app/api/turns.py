@@ -22,9 +22,9 @@ from app.exceptions import AIProviderError, ValidationError
 from app.models.user import User
 from app.schemas.campaign import TurnResponse, TurnSubmit
 from app.security.auth import get_current_user
-from app.services.action_claims import ActionClaim, claim_action, interrupt_action
-from app.services.action_errors import ActionError
-from app.services.action_persistence import publish_action
+from app.services.actions.action_claims import ActionClaim, claim_action, interrupt_action
+from app.services.actions.action_errors import ActionError
+from app.services.actions.action_persistence import publish_action
 
 logger = structlog.get_logger()
 router = APIRouter()

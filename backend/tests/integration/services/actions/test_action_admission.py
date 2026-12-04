@@ -13,8 +13,11 @@ from app.models.campaign import Campaign
 from app.models.memory_job import MemoryJob, MemoryJobTerminalReason
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
 from tests.integration.gameplay.test_memory_pipeline_cutover import PipelineProvider
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 

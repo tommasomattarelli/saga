@@ -19,8 +19,8 @@ from app.models.history import HistoryContinuation
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
 from app.schemas.campaign import TurnResponse, TurnSubmit
-from app.services.action_admission import check_action_capacity
-from app.services.action_errors import ActionError, context_changed
+from app.services.actions.action_admission import check_action_capacity
+from app.services.actions.action_errors import ActionError, context_changed
 
 
 @dataclass(frozen=True)

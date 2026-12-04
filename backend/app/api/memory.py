@@ -12,7 +12,7 @@ from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_job import MemoryJob
 from app.models.user import User
 from app.security.auth import get_current_user
-from app.services.action_errors import context_changed
+from app.services.actions.action_errors import context_changed
 
 router = APIRouter()
 

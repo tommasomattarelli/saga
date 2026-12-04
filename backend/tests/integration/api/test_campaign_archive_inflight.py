@@ -4,7 +4,10 @@ from uuid import uuid4
 import pytest
 
 from app.exceptions import AIProviderError
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 

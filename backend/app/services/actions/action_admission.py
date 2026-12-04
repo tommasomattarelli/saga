@@ -9,7 +9,7 @@ from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy
 from app.models.memory_document import MemoryState
 from app.models.memory_job import MemoryJob
-from app.services.action_errors import ActionError
+from app.services.actions.action_errors import ActionError
 
 
 async def check_action_capacity(
