@@ -31,8 +31,8 @@ from app.memory.batch.batch_input import load_batch_input
 from app.memory.generation_receipts import decode_receipt
 from app.memory.job_claims import JobClaim
 from app.memory.job_scheduler import coordinate_memory
-from app.memory.producer_prompts import PreparedMemoryRequest
-from app.memory.producers import MemoryGeneration, execute_memory_generation
+from app.memory.producers.producer_prompts import PreparedMemoryRequest
+from app.memory.producers.producers import MemoryGeneration, execute_memory_generation
 from app.models.campaign import Campaign
 from app.models.memory_generation import MemoryGeneration as PersistedMemoryGeneration
 from app.models.memory_job import MemoryJob

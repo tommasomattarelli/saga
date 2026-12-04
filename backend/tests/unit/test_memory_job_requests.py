@@ -55,7 +55,8 @@ def test_global_round_trip_and_templates_are_not_read_during_restore(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from app.ai.prompts import loader
-    from app.memory import job_requests, producer_prompts
+    from app.memory import job_requests
+    from app.memory.producers import producer_prompts
 
     batch = source()
     manifest = job_requests.build_job_manifest(

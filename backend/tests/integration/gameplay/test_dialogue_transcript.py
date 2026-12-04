@@ -7,7 +7,7 @@ from sqlalchemy import select
 from app.ai.providers.schemas import ToolCall
 from app.dependencies import get_db_context
 from app.memory.batch.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
+from app.memory.producers.producer_prompts import prepare_request
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
 from app.models.turn import Turn
 from app.schemas.campaign import TurnResponse

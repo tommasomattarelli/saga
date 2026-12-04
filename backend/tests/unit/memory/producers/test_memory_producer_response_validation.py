@@ -3,16 +3,16 @@ import json
 import pytest
 
 from app.ai.router import ModelConfig
-from app.memory.producer_prompts import ProducerKind
+from app.memory.producers.producer_prompts import ProducerKind
 from app.memory.production_policy import GlobalPolicy
-from tests.unit.test_memory_producers import request
+from tests.unit.memory.producers.test_memory_producers import request
 
 
 def test_memory_receipt_validator_accepts_each_real_contract() -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.memory.document_contracts import GlobalPayload, SummaryPayload
-    from app.memory.producer_contracts import BatchPayload, FactsPayload
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producer_contracts import BatchPayload, FactsPayload
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     config = ModelConfig(
         provider="local",
@@ -61,7 +61,7 @@ def test_memory_receipt_validator_accepts_each_real_contract() -> None:
 def test_memory_receipt_validator_accepts_cumulative_correction_derivation() -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.memory.document_contracts import SummaryPayload
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     prepared = request("summary")
     generation_request = build_generation_request(
@@ -87,7 +87,7 @@ def test_memory_receipt_validator_accepts_cumulative_correction_derivation() -> 
 
 def test_memory_receipt_validator_rejects_changed_frozen_source_prefix() -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     prepared = request("summary")
     generation_request = build_generation_request(
@@ -128,8 +128,8 @@ def test_memory_receipt_validator_rejects_context_failures_with_safe_diagnostics
 ) -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response.response_validation import ResponseValidationError
-    from app.memory.producer_contracts import MemoryOutputError
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producer_contracts import MemoryOutputError
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     fact: dict[str, object] = {
         "content": "Mira hid the key.",
@@ -169,7 +169,7 @@ def test_memory_receipt_validator_rejects_context_failures_with_safe_diagnostics
 def test_memory_receipt_validator_never_exposes_raw_receipt_diagnostics() -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response.response_validation import ResponseValidationError
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     prepared = request("summary")
     generation_request = build_generation_request(
@@ -196,7 +196,7 @@ def test_memory_receipt_validator_never_exposes_raw_receipt_diagnostics() -> Non
 def test_memory_receipt_validator_enforces_policy_fact_limit_locally() -> None:
     from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response.response_validation import ResponseValidationError
-    from app.memory.producers import build_generation_request, memory_response_validator
+    from app.memory.producers.producers import build_generation_request, memory_response_validator
 
     fact = {
         "content": "Mira hid the key.",

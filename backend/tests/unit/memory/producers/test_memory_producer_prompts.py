@@ -1,15 +1,20 @@
 from app.ai.prompts.loader import template
 from app.config_loader import load_saga_config
 from app.memory.graph_config import get_graph_config
-from app.memory.producer_examples import worked_example
-from app.memory.producer_prompts import (
+from app.memory.producers.producer_examples import worked_example
+from app.memory.producers.producer_prompts import (
     PRODUCER_VERSION,
     canonical,
     digest,
     prepare_request,
 )
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
-from tests.unit.test_memory_producers import facts_policy, request, schema_object, source
+from tests.unit.memory.producers.test_memory_producers import (
+    facts_policy,
+    request,
+    schema_object,
+    source,
+)
 
 
 def test_batch_and_split_prompts_share_specialist_instructions_and_one_output_contract() -> None:
@@ -110,15 +115,15 @@ def test_prepared_request_exposes_policy_enriched_schema_without_prompt_duplicat
 
     assert facts_schema["maxItems"] == 4
     assert level_schema["enum"] == ["major", "minor"]
-    from app.memory.producer_prompts import canonical
+    from app.memory.producers.producer_prompts import canonical
 
     assert canonical(schema) not in prepared.executor_system_prompt
     assert "A betrayal" in prepared.executor_system_prompt
 
 
 def test_all_native_prompts_use_real_contract_schemas_and_keep_worked_json_examples() -> None:
-    from app.memory.producer_examples import worked_example
-    from app.memory.producer_prompts import OUTPUT_MODELS, canonical
+    from app.memory.producers.producer_examples import worked_example
+    from app.memory.producers.producer_prompts import OUTPUT_MODELS, canonical
 
     for kind, model in OUTPUT_MODELS.items():
         prepared = (

@@ -10,7 +10,7 @@ from app.memory.job_claims import claim_job
 from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import publish_job
 from app.memory.job_requests import build_job_manifest, job_manifest_hash, restore_job_requests
-from app.memory.producer_prompts import PRODUCER_VERSION
+from app.memory.producers.producer_prompts import PRODUCER_VERSION
 from app.models.embedding_index import EmbeddingIndex, EmbeddingRebuildState
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 from app.models.memory_document import MemoryState

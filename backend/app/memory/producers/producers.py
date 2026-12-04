@@ -26,7 +26,7 @@ from app.ai.response.response_validation import (
 )
 from app.ai.router import ModelConfig
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
-from app.memory.producer_contracts import (
+from app.memory.producers.producer_contracts import (
     BatchPayload,
     FactsPayload,
     MemoryOutputError,
@@ -34,7 +34,7 @@ from app.memory.producer_contracts import (
     resolve_facts,
     validate_facts_context,
 )
-from app.memory.producer_prompts import (
+from app.memory.producers.producer_prompts import (
     MemoryPayload,
     PreparedMemoryRequest,
     canonical,

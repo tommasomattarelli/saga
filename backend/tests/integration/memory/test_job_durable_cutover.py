@@ -5,7 +5,7 @@ from app.memory.batch.batch_input import load_batch_input
 from app.memory.job_claims import retry_job
 from app.memory.job_requests import restore_job_requests
 from app.memory.job_scheduler import coordinate_memory
-from app.memory.producers import build_generation_request
+from app.memory.producers.producers import build_generation_request
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
 from app.models.user import User

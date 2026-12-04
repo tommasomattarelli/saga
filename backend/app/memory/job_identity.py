@@ -14,8 +14,8 @@ from app.memory.job_contracts import (
     MemoryJobManifest,
 )
 from app.memory.job_requests import restore_job_requests
-from app.memory.producer_prompts import PreparedMemoryRequest
-from app.memory.producers import build_generation_request
+from app.memory.producers.producer_prompts import PreparedMemoryRequest
+from app.memory.producers.producers import build_generation_request
 from app.memory.production_policy import FactsPolicy
 
 _session_scope: ContextVar[str | None] = ContextVar("memory_job_session_scope", default=None)

@@ -2,8 +2,13 @@ import pytest
 
 from app.ai.router import ModelConfig
 from app.memory.batch.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
-from tests.unit.test_memory_producers import facts_policy, request, schema_object, source
+from app.memory.producers.producer_prompts import prepare_request
+from tests.unit.memory.producers.test_memory_producers import (
+    facts_policy,
+    request,
+    schema_object,
+    source,
+)
 
 
 def test_request_hashes_track_source_and_instruction_independently() -> None:
@@ -36,7 +41,7 @@ def test_generation_request_factory_freezes_each_memory_role_and_effective_polic
 
     from app.ai.context.session_affinity import campaign_session
     from app.ai.generation.generation_contracts import FormatMode
-    from app.memory.producers import build_generation_request
+    from app.memory.producers.producers import build_generation_request
 
     config = ModelConfig(
         provider="openrouter",
@@ -72,7 +77,7 @@ def test_generation_request_factory_freezes_each_memory_role_and_effective_polic
 def test_generation_request_identity_changes_with_source_policy_model_and_role() -> None:
     from dataclasses import replace
 
-    from app.memory.producers import build_generation_request
+    from app.memory.producers.producers import build_generation_request
 
     config = ModelConfig(
         provider="local",
@@ -122,7 +127,7 @@ def test_generation_request_identity_changes_with_source_policy_model_and_role()
 
 
 def test_generation_request_requires_a_resolved_destination_identity() -> None:
-    from app.memory.producers import build_generation_request
+    from app.memory.producers.producers import build_generation_request
 
     with pytest.raises(ValueError, match="destination fingerprint"):
         build_generation_request(

@@ -15,8 +15,8 @@ from app.ai.providers import base
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_generation, get_generation_recovery_policy, get_user_generation
 from app.memory.batch.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
-from app.memory.producers import execute_memory_generation
+from app.memory.producers.producer_prompts import prepare_request
+from app.memory.producers.producers import execute_memory_generation
 from app.memory.production_policy import FactsPolicy
 from app.security.auth import decode_token
 from tests.action_support import action_body

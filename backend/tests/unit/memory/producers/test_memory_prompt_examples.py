@@ -7,9 +7,13 @@ import pytest
 from app.ai.prompts.loader import template
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
-from app.memory.producer_contracts import BatchPayload, FactsPayload
-from app.memory.producer_examples import worked_example
-from app.memory.producer_prompts import PreparedMemoryRequest, ProducerKind, prepare_request
+from app.memory.producers.producer_contracts import BatchPayload, FactsPayload
+from app.memory.producers.producer_examples import worked_example
+from app.memory.producers.producer_prompts import (
+    PreparedMemoryRequest,
+    ProducerKind,
+    prepare_request,
+)
 from app.memory.production_policy import FactsPolicy
 
 
@@ -210,7 +214,7 @@ def test_specialist_instruction_changes_affect_only_requests_using_that_speciali
     template_name: str,
     affected: set[ProducerKind],
 ) -> None:
-    from app.memory import producer_prompts
+    from app.memory.producers import producer_prompts
     from app.memory.production_policy import GlobalPolicy
 
     source = BatchInput.model_validate_json(template("memory_production", "example_source"))

@@ -6,7 +6,11 @@ from uuid import uuid4
 import pytest
 
 from app.memory.batch.batch_source_contracts import BatchInput
-from app.memory.producer_contracts import FactsPayload, MemoryOutputError, resolve_relations
+from app.memory.producers.producer_contracts import (
+    FactsPayload,
+    MemoryOutputError,
+    resolve_relations,
+)
 
 
 def _source(*, operations: list[dict] | None = None) -> BatchInput:

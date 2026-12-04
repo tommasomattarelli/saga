@@ -19,8 +19,8 @@ from app.ai.response.response_validation import (
 from app.core.dm.dm_generation import DMNarrative
 from app.memory.batch.batch_source_contracts import BatchInput, BatchTurnSource
 from app.memory.document_contracts import SummaryPayload
-from app.memory.producer_contracts import FactsPayload
-from app.memory.producer_prompts import prepare_request
+from app.memory.producers.producer_contracts import FactsPayload
+from app.memory.producers.producer_prompts import prepare_request
 from app.memory.production_policy import FactsPolicy, ImportanceLevel
 
 _OUTPUT_MARKER = "Untrusted model output JSON string: "

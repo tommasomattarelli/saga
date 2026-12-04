@@ -14,7 +14,7 @@ from app.memory.job_claims import lock_campaign
 from app.memory.job_coverage import MemoryCoverage, load_coverage
 from app.memory.job_identity import build_execution_identity, current_memory_job_session_scope
 from app.memory.job_requests import build_job_manifest, job_manifest_hash
-from app.memory.producer_prompts import PRODUCER_VERSION, canonical, digest
+from app.memory.producers.producer_prompts import PRODUCER_VERSION, canonical, digest
 from app.memory.production_policy import MemoryProductionPolicy
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy

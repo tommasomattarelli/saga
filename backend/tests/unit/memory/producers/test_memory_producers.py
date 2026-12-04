@@ -14,8 +14,12 @@ from app.ai.generation.generation_execution_ledger import (
 from app.ai.router import ModelConfig
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload
-from app.memory.producer_prompts import PreparedMemoryRequest, ProducerKind, prepare_request
-from app.memory.producers import execute_memory_generation
+from app.memory.producers.producer_prompts import (
+    PreparedMemoryRequest,
+    ProducerKind,
+    prepare_request,
+)
+from app.memory.producers.producers import execute_memory_generation
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
 
 

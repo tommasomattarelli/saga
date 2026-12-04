@@ -20,8 +20,12 @@ from app.ai.generation.generation_execution_ledger import (
 from app.ai.router import ModelConfig
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import SummaryPayload
-from app.memory.producer_prompts import PreparedMemoryRequest, ProducerKind, prepare_request
-from app.memory.producers import (
+from app.memory.producers.producer_prompts import (
+    PreparedMemoryRequest,
+    ProducerKind,
+    prepare_request,
+)
+from app.memory.producers.producers import (
     build_generation_request,
     execute_memory_generation,
 )
@@ -190,7 +194,7 @@ def _facts_json(source_turn: str) -> str:
 async def test_valid_facts_generation_runs_contextual_validation_once(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory import producers
+    from app.memory.producers import producers
 
     prepared = prepared_request("facts")
     config = ModelConfig(
@@ -225,8 +229,8 @@ async def test_valid_facts_generation_runs_contextual_validation_once(
 async def test_context_invalid_facts_are_corrected_before_resolution(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory import producers
-    from app.memory.producer_contracts import FactsPayload
+    from app.memory.producers import producers
+    from app.memory.producers.producer_contracts import FactsPayload
 
     prepared = prepared_request("facts")
     config = ModelConfig(

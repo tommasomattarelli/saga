@@ -22,8 +22,8 @@ from app.memory.job_contracts import (
     MemoryJobManifest,
 )
 from app.memory.job_publication import JobOutput
-from app.memory.producer_prompts import PRODUCER_VERSION, PreparedMemoryRequest
-from app.memory.producers import build_generation_request
+from app.memory.producers.producer_prompts import PRODUCER_VERSION, PreparedMemoryRequest
+from app.memory.producers.producers import build_generation_request
 from app.models.memory_batch import MemoryBatch
 from app.models.memory_document import MemoryState
 from app.models.memory_generation import MemoryGeneration

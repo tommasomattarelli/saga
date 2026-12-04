@@ -17,7 +17,7 @@ from app.memory.job_claims import JobClaim, load_claim
 from app.memory.job_contracts import MemoryGenerationRequestIdentitySnapshot
 from app.memory.job_identity import config_from_identity
 from app.memory.job_requests import restore_job_requests
-from app.memory.producer_contracts import (
+from app.memory.producers.producer_contracts import (
     FactsPayload,
     MemoryOutputError,
     ResolvedFact,
@@ -25,8 +25,11 @@ from app.memory.producer_contracts import (
     resolve_relations,
     validate_facts,
 )
-from app.memory.producer_prompts import PreparedMemoryRequest, response_contract
-from app.memory.producers import build_generation_request
+from app.memory.producers.producer_prompts import (
+    PreparedMemoryRequest,
+    response_contract,
+)
+from app.memory.producers.producers import build_generation_request
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy
 from app.models.memory_batch import MemoryBatch

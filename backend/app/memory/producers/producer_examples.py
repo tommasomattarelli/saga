@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from app.ai.prompts.loader import template
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import FactImportance, GlobalPayload, SummaryPayload
-from app.memory.producer_contracts import (
+from app.memory.producers.producer_contracts import (
     BatchPayload,
     FactsPayload,
     validate_facts,
@@ -16,7 +16,7 @@ from app.memory.producer_contracts import (
 from app.memory.production_policy import FactsPolicy
 
 if TYPE_CHECKING:
-    from app.memory.producer_prompts import ProducerKind
+    from app.memory.producers.producer_prompts import ProducerKind
 
 
 def _payload(kind: ProducerKind, raw: str, facts_policy: FactsPolicy) -> BaseModel:
@@ -58,7 +58,7 @@ def _source(kind: ProducerKind) -> BatchInput:
 
 
 def worked_example(kind: ProducerKind, facts_policy: FactsPolicy) -> str:
-    from app.memory.producer_prompts import canonical
+    from app.memory.producers.producer_prompts import canonical
 
     source_name = "memory_global" if kind == "global" else "memory_production"
     source = _source(kind)

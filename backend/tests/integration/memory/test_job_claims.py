@@ -19,7 +19,7 @@ from app.memory.generation_receipts import encode_receipt
 from app.memory.job_claims import claim_job, fail_claim, retry_job
 from app.memory.job_requests import restore_job_requests
 from app.memory.job_scheduler import coordinate_memory
-from app.memory.producers import execute_memory_generation
+from app.memory.producers.producers import execute_memory_generation
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_generation import MemoryGeneration

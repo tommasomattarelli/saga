@@ -12,8 +12,8 @@ from app.memory.job_claims import JobClaim, claim_job
 from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import JobOutput, publish_job
 from app.memory.job_requests import build_job_manifest, job_manifest_hash, restore_job_requests
-from app.memory.producer_contracts import MemoryOutputError
-from app.memory.producer_prompts import PRODUCER_VERSION
+from app.memory.producers.producer_contracts import MemoryOutputError
+from app.memory.producers.producer_prompts import PRODUCER_VERSION
 from app.models.campaign import Campaign, Difficulty
 from app.models.embedding_index import EmbeddingIndex, EmbeddingRebuildState
 from app.models.history import HistoryContinuation, MemoryPolicy

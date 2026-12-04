@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import SummaryPayload
-from app.memory.producer_contracts import (
+from app.memory.producers.producer_contracts import (
     BatchPayload,
     FactsPayload,
     GeneratedEntity,
