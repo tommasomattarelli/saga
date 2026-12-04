@@ -9,9 +9,13 @@ from sqlalchemy import select, text
 from app.ai.credentials import resolve_generation
 from app.memory.batch.batch_input import load_batch_input, load_turn_input
 from app.memory.job_claims import JobClaim, claim_job
-from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import JobOutput, publish_job
-from app.memory.job_requests import build_job_manifest, job_manifest_hash, restore_job_requests
+from app.memory.jobs.job_identity import build_execution_identity
+from app.memory.jobs.job_requests import (
+    build_job_manifest,
+    job_manifest_hash,
+    restore_job_requests,
+)
 from app.memory.producers.producer_contracts import MemoryOutputError
 from app.memory.producers.producer_prompts import PRODUCER_VERSION
 from app.models.campaign import Campaign, Difficulty

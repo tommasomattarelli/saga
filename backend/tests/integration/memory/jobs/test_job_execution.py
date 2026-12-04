@@ -20,8 +20,8 @@ from tests.integration.memory.job_support import (
     configure_local_generation,
     configure_openrouter_generation,
 )
+from tests.integration.memory.jobs.test_job_scheduler import active_history
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_scheduler import active_history
 
 
 class ControlledProvider(AIProvider):

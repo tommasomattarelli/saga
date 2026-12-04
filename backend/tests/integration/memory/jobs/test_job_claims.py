@@ -17,8 +17,8 @@ from app.memory.batch.batch_input import load_batch_input
 from app.memory.generation_ledger import DurableMemoryGenerationLedger
 from app.memory.generation_receipts import encode_receipt
 from app.memory.job_claims import claim_job, fail_claim, retry_job
-from app.memory.job_requests import restore_job_requests
 from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_requests import restore_job_requests
 from app.memory.producers.producers import execute_memory_generation
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
@@ -31,8 +31,8 @@ from tests.integration.memory.job_support import (
     persist_durable_generations,
     send_identity,
 )
+from tests.integration.memory.jobs.test_job_scheduler import active_history
 from tests.integration.memory.storage_support import HistoryFixture, production_policy
-from tests.integration.memory.test_job_scheduler import active_history
 
 
 async def _fail_claim_cycle(

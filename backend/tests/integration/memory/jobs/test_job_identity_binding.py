@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from app.memory.job_contracts import (
+from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryGenerationRequestIdentitySnapshot,
     MemoryJobExecutionIdentity,

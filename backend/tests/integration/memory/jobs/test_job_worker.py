@@ -12,10 +12,10 @@ from app.models.memory_document import MemorySummary
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
 from tests.integration.memory.job_support import configure_local_generation
+from tests.integration.memory.jobs.test_job_execution import ControlledProvider
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
+from tests.integration.memory.jobs.test_job_scheduler import active_history
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_execution import ControlledProvider
-from tests.integration.memory.test_job_publication import _claimed_job
-from tests.integration.memory.test_job_scheduler import active_history
 
 
 async def test_integrated_replay_persists_source_before_real_memory_jobs(

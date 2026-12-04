@@ -7,9 +7,13 @@ from sqlalchemy import select
 from app.ai.router import ModelConfig
 from app.memory.history import history_path
 from app.memory.job_claims import claim_job
-from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import publish_job
-from app.memory.job_requests import build_job_manifest, job_manifest_hash, restore_job_requests
+from app.memory.jobs.job_identity import build_execution_identity
+from app.memory.jobs.job_requests import (
+    build_job_manifest,
+    job_manifest_hash,
+    restore_job_requests,
+)
 from app.memory.producers.producer_prompts import PRODUCER_VERSION
 from app.models.embedding_index import EmbeddingIndex, EmbeddingRebuildState
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
@@ -23,8 +27,8 @@ from tests.integration.memory.job_support import (
     outputs_for,
     persist_durable_generations,
 )
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 def _index(fixture: HistoryFixture) -> EmbeddingIndex:

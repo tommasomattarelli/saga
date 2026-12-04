@@ -4,11 +4,11 @@ from app.memory.job_claims import JobClaim, claim_job, fail_claim
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
 )
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 async def _four_turn_memory_history(fixture: HistoryFixture) -> tuple[MemoryJob, JobClaim]:

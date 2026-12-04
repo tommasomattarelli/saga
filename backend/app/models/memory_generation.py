@@ -219,7 +219,7 @@ class MemoryGeneration(Base, UUIDMixin, TimestampMixin):
 def verify_generation_send_snapshots(
     session: Session, _flush_context: object, _instances: object
 ) -> None:
-    from app.memory.job_contracts import MemoryGenerationRequestIdentitySnapshot
+    from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
 
     for generation in session.new.union(session.dirty):
         if not isinstance(generation, MemoryGeneration):

@@ -71,7 +71,7 @@ def test_receipt_decoder_rejects_unknown_or_malformed_envelopes(encoded: str) ->
 
 
 def test_identity_snapshot_serializer_is_canonical_with_unicode_and_integer_limits() -> None:
-    from app.memory.job_contracts import (
+    from app.memory.jobs.job_contracts import (
         MemoryGenerationRequestIdentitySnapshot,
         MemoryOutputLimitSnapshot,
     )

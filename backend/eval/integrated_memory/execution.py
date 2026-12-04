@@ -16,7 +16,7 @@ from app.config_loader import load_saga_config
 from app.main import create_app
 from app.memory.context_snapshot import capture_turn_context
 from app.memory.embedding_lifecycle import new_index
-from app.memory.job_identity import effective_session_affinity, memory_job_session_scope
+from app.memory.jobs.job_identity import effective_session_affinity, memory_job_session_scope
 from app.models.campaign import Campaign
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob

@@ -3,7 +3,7 @@ import uuid
 import pytest
 from pydantic import ValidationError
 
-from app.memory.job_contracts import MemoryJobManifest
+from app.memory.jobs.job_contracts import MemoryJobManifest
 
 
 def test_manifest_is_typed_frozen_and_preserves_ordered_sources() -> None:

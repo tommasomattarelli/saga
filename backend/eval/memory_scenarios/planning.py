@@ -1,6 +1,6 @@
 from pydantic import JsonValue
 
-from app.memory.job_coverage import coverage_counts
+from app.memory.jobs.job_coverage import coverage_counts
 
 
 def batch_plan(

@@ -15,8 +15,8 @@ from app.models.memory_fact import MemoryFact
 from app.models.turn import Turn
 from tests.integration.memory.batch_input_support import payload, recorded_turn
 from tests.integration.memory.job_support import outputs_for
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_publication import _claimed_job
 
 REAL_BATCH = "real_batch_anonymized"
 

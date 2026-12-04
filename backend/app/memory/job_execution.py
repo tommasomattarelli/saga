@@ -22,9 +22,9 @@ from app.memory.batch.batch_input import load_batch_input
 from app.memory.generation_ledger import DurableMemoryGenerationLedger
 from app.memory.job_claim_transitions import INCOMPATIBLE_JOB_REASON
 from app.memory.job_claims import JobClaim, claim_job, fail_claim
-from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import JobOutput, PublicationLeaseExpiredError, publish_job
-from app.memory.job_requests import job_manifest_hash, restore_job_requests
+from app.memory.jobs.job_identity import build_execution_identity
+from app.memory.jobs.job_requests import job_manifest_hash, restore_job_requests
 from app.memory.producers.producer_prompts import PreparedMemoryRequest
 from app.memory.producers.producers import execute_memory_generation
 from app.models.memory_generation import MemoryGeneration

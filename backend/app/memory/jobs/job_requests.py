@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError
 
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload
-from app.memory.job_contracts import MemoryJobManifest
+from app.memory.jobs.job_contracts import MemoryJobManifest
 from app.memory.producers.producer_prompts import (
     PRODUCER_VERSION,
     PreparedMemoryRequest,

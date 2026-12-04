@@ -37,7 +37,11 @@ def facts_policy() -> FactsPolicy:
 
 
 def test_batch_round_trip_freezes_two_ordered_specialists() -> None:
-    from app.memory.job_requests import build_job_manifest, job_manifest_hash, restore_job_requests
+    from app.memory.jobs.job_requests import (
+        build_job_manifest,
+        job_manifest_hash,
+        restore_job_requests,
+    )
 
     batch = source()
     manifest = build_job_manifest("batch", batch, language="it", facts_policy=facts_policy())
@@ -55,7 +59,7 @@ def test_global_round_trip_and_templates_are_not_read_during_restore(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from app.ai.prompts import loader
-    from app.memory import job_requests
+    from app.memory.jobs import job_requests
     from app.memory.producers import producer_prompts
 
     batch = source()
@@ -86,7 +90,7 @@ def test_global_round_trip_and_templates_are_not_read_during_restore(
 def test_restore_rejects_changed_prompt_evidence_and_request_hash() -> None:
     import json
 
-    from app.memory.job_requests import build_job_manifest, restore_job_requests
+    from app.memory.jobs.job_requests import build_job_manifest, restore_job_requests
 
     batch = source()
     manifest = build_job_manifest("batch", batch, language="it", facts_policy=facts_policy())
@@ -114,7 +118,7 @@ def test_restore_rejects_changed_prompt_evidence_and_request_hash() -> None:
 def test_global_restore_rejects_changed_previous_payload_or_source_hash() -> None:
     import json
 
-    from app.memory.job_requests import build_job_manifest, restore_job_requests
+    from app.memory.jobs.job_requests import build_job_manifest, restore_job_requests
 
     batch = source()
     manifest = build_job_manifest(
@@ -149,7 +153,7 @@ def test_global_restore_rejects_changed_previous_payload_or_source_hash() -> Non
 
 
 def test_restore_rejects_changed_source_version_hash_and_role() -> None:
-    from app.memory.job_requests import build_job_manifest, restore_job_requests
+    from app.memory.jobs.job_requests import build_job_manifest, restore_job_requests
 
     batch = source()
     manifest = build_job_manifest("batch", batch, language="it", facts_policy=facts_policy())
@@ -169,7 +173,7 @@ def test_restore_rejects_changed_source_version_hash_and_role() -> None:
 
 
 def test_envelope_rejects_extras_and_manifest_has_no_credentials() -> None:
-    from app.memory.job_requests import build_job_manifest
+    from app.memory.jobs.job_requests import build_job_manifest
 
     manifest = build_job_manifest("batch", source(), language="it", facts_policy=facts_policy())
     assert "api_key" not in manifest.instruction_text.lower()
@@ -177,7 +181,7 @@ def test_envelope_rejects_extras_and_manifest_has_no_credentials() -> None:
     with pytest.raises((ValueError, ValidationError)):
         envelope["unexpected"] = True
         # Parsing is validated by restore, which accepts only the strict versioned shape.
-        from app.memory.job_requests import restore_job_requests
+        from app.memory.jobs.job_requests import restore_job_requests
 
         restore_job_requests(
             manifest.model_copy(update={"instruction_text": json.dumps(envelope)}),

@@ -183,7 +183,7 @@ async def test_recall_stays_on_snapshotted_index_with_vectors_after_cutover(
     from app.models.embedding_index import text_hash
     from app.models.source_embedding import EmbeddingWorkState
     from tests.integration.memory.job_support import outputs_for
-    from tests.integration.memory.test_job_publication import _claimed_job
+    from tests.integration.memory.jobs.test_job_publication import _claimed_job
 
     db_session = history_fixture.session
     campaign = history_fixture.campaign

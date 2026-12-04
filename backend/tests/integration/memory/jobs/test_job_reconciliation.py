@@ -9,8 +9,8 @@ from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
 from app.models.turn import Turn
 from tests.integration.memory.job_support import outputs_for
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 def outputs(generations: tuple[MemoryGeneration, ...]) -> tuple[JobOutput, ...]:

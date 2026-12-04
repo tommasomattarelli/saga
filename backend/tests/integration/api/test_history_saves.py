@@ -9,11 +9,11 @@ from app.models.campaign import Campaign
 from app.models.memory_document import MemoryState
 from app.models.save import Save
 from app.models.turn_request import TurnRequest
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
 )
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 @pytest.mark.asyncio

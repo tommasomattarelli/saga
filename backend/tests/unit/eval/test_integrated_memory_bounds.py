@@ -26,7 +26,7 @@ from app.ai.embeddings.embedding_config import (
 )
 from app.ai.providers.embeddings_openai import OpenAICompatEmbeddingAdapter
 from app.exceptions import AIProviderError
-from app.memory.job_coverage import coverage_counts
+from app.memory.jobs.job_coverage import coverage_counts
 from tests.unit.eval._integrated_sources import integrated_source
 
 

@@ -19,7 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from app.memory.job_contracts import MemoryJobExecutionIdentity, MemoryJobManifest
+from app.memory.jobs.job_contracts import MemoryJobExecutionIdentity, MemoryJobManifest
 from app.models.base import Base, TimestampMixin, UUIDMixin
 from app.models.validated_json import ValidatedJSON
 

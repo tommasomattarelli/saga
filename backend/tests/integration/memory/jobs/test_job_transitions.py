@@ -3,11 +3,11 @@ from sqlalchemy import select
 
 from app.memory.batch.batch_input import load_batch_input
 from app.memory.job_claims import JobClaim, claim_job
-from app.memory.job_coverage import load_coverage
-from app.memory.job_identity import config_from_identity
 from app.memory.job_publication import JobOutput, publish_job
-from app.memory.job_requests import restore_job_requests
 from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_coverage import load_coverage
+from app.memory.jobs.job_identity import config_from_identity
+from app.memory.jobs.job_requests import restore_job_requests
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from tests.integration.memory.job_support import (
     _durable_generation,
@@ -15,8 +15,8 @@ from tests.integration.memory.job_support import (
     outputs_for,
     persist_durable_generations,
 )
+from tests.integration.memory.jobs.test_job_scheduler import active_history
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_job_scheduler import active_history
 
 
 async def reserve_outputs(

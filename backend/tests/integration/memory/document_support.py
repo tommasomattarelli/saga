@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import select
 
 from app.memory.document_contracts import SummaryPayload
-from app.memory.job_contracts import MemoryJobManifest
+from app.memory.jobs.job_contracts import MemoryJobManifest
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 from app.models.memory_document import MemoryState, MemorySummary
 from app.models.memory_generation import MemoryGeneration

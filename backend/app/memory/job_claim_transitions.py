@@ -11,7 +11,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationSendKind,
 )
 from app.memory.generation_receipts import decode_receipt
-from app.memory.job_contracts import (
+from app.memory.jobs.job_contracts import (
     MemoryGenerationRequestIdentitySnapshot,
     MemoryJobExecutionIdentity,
 )

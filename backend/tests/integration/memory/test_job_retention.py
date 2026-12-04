@@ -12,8 +12,8 @@ from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobTerminalReason
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture, production_policy
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 async def _finish_job(

@@ -8,7 +8,7 @@ from sqlalchemy import select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobManifest
+from app.memory.jobs.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobManifest
 from app.models.campaign import Campaign, Difficulty
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from tests.integration.memory.batch.test_batch_storage import batch

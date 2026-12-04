@@ -22,9 +22,9 @@ from app.memory.job_claim_transitions import (
     inspect_role_sends,
     is_integrity_block_reason,
 )
-from app.memory.job_contracts import MemoryJobManifest
-from app.memory.job_identity import build_execution_identity
-from app.memory.job_requests import restore_job_requests
+from app.memory.jobs.job_contracts import MemoryJobManifest
+from app.memory.jobs.job_identity import build_execution_identity
+from app.memory.jobs.job_requests import restore_job_requests
 from app.memory.production_policy import MemoryProductionPolicy
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy

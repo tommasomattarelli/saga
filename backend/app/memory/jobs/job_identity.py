@@ -8,12 +8,12 @@ from uuid import UUID
 
 from app.ai.router import ModelConfig
 from app.memory.batch.batch_source_contracts import BatchInput
-from app.memory.job_contracts import (
+from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryJobExecutionIdentity,
     MemoryJobManifest,
 )
-from app.memory.job_requests import restore_job_requests
+from app.memory.jobs.job_requests import restore_job_requests
 from app.memory.producers.producer_prompts import PreparedMemoryRequest
 from app.memory.producers.producers import build_generation_request
 from app.memory.production_policy import FactsPolicy

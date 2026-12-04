@@ -8,11 +8,11 @@ from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn
 from tests.integration.memory.job_support import outputs_for
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
 )
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 async def test_api_restore_reuses_late_batch_inside_saved_raw_limit_without_new_attempt(
