@@ -7,7 +7,7 @@ from app import dependencies
 from app.core.dm.game_state import GameState
 from app.memory.job_lifecycle import wake_memory_worker
 from app.memory.job_scheduler import coordinate_memory
-from app.memory.operation_storage import add_operation_recording
+from app.memory.operations.operation_storage import add_operation_recording
 from app.models.quest import QuestRegistry
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest

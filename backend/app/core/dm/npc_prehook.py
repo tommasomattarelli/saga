@@ -10,8 +10,8 @@ from app.core.npc_fields import resolve_npc_fields
 from app.core.npc_resolver import resolve_npc
 from app.core.npc_scaffold import create_npc_record
 from app.core.psychology import resolve_psychology
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import ErrorResult, NPCResult, OperationErrorReason
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import ErrorResult, NPCResult, OperationErrorReason
 
 
 @dataclass(frozen=True)

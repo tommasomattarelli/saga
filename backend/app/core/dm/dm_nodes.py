@@ -42,8 +42,8 @@ from app.core.dm.npc_results import flush_interaction_history
 from app.core.dm.operation_recorder import OperationRecorder
 from app.core.npc_resolver import npcs_at_current_location
 from app.exceptions import AIProviderError
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import DeathResult
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import DeathResult
 from app.models.quest import QuestRegistry
 
 _llm_io = logging.getLogger("llm_io")

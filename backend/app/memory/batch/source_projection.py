@@ -3,8 +3,8 @@ from app.memory.batch.batch_source_contracts import (
     SourceOperation,
     SourceOperationPayload,
 )
-from app.memory.operation_contracts import RecordedOperation
-from app.memory.operation_results import DeathResult, NPCResult
+from app.memory.operations.operation_contracts import RecordedOperation
+from app.memory.operations.operation_results import DeathResult, NPCResult
 
 
 def _routine(operation: RecordedOperation) -> bool:

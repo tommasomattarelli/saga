@@ -4,9 +4,9 @@ from unittest.mock import patch
 import pytest
 from pydantic import ValidationError
 
-from app.memory.operation_arguments_v1 import V1_ARGUMENTS
-from app.memory.operation_contracts import OperationPayload, StateDelta
-from app.memory.operation_delta import OperationState, state_delta
+from app.memory.operations.operation_arguments_v1 import V1_ARGUMENTS
+from app.memory.operations.operation_contracts import OperationPayload, StateDelta
+from app.memory.operations.operation_delta import OperationState, state_delta
 
 
 def test_presence_distinguishes_absence_from_null() -> None:

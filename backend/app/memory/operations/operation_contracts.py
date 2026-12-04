@@ -5,8 +5,8 @@ from uuid import UUID, uuid4
 
 from pydantic import Field, JsonValue, field_validator, model_validator
 
-from app.memory.operation_arguments_v1 import V1_ARGUMENTS
-from app.memory.operation_results import (
+from app.memory.operations.operation_arguments_v1 import V1_ARGUMENTS
+from app.memory.operations.operation_results import (
     AttackResult,
     CheckResult,
     DeathResult,

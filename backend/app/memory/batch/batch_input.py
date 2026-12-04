@@ -10,7 +10,7 @@ from app.memory.batch.batch_source_contracts import (
 )
 from app.memory.batch.source_projection import project_operations
 from app.memory.history import HistoryIntegrityError
-from app.memory.operation_contracts import RecordedOperation
+from app.memory.operations.operation_contracts import RecordedOperation
 from app.models.history import MemoryPolicy
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 from app.models.turn import Turn

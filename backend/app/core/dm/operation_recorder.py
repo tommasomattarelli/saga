@@ -2,14 +2,14 @@ from collections.abc import Sequence
 
 from pydantic import JsonValue, TypeAdapter
 
-from app.memory.operation_contracts import (
+from app.memory.operations.operation_contracts import (
     OperationOrigin,
     OperationOutcome,
     OperationPayload,
     OperationResult,
     RecordedOperation,
 )
-from app.memory.operation_delta import OperationState, state_delta
+from app.memory.operations.operation_delta import OperationState, state_delta
 from app.models.quest import QuestRegistry
 
 _ARGUMENTS = TypeAdapter(dict[str, JsonValue])

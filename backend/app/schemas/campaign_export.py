@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StrictInt, field_validator
 
-from app.memory.operation_contracts import OperationPayload
+from app.memory.operations.operation_contracts import OperationPayload
 from app.models.campaign import CampaignStatus, Difficulty
 from app.schemas.campaign_export_history import (
     ExportContinuation,

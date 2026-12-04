@@ -13,8 +13,8 @@ from typing import ClassVar
 from pydantic import BaseModel, ValidationError
 
 from app.ai.prompts.loader import template
-from app.memory.operation_contracts import OperationOutcome
-from app.memory.operation_results import OperationErrorReason
+from app.memory.operations.operation_contracts import OperationOutcome
+from app.memory.operations.operation_results import OperationErrorReason
 from app.memory.updater import apply_typed_updates
 from app.models.quest import QuestRegistry
 

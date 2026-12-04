@@ -1,6 +1,6 @@
 from uuid import UUID, uuid4
 
-from app.memory.operation_contracts import OperationPayload, RecordedOperation
+from app.memory.operations.operation_contracts import OperationPayload, RecordedOperation
 from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 from tests.integration.memory.storage_support import HistoryFixture

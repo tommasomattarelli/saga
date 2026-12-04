@@ -1,7 +1,7 @@
 from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.operation_contracts import RecordedOperation
+from app.memory.operations.operation_contracts import RecordedOperation
 from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 

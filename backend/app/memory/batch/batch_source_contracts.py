@@ -5,8 +5,8 @@ from uuid import UUID
 
 from pydantic import Field, JsonValue
 
-from app.memory.operation_contracts import OperationOrigin, OperationOutcome, StateDelta
-from app.memory.operation_results import (
+from app.memory.operations.operation_contracts import OperationOrigin, OperationOutcome, StateDelta
+from app.memory.operations.operation_results import (
     AttackResult,
     CheckResult,
     DeathResult,

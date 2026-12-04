@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.job_publication import publish_job
-from app.memory.operation_contracts import RecordedOperation
+from app.memory.operations.operation_contracts import RecordedOperation
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_document import MemorySummary

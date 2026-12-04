@@ -17,8 +17,8 @@ from app.core.dm.operation_recorder import OperationRecorder
 from app.core.dm.progress import StepProgress
 from app.core.npc_resolver import npcs_at_current_location
 from app.core.psychology import resolve_psychology
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import ErrorResult, NPCResult
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import ErrorResult, NPCResult
 
 
 async def execute_npc_beat(

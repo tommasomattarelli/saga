@@ -19,8 +19,13 @@ from app.core.dm.npc_beat import execute_npc_beat
 from app.core.dm.operation_recorder import OperationRecorder, capture_state
 from app.core.dm.progress import StepProgress
 from app.core.dm.tool_preflight import preflight_tool_calls
-from app.memory.operation_contracts import OperationResult
-from app.memory.operation_results import AttackResult, CheckResult, ErrorResult, MessageResult
+from app.memory.operations.operation_contracts import OperationResult
+from app.memory.operations.operation_results import (
+    AttackResult,
+    CheckResult,
+    ErrorResult,
+    MessageResult,
+)
 from app.models.quest import QuestRegistry
 
 

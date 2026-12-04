@@ -2,8 +2,8 @@ from app.ai.npc.npc_outcomes import NPCInteraction
 from app.ai.router import get_gameplay_config
 from app.core.dm.npc_context import NPCBeat
 from app.core.dm.operation_recorder import OperationRecorder
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import MessageResult
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import MessageResult
 from app.memory.updater import apply_typed_updates
 
 

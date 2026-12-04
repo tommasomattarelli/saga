@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
-from app.memory.operation_contracts import OperationPayload
+from app.memory.operations.operation_contracts import OperationPayload
 from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 from tests.integration.memory.storage_support import HistoryFixture

@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import JsonValue, TypeAdapter
 
-from app.memory.operation_contracts import AbsentValue, PresentValue, StateDelta
+from app.memory.operations.operation_contracts import AbsentValue, PresentValue, StateDelta
 
 _JSON_OBJECT = TypeAdapter(dict[str, JsonValue])
 
