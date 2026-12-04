@@ -31,8 +31,8 @@ from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn
 from app.models.user import User
 from app.security.encryption import encrypt_api_key
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 async def job_sources(f: HistoryFixture) -> tuple[list[Turn], MemoryBatch, MemoryState]:

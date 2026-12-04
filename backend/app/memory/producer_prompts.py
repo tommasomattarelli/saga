@@ -10,7 +10,7 @@ from pydantic import BaseModel, JsonValue, ValidationError
 
 from app.ai.prompts.loader import template
 from app.ai.response.response_contracts import ResponseContract
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
 from app.memory.graph_config import get_graph_config
 from app.memory.producer_contracts import (

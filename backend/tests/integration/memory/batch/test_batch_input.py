@@ -5,9 +5,10 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import select
 
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.history import HistoryIntegrityError
 from app.models.turn_operation import TurnOperation
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.batch_input_support import (
     op,
     payload,
@@ -15,7 +16,6 @@ from tests.integration.memory.batch_input_support import (
     recorded_turn,
 )
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 async def test_loads_mixed_legacy_and_recorded_sources_in_batch_ordinal_order(

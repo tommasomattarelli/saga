@@ -14,7 +14,7 @@ from app.ai.generation.generation_execution_ledger import InMemoryGenerationLedg
 from app.ai.providers import base
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_generation, get_generation_recovery_policy, get_user_generation
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.producer_prompts import prepare_request
 from app.memory.producers import execute_memory_generation
 from app.memory.production_policy import FactsPolicy

@@ -19,15 +19,15 @@ from app.ai.router import ModelConfig
 from app.core.dm.dm_nodes import post_process_node
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.game_state import GameState
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.producer_prompts import prepare_request
 from app.memory.producers import execute_memory_generation
 from app.models.memory_document import MemoryGlobalCheckpoint, MemorySummary
 from app.models.memory_fact import MemoryFact
 from app.models.quest import QuestRegistry
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.batch_input_support import recorded_turn
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 def tool_state(*, user_id: str, calls: list[dict]) -> dict:

@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.batch_compatibility import batch_is_compatible
+from app.memory.batch.batch_compatibility import batch_is_compatible
 from app.memory.job_coverage import coverage_counts, load_coverage
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy

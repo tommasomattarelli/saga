@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select, text
 
 from app.ai.credentials import resolve_generation
-from app.memory.batch_input import load_batch_input, load_turn_input
+from app.memory.batch.batch_input import load_batch_input, load_turn_input
 from app.memory.job_claims import JobClaim, claim_job
 from app.memory.job_identity import build_execution_identity
 from app.memory.job_publication import JobOutput, publish_job

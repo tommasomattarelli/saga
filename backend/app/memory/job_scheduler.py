@@ -8,7 +8,7 @@ from app.ai.credentials import resolve_generation
 from app.ai.router import get_generation_recovery_policy
 from app.config_loader import load_saga_config
 from app.exceptions import ValidationError
-from app.memory.batch_input import load_batch_input, load_turn_input
+from app.memory.batch.batch_input import load_batch_input, load_turn_input
 from app.memory.job_activation import activate_artifact
 from app.memory.job_claims import lock_campaign
 from app.memory.job_coverage import MemoryCoverage, load_coverage

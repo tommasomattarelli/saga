@@ -11,7 +11,7 @@ from app.ai.credentials import resolve_generation
 from app.ai.router import get_generation_recovery_policy
 from app.config_loader import load_saga_config
 from app.exceptions import ValidationError
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.job_claim_transitions import (
     CANNOT_BIND_IDENTITY_REASON,
     INCOMPATIBLE_JOB_REASON,

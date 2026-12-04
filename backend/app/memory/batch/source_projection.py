@@ -1,4 +1,4 @@
-from app.memory.batch_source_contracts import (
+from app.memory.batch.batch_source_contracts import (
     NPCSourceResult,
     SourceOperation,
     SourceOperationPayload,

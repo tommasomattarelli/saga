@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError
 
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload
 from app.memory.job_contracts import MemoryJobManifest
 from app.memory.producer_prompts import (

@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from app.memory.batch_compatibility import batch_is_compatible
+from app.memory.batch.batch_compatibility import batch_is_compatible
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 from app.models.turn import Turn
 from tests.integration.memory.storage_support import HistoryFixture

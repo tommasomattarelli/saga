@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from eval.memory_scenarios.build import batch_plan, build_scenario, write_scenario
 
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 
 
 def test_batch_plan_reports_explicit_requirement_without_choosing_a_matrix() -> None:

@@ -66,7 +66,7 @@ async def _publish_alternate_batch(
 ) -> tuple[MemoryBatch, MemoryFact]:
     db = fixture.session
     campaign = fixture.campaign
-    from app.memory.batch_input import load_turn_input
+    from app.memory.batch.batch_input import load_turn_input
 
     source = await load_turn_input(db, campaign.id, tuple(turn.id for turn in turns))
     batch = MemoryBatch(

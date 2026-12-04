@@ -61,7 +61,7 @@ async def ordered_batch_ids(campaign_id: UUID) -> tuple[UUID, ...]:
 async def collect_batch_evidence(
     campaign_id: UUID, turns: tuple[PersistedTurnEvidence, ...]
 ) -> tuple[BatchEvidence, ...]:
-    from app.memory.batch_input import load_batch_input
+    from app.memory.batch.batch_input import load_batch_input
     from app.models.memory_batch import MemoryBatchTurn
 
     turn_ids = {turn.turn_id for turn in turns}

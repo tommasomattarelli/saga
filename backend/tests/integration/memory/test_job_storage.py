@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobManifest
 from app.models.campaign import Campaign, Difficulty
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.job_support import (
     job_sources,
     new_attempt,
@@ -18,7 +19,6 @@ from tests.integration.memory.job_support import (
     new_job,
 )
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 @pytest.mark.parametrize(

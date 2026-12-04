@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.job_claims import JobClaim, claim_job
 from app.memory.job_coverage import load_coverage
 from app.memory.job_identity import config_from_identity

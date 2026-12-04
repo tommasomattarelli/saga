@@ -269,7 +269,7 @@ async def test_integrated_fault_injection_recovers_invalid_facts(tmp_path) -> No
     )
     from app.ai.providers.local import LocalProvider
     from app.ai.router import ModelConfig
-    from app.memory.batch_source_contracts import BatchInput
+    from app.memory.batch.batch_source_contracts import BatchInput
     from app.memory.producer_prompts import prepare_request
     from app.memory.producers import execute_memory_generation
     from app.memory.production_policy import FactsPolicy

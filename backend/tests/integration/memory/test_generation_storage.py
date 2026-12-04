@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.ai.generation.generation_contracts import FormatMode
 from app.models.memory_generation import MemoryGeneration
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.job_support import (
     job_sources,
     new_attempt,
@@ -15,7 +16,6 @@ from tests.integration.memory.job_support import (
     new_job,
 )
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 @pytest.mark.parametrize("case", ["mixed_attempt", "mixed_batch", "rewrite_provenance"])

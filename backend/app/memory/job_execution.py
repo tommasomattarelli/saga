@@ -18,7 +18,7 @@ from app.ai.providers.local import LocalProvider
 from app.ai.router import ModelConfig
 from app.config_loader import load_saga_config
 from app.exceptions import ForbiddenError, UnauthorizedError, ValidationError
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.generation_ledger import DurableMemoryGenerationLedger
 from app.memory.job_claim_transitions import INCOMPATIBLE_JOB_REASON
 from app.memory.job_claims import JobClaim, claim_job, fail_claim

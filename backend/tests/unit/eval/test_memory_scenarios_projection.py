@@ -1,8 +1,8 @@
 from uuid import uuid4
 
+from app.memory.batch.source_projection import project_operation, project_operations
 from app.memory.operation_contracts import RecordedOperation
 from app.memory.operation_results import DeathResult
-from app.memory.source_projection import project_operation, project_operations
 
 
 def test_projection_preserves_source_fields_and_projects_npc_result() -> None:

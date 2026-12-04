@@ -1,7 +1,7 @@
 import pytest
 
 from app.ai.router import ModelConfig
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.producer_prompts import prepare_request
 from tests.unit.test_memory_producers import facts_policy, request, schema_object, source
 

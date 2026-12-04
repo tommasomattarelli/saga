@@ -17,7 +17,7 @@ from app.ai.response.response_validation import (
     validate_response,
 )
 from app.core.dm.dm_generation import DMNarrative
-from app.memory.batch_source_contracts import BatchInput, BatchTurnSource
+from app.memory.batch.batch_source_contracts import BatchInput, BatchTurnSource
 from app.memory.document_contracts import SummaryPayload
 from app.memory.producer_contracts import FactsPayload
 from app.memory.producer_prompts import prepare_request

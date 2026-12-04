@@ -1,7 +1,7 @@
 from sqlalchemy import select
 
 from app.ai.credentials import resolve_generation
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.job_claims import retry_job
 from app.memory.job_requests import restore_job_requests
 from app.memory.job_scheduler import coordinate_memory

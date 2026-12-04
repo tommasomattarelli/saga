@@ -27,7 +27,7 @@ from app.ai.providers.local import LocalProvider
 from app.ai.router import ModelConfig, get_generation_recovery_policy
 from app.exceptions import ValidationError
 from app.memory import job_execution
-from app.memory.batch_input import load_batch_input
+from app.memory.batch.batch_input import load_batch_input
 from app.memory.generation_receipts import decode_receipt
 from app.memory.job_claims import JobClaim
 from app.memory.job_scheduler import coordinate_memory

@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.batch_compatibility import batch_is_compatible
+from app.memory.batch.batch_compatibility import batch_is_compatible
 from app.memory.history import HistoryIntegrityError, history_path
 from app.memory.production_policy import MemoryProductionPolicy
 from app.models.campaign import Campaign

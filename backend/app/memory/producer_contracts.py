@@ -12,7 +12,7 @@ from app.core.relations import (
     relation_zero_stance_kinds,
     resolve_faction_slug,
 )
-from app.memory.batch_source_contracts import BatchInput, NPCSourceResult
+from app.memory.batch.batch_source_contracts import BatchInput, NPCSourceResult
 from app.memory.document_contracts import (
     CanonicalReference,
     EntityType,

@@ -12,7 +12,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from app.config import settings
-from app.memory.batch_source_contracts import BatchInput, BatchTurnSource
+from app.memory.batch.batch_source_contracts import BatchInput, BatchTurnSource
 
 
 class CapturedMemorySource(BaseModel):

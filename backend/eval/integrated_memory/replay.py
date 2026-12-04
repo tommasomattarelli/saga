@@ -24,7 +24,7 @@ from app.ai.generation.generation_contracts import (
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import ToolCall
 from app.ai.router import ModelConfig
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.models.memory_job import MemoryJob
 from app.schemas.campaign import TurnResponse, TurnSubmit
 from eval.integrated_memory.source_evidence import OperationEvidence, PersistedTurnEvidence
@@ -247,7 +247,7 @@ async def replay_sources(
         try:
             if turn.request_id != request_id or turn.player_action != source.player_action:
                 raise AssertionError(f"API response diverged at source turn {source.turn_id}")
-            from app.memory.batch_input import load_turn_input
+            from app.memory.batch.batch_input import load_turn_input
 
             async with dependencies.async_session() as db:
                 persisted = (await load_turn_input(db, campaign_id, (turn.turn_id,))).turns[0]

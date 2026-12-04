@@ -5,7 +5,7 @@ from typing import Literal
 import pytest
 
 from app.ai.prompts.loader import template
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
 from app.memory.producer_contracts import BatchPayload, FactsPayload
 from app.memory.producer_examples import worked_example

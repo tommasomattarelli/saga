@@ -7,7 +7,7 @@ from contextvars import ContextVar
 from uuid import UUID
 
 from app.ai.router import ModelConfig
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryJobExecutionIdentity,
