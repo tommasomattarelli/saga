@@ -16,13 +16,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import dependencies
 from app.exceptions import NotFoundError, SagaError, ValidationError
-from app.memory import embedding_queue
+from app.memory.embeddings import embedding_queue
 from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State
 
 if TYPE_CHECKING:
     from app.ai.embeddings.embedding_config import EmbeddingSpace, ResolvedEmbedding
-    from app.memory.embedding_status import IndexStatus
+    from app.memory.embeddings.embedding_status import IndexStatus
 
 OPEN_STATES = (State.QUEUED, State.RUNNING)
 TERMINAL_STATES = (State.FAILED, State.CANCELLED)
@@ -35,7 +35,7 @@ def short_reason(exc: Exception) -> str:
 
 
 def wake_worker() -> None:
-    from app.memory.embedding_worker import wake_embedding_worker
+    from app.memory.embeddings.embedding_worker import wake_embedding_worker
 
     wake_embedding_worker()
 
@@ -298,6 +298,6 @@ async def recover_interrupted_rebuilds() -> int:
 
 
 async def _status(db: AsyncSession, user_id: uuid.UUID, campaign_id: uuid.UUID) -> IndexStatus:
-    from app.memory.embedding_status import campaign_embedding_status
+    from app.memory.embeddings.embedding_status import campaign_embedding_status
 
     return await campaign_embedding_status(db, user_id=user_id, campaign_id=campaign_id)

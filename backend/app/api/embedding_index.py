@@ -10,8 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies import get_db
 from app.exceptions import NotFoundError
-from app.memory import embedding_lifecycle as lifecycle
-from app.memory.embedding_status import IndexStatus, campaign_embedding_status
+from app.memory.embeddings import embedding_lifecycle as lifecycle
+from app.memory.embeddings.embedding_status import IndexStatus, campaign_embedding_status
 from app.models.user import User
 from app.schemas.embedding_index import EmbeddingIndexStatus
 from app.security.auth import get_current_user

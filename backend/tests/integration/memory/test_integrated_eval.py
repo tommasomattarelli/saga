@@ -158,7 +158,7 @@ async def test_guarded_integrated_runner_uses_real_api_jobs_and_embedding_queue_
         monkeypatch.setattr(
             "eval.dialogue.limits.FreeRequestLimiter.wait", AsyncMock(return_value=0.0)
         )
-        monkeypatch.setattr("app.memory.embedding_worker._pace", AsyncMock())
+        monkeypatch.setattr("app.memory.embeddings.embedding_worker._pace", AsyncMock())
 
         async def resolve_dm(owner):
             assert owner == test_user["user"].id

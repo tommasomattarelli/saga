@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from sqlalchemy import func, select, text
 
 from app import dependencies
-from app.memory.embedding_lifecycle import ensure_campaign_embedding_index
+from app.memory.embeddings.embedding_lifecycle import ensure_campaign_embedding_index
 from app.models.campaign import Campaign, Difficulty
 from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State

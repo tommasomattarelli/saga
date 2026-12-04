@@ -132,7 +132,7 @@ async def test_one_active_index_per_campaign(campaign: Campaign, db_session) -> 
 
 
 async def test_source_and_queue_rollback_together(campaign: Campaign, db_session) -> None:
-    from app.memory.embedding_queue import enqueue_source_embedding
+    from app.memory.embeddings.embedding_queue import enqueue_source_embedding
 
     index = _index(campaign.id, is_active=True, rebuild_state=EmbeddingRebuildState.COMPLETED)
     db_session.add(index)

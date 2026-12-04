@@ -8,12 +8,12 @@ import pytest
 from sqlalchemy import func, select
 
 from app.exceptions import ValidationError
-from app.memory.embedding_lifecycle import (
+from app.memory.embeddings.embedding_lifecycle import (
     ensure_campaign_embedding_index,
     recover_interrupted_rebuilds,
     retry_campaign_embedding_index,
 )
-from app.memory.embedding_status import campaign_embedding_status
+from app.memory.embeddings.embedding_status import campaign_embedding_status
 from app.models.campaign import Campaign, Difficulty
 from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State

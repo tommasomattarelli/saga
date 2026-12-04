@@ -12,7 +12,7 @@ from typing import TypedDict
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory import embedding_lifecycle as lifecycle
+from app.memory.embeddings import embedding_lifecycle as lifecycle
 from app.models.embedding_index import EmbeddingIndex
 from app.models.source_embedding import EmbeddingWorkState
 

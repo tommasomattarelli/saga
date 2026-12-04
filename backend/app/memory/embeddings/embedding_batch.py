@@ -16,8 +16,8 @@ from sqlalchemy import bindparam, func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import dependencies
-from app.memory import embedding_lifecycle as lifecycle
-from app.memory import embedding_queue
+from app.memory.embeddings import embedding_lifecycle as lifecycle
+from app.memory.embeddings import embedding_queue
 from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State
 from app.models.source_embedding import EmbeddingWorkState, SourceEmbedding

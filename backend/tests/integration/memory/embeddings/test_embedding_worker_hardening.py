@@ -13,13 +13,13 @@ from sqlalchemy import func, select, text
 
 from app import dependencies
 from app.ai.embeddings.embeddings import reset_adapter_cache
-from app.memory import embedding_batch as batch
-from app.memory import embedding_queue, embedding_worker
-from app.memory.embedding_lifecycle import (
+from app.memory.embeddings import embedding_batch as batch
+from app.memory.embeddings import embedding_queue, embedding_worker
+from app.memory.embeddings.embedding_lifecycle import (
     ensure_campaign_embedding_index,
     retry_campaign_embedding_index,
 )
-from app.memory.embedding_status import campaign_embedding_status
+from app.memory.embeddings.embedding_status import campaign_embedding_status
 from app.models.embedding_index import EmbeddingIndex, text_hash
 from app.models.embedding_index import EmbeddingRebuildState as State
 from app.models.source_embedding import (

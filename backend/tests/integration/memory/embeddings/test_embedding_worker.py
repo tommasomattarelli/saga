@@ -9,9 +9,9 @@ from types import SimpleNamespace
 from sqlalchemy import select
 
 from app import dependencies
-from app.memory import embedding_queue, embedding_worker
-from app.memory.embedding_lifecycle import ensure_campaign_embedding_index
-from app.memory.embedding_status import campaign_embedding_status
+from app.memory.embeddings import embedding_queue, embedding_worker
+from app.memory.embeddings.embedding_lifecycle import ensure_campaign_embedding_index
+from app.memory.embeddings.embedding_status import campaign_embedding_status
 from app.models.embedding_index import EmbeddingIndex, text_hash
 from app.models.embedding_index import EmbeddingRebuildState as State
 from app.models.memory_fact import MemoryFact

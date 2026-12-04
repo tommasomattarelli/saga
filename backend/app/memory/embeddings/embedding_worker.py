@@ -18,15 +18,15 @@ from sqlalchemy import text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import dependencies
-from app.memory import embedding_batch as batch
-from app.memory import embedding_lifecycle as lifecycle
-from app.memory import embedding_queue
+from app.memory.embeddings import embedding_batch as batch
+from app.memory.embeddings import embedding_lifecycle as lifecycle
+from app.memory.embeddings import embedding_queue
 from app.models.embedding_index import EmbeddingIndex
 from app.models.embedding_index import EmbeddingRebuildState as State
 
 if TYPE_CHECKING:
     from app.ai.embeddings.embedding_config import EmbeddingRebuildConfig
-    from app.memory.embedding_batch import Claim
+    from app.memory.embeddings.embedding_batch import Claim
 
 logger = structlog.get_logger()
 

@@ -291,7 +291,7 @@ async def _store_facts(
     generation: MemoryGeneration,
     facts: tuple[ResolvedFact, ...],
 ) -> None:
-    from app.memory.embedding_queue import enqueue_source_embedding
+    from app.memory.embeddings.embedding_queue import enqueue_source_embedding
 
     for ordinal, fact in enumerate(facts, start=1):
         row = MemoryFact(
