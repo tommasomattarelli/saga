@@ -50,10 +50,10 @@ jobs:
       - name: Test world files and path safety
         run: >-
           uv run --locked python -m pytest --noconftest -q
-          tests/unit/core/test_world_path_security.py
-          tests/unit/core/test_world_writer.py
-          tests/unit/core/test_world_loader.py
-          tests/unit/core/test_world_library.py
+          tests/unit/core/world/test_world_path_security.py
+          tests/unit/core/world/test_world_writer.py
+          tests/unit/core/world/test_world_loader.py
+          tests/unit/core/world/test_world_library.py
           tests/unit/services/test_world_archive_security.py
           tests/unit/services/test_world_service.py
 
