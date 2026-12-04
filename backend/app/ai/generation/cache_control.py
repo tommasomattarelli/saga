@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 
 from app.ai.generation.generation_contracts import GenerationRequest
-from app.ai.prompt_prefix import split_at_instructions
+from app.ai.prompts.prompt_prefix import split_at_instructions
 from app.config_loader import load_saga_config
 
 _EXPLICIT_CACHE_PREFIXES = ("anthropic/", "alibaba/")

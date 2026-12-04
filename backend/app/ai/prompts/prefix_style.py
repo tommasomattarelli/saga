@@ -5,7 +5,7 @@ from uuid import UUID
 
 import structlog
 
-from app.ai.prompt_prefix import split_at_instructions
+from app.ai.prompts.prompt_prefix import split_at_instructions
 from app.config_loader import load_saga_config
 
 logger = structlog.get_logger()

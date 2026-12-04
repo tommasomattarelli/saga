@@ -9,8 +9,8 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.prefix_style import visible_turn_ids
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, campaign_prompt_context
+from app.ai.prompts.prefix_style import visible_turn_ids
 from app.memory.document_contracts import GlobalPayload
 from app.memory.history import history_path
 from app.memory.job_coverage import load_coverage

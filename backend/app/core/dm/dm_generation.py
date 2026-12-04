@@ -23,7 +23,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationLedger,
     GenerationRecoveryPolicy,
 )
-from app.ai.prefix_style import apply_prefix_style
+from app.ai.prompts.prefix_style import apply_prefix_style
 from app.ai.response.response_contracts import ResponseContract, parse_json_document
 from app.ai.response.response_validation import (
     DiagnosticCode,
