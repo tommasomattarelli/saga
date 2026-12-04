@@ -10,15 +10,15 @@ import pytest
 import structlog
 from langchain_core.messages import HumanMessage
 
-from app.ai import npc_director
 from app.ai.generation.generation_contracts import (
     GenerationRequest,
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel, invoke_single_npc
-from app.ai.npc_outcomes import NPCFailure, NPCSpeaking
+from app.ai.npc import npc_director
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel, invoke_single_npc
+from app.ai.npc.npc_outcomes import NPCFailure, NPCSpeaking
 from app.ai.providers.base import AIProvider, logged_generate
 from app.ai.router import ModelConfig
 from app.core.dm.dm_nodes import dm_node
@@ -52,7 +52,7 @@ class _StructlogCapture:
         self.handler.setFormatter(
             structlog.stdlib.ProcessorFormatter(processor=structlog.processors.JSONRenderer())
         )
-        self.stdlib_logger = logging.getLogger("app.ai.npc_director")
+        self.stdlib_logger = logging.getLogger("app.ai.npc.npc_director")
         self.previous_level = self.stdlib_logger.level
         self.stdlib_logger.addHandler(self.handler)
         self.stdlib_logger.setLevel(logging.INFO)
@@ -228,7 +228,7 @@ async def test_npc_generation_logs_static_caller_and_safe_failure_metadata() -> 
     npc_name = "npc-name-canary"
 
     with patch(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         new=lambda: _async_generation(provider),
     ):
         result = await invoke_single_npc(
@@ -265,7 +265,7 @@ async def test_successful_npc_generation_does_not_log_name_or_payload() -> None:
     npc_name = "successful-npc-name-canary"
 
     with patch(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         new=lambda: _async_generation(provider),
     ):
         result = await invoke_single_npc(
@@ -297,7 +297,7 @@ async def test_parallel_npc_summary_logs_only_count() -> None:
     async def invoke(actor: NPCInput) -> NPCSpeaking:
         return NPCSpeaking(actor.npc_name, ("Hello.",))
 
-    with patch("app.ai.npc_director._invoke_actor", side_effect=invoke):
+    with patch("app.ai.npc.npc_director._invoke_actor", side_effect=invoke):
         results = await invoke_npcs_parallel(actors, uuid.uuid4())
 
     logs = capture.close()
@@ -322,7 +322,7 @@ def test_capture_restores_logger_state_after_close(
     capture_type: type[_Capture | _StructlogCapture],
 ) -> None:
     original_npc_logger = npc_director.logger
-    logger = logging.getLogger("llm_io" if capture_type is _Capture else "app.ai.npc_director")
+    logger = logging.getLogger("llm_io" if capture_type is _Capture else "app.ai.npc.npc_director")
     original_level = logger.level
     logger.setLevel(logging.WARNING)
     original_handlers = logger.handlers[:]
@@ -342,7 +342,7 @@ def test_capture_restores_logger_state_when_close_raises(
     capture_type: type[_Capture | _StructlogCapture],
 ) -> None:
     original_npc_logger = npc_director.logger
-    logger = logging.getLogger("llm_io" if capture_type is _Capture else "app.ai.npc_director")
+    logger = logging.getLogger("llm_io" if capture_type is _Capture else "app.ai.npc.npc_director")
     original_level = logger.level
     logger.setLevel(logging.WARNING)
     original_handlers = logger.handlers[:]

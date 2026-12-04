@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.ai.generation.generation_contracts import RawGenerationReceipt
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
 from app.ai.prompts.dm import build_dm_system_prompt
 from app.ai.router import ModelConfig
 from app.models.campaign import Campaign, Difficulty
@@ -55,7 +55,7 @@ async def test_campaign_target_is_explicit_in_dm_and_real_actor_call(
         ]
     )
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         AsyncMock(
             return_value=(
                 provider,

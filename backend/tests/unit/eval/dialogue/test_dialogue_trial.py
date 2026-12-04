@@ -8,7 +8,7 @@ import pytest
 from eval.dialogue.cases import scenario_for
 from eval.dialogue.trial import run_case
 
-from app.ai.npc_outcomes import NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCSpeaking
 from app.ai.providers.schemas import AgentResponse
 from app.ai.router import ModelConfig
 

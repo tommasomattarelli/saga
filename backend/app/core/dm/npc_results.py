@@ -1,4 +1,4 @@
-from app.ai.npc_outcomes import NPCInteraction
+from app.ai.npc.npc_outcomes import NPCInteraction
 from app.ai.router import get_gameplay_config
 from app.core.dm.npc_context import NPCBeat
 from app.core.dm.operation_recorder import OperationRecorder

@@ -14,7 +14,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationOutcomeStatus,
     InMemoryGenerationLedger,
 )
-from app.ai.npc_outcomes import NPCFailure, NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCFailure, NPCSpeaking
 from app.ai.router import ModelConfig
 from app.core.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.ai.npc_generation_test_support import (
@@ -33,7 +33,7 @@ async def test_invalid_receipt_is_recorded_then_corrected(
     provider = TypedResponseProvider([invalid, response(lines=["Corrected."])])
     ledgers: list[InMemoryGenerationLedger] = []
     monkeypatch.setattr(
-        "app.ai.npc_director.InMemoryGenerationLedger",
+        "app.ai.npc.npc_director.InMemoryGenerationLedger",
         lambda: RecordingGenerationLedger(ledgers),
     )
 
@@ -80,7 +80,7 @@ async def test_send_budget_is_per_actor_and_parallel_results_keep_order(
         for name in ("A", "B")
     }
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         __import__("unittest.mock", fromlist=["AsyncMock"]).AsyncMock(
             side_effect=[
                 (
@@ -97,14 +97,14 @@ async def test_send_budget_is_per_actor_and_parallel_results_keep_order(
         ),
     )
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation_recovery_policy",
+        "app.ai.npc.npc_director.get_generation_recovery_policy",
         lambda: __import__(
             "app.ai.generation.generation_execution_ledger", fromlist=["GenerationRecoveryPolicy"]
         ).GenerationRecoveryPolicy(2),
     )
     import uuid
 
-    from app.ai.npc_director import NPCInput, invoke_npcs_parallel
+    from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
 
     results = await invoke_npcs_parallel(
         [NPCInput(name, {"name": name}, "Hello") for name in providers],
@@ -131,7 +131,7 @@ async def test_context_invalid_candidate_is_corrected_before_acceptance(
 ) -> None:
     invalid = response(lines=["..."])
     provider = TypedResponseProvider([invalid, response(lines=["Corrected."])])
-    from app.ai import npc_generation
+    from app.ai.npc import npc_generation
 
     validate = npc_generation.validate_actor_response
     calls = 0
@@ -221,7 +221,7 @@ async def test_fallback_then_context_correction_keeps_one_three_send_budget(
         before_send=check_saved_failure,
     )
     monkeypatch.setattr(
-        "app.ai.npc_director.InMemoryGenerationLedger",
+        "app.ai.npc.npc_director.InMemoryGenerationLedger",
         lambda: RecordingGenerationLedger(ledgers),
     )
     result = await invoke_with(

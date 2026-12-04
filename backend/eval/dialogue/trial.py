@@ -3,8 +3,8 @@ import uuid
 from dataclasses import asdict
 
 from app.ai.generation.generation_context import generation_context
-from app.ai.npc_director import invoke_single_npc
-from app.ai.npc_outcomes import NPCSilent, NPCSpeaking
+from app.ai.npc.npc_director import invoke_single_npc
+from app.ai.npc.npc_outcomes import NPCSilent, NPCSpeaking
 from app.ai.prompts.dm import campaign_prompt_context
 from app.ai.router import ModelConfig
 from app.core.dialogue_markers import RESERVED_MARKER, strip_markers

@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.ai.generation.generation_contracts import RawGenerationReceipt
-from app.ai.npc_director import invoke_single_npc
+from app.ai.npc.npc_director import invoke_single_npc
 from app.ai.prompts.loader import template
 from app.ai.router import GameplayConfig, ModelConfig, get_gameplay_config
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider
@@ -27,7 +27,7 @@ async def test_actor_instructions_are_system_and_profile_is_delimited_user_data(
         ]
     )
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         AsyncMock(
             return_value=(
                 provider,

@@ -6,12 +6,12 @@ from typing import cast
 import pytest
 
 from app.ai.generation.generation_contracts import FormatMode, RawGenerationReceipt
-from app.ai.npc_generation import (
+from app.ai.npc.npc_generation import (
     _wire_contract,
     build_npc_generation_request,
     validate_npc_response,
 )
-from app.ai.npc_outcomes import NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCSpeaking
 from app.ai.response.response_validation import ResponseValidationError
 from app.ai.router import ModelConfig
 from app.core.psychology import DEFAULT_PSYCHOLOGY
@@ -22,7 +22,7 @@ from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponsePr
 def test_wire_axis_entry_types_are_derived_from_the_canonical_field() -> None:
     from typing import get_args, get_origin
 
-    from app.ai.npc_outcomes import NPCResponse
+    from app.ai.npc.npc_outcomes import NPCResponse
 
     canonical = NPCResponse.model_fields["axis_changes"].annotation
     key_type, value_type = get_args(canonical)
@@ -83,7 +83,7 @@ async def test_wire_axis_enum_and_correction_guidance_follow_custom_psychology(
 def test_npc_mode_schema_prompt_and_validator_agree(
     mode: FormatMode, axis_changes: object
 ) -> None:
-    from app.ai.npc_outcomes import NPC_RESPONSE_CONTRACT, npc_response_schema
+    from app.ai.npc.npc_outcomes import NPC_RESPONSE_CONTRACT, npc_response_schema
     from app.ai.prompts.npc import build_npc_system_prompt
 
     base = build_npc_generation_request(
@@ -152,7 +152,7 @@ async def test_contextual_validation_runs_once_per_candidate(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     provider = TypedResponseProvider([response(lines=["Valid."])])
-    from app.ai import npc_generation
+    from app.ai.npc import npc_generation
 
     validate = npc_generation.validate_actor_response
     calls = 0

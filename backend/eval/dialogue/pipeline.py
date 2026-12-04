@@ -2,8 +2,8 @@ import copy
 import uuid
 from dataclasses import asdict
 
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel
-from app.ai.npc_outcomes import NPCResult
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
+from app.ai.npc.npc_outcomes import NPCResult
 from app.ai.prompts.dm import campaign_prompt_context
 from app.ai.router import ModelConfig
 from app.core.dialogue_markers import strip_markers

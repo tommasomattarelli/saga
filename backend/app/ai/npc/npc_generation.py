@@ -23,7 +23,7 @@ from app.ai.generation.generation_contracts import (
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.npc_outcomes import (
+from app.ai.npc.npc_outcomes import (
     NPC_RESPONSE_CONTRACT,
     NPCResponse,
     npc_response_schema,

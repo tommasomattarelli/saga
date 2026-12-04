@@ -4,9 +4,9 @@ import pytest
 
 from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
-from app.ai.npc_director import invoke_single_npc
-from app.ai.npc_generation import build_npc_generation_request
-from app.ai.npc_outcomes import (
+from app.ai.npc.npc_director import invoke_single_npc
+from app.ai.npc.npc_generation import build_npc_generation_request
+from app.ai.npc.npc_outcomes import (
     NPC_RESPONSE_CONTRACT,
     NPCSpeaking,
     npc_response_schema,
@@ -20,11 +20,11 @@ from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponsePr
 
 def configure_provider(monkeypatch, provider: TypedResponseProvider) -> None:
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         lambda: _resolved_provider(provider),
     )
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation_recovery_policy",
+        "app.ai.npc.npc_director.get_generation_recovery_policy",
         lambda: GenerationRecoveryPolicy(1),
     )
 

@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from unittest.mock import patch
 
 from app.ai.generation.generation_context import Generation
-from app.ai.npc_director import NPCInput
-from app.ai.npc_outcomes import NPCResult
+from app.ai.npc.npc_director import NPCInput
+from app.ai.npc.npc_outcomes import NPCResult
 
 type ActorObserver = Callable[[list[NPCInput], uuid.UUID], Awaitable[list[NPCResult]]]
 

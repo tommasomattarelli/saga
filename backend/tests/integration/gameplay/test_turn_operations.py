@@ -13,7 +13,7 @@ from app.models.save import Save
 from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 from tests.action_support import action_body
-from tests.integration.gameplay.test_npc_beats import actor
+from tests.integration.ai.npc.test_npc_beats import actor
 from tests.integration.gameplay.test_quest_persistence import (
     _create_campaign,
     _openai_provider,

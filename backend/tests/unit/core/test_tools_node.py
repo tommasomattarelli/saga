@@ -201,7 +201,7 @@ class TestToolsNodeInvokeNpc:
         }
         ai_msg = AIMessage(content="", tool_calls=[tc])
 
-        from app.ai.npc_outcomes import NPCSpeaking
+        from app.ai.npc.npc_outcomes import NPCSpeaking
 
         state = _make_state(
             messages=[ai_msg],

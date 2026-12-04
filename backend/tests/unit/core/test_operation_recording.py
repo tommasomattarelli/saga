@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from langchain_core.messages import AIMessage
 
-from app.ai.npc_outcomes import NPCSilent
+from app.ai.npc.npc_outcomes import NPCSilent
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.game_state import GameState
 from app.core.world_instantiation import instantiate_world

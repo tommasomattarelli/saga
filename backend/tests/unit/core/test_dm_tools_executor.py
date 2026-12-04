@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from app.ai.npc_outcomes import NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCSpeaking
 
 
 def _fixed_roll(die: int, draw: int):

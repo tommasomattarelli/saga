@@ -13,8 +13,8 @@ from app.ai.generation.generation_context import generation_context
 from app.ai.generation.generation_errors import Adapter
 from app.ai.generation.generation_execution import execute_generation
 from app.ai.generation.generation_execution_ledger import InMemoryGenerationLedger
-from app.ai.npc_generation import build_npc_generation_request, validate_npc_response
-from app.ai.npc_outcomes import (
+from app.ai.npc.npc_generation import build_npc_generation_request, validate_npc_response
+from app.ai.npc.npc_outcomes import (
     NPCFailure,
     NPCInteraction,
     NPCResult,

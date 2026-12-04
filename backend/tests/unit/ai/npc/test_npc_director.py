@@ -9,12 +9,12 @@ import pytest
 
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.generation.generation_execution import GenerationProvider
-from app.ai.npc_director import (
+from app.ai.npc.npc_director import (
     NPCInput,
     invoke_npcs_parallel,
     invoke_single_npc,
 )
-from app.ai.npc_outcomes import NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCSpeaking
 from app.ai.router import ModelConfig
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider
 
@@ -52,7 +52,7 @@ class TestInvokeSingleNPC:
 
         with (
             patch(
-                "app.ai.npc_director.get_generation",
+                "app.ai.npc.npc_director.get_generation",
                 new_callable=AsyncMock,
                 return_value=configured_provider(mock_provider),
             ),
@@ -82,7 +82,7 @@ class TestInvokeSingleNPC:
 
         with (
             patch(
-                "app.ai.npc_director.get_generation",
+                "app.ai.npc.npc_director.get_generation",
                 new_callable=AsyncMock,
                 return_value=configured_provider(mock_provider),
             ),
@@ -104,7 +104,7 @@ class TestInvokeSingleNPC:
 
         with (
             patch(
-                "app.ai.npc_director.get_generation",
+                "app.ai.npc.npc_director.get_generation",
                 new_callable=AsyncMock,
                 return_value=configured_provider(FailingProvider()),
             ),
@@ -137,7 +137,7 @@ class TestInvokeNPCsParallel:
             return NPCSpeaking(npc_name, ("Hello.",))
 
         actors = [NPCInput(name, {"name": name}, "hello") for name in ("A", "B")]
-        with patch("app.ai.npc_director.invoke_single_npc", side_effect=mock_invoke):
+        with patch("app.ai.npc.npc_director.invoke_single_npc", side_effect=mock_invoke):
             results = await invoke_npcs_parallel(actors, uuid.uuid4())
         assert entered == 2
         assert results[0] == NPCSpeaking("A", ("Hello.",))

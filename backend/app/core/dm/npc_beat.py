@@ -5,8 +5,8 @@ from collections import Counter
 
 from langchain_core.messages import ToolMessage
 
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel
-from app.ai.npc_outcomes import NPCFailure
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
+from app.ai.npc.npc_outcomes import NPCFailure
 from app.ai.router import get_gameplay_config
 from app.core.dm.dialogue_composition import NPCLine, public_name, register_lines
 from app.core.dm.game_state import GameState

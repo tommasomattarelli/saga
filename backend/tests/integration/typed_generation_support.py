@@ -13,7 +13,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.npc_outcomes import NPC_RESPONSE_CONTRACT
+from app.ai.npc.npc_outcomes import NPC_RESPONSE_CONTRACT
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
 from app.ai.response.response_contracts import parse_json_document
