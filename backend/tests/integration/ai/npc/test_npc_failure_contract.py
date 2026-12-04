@@ -6,7 +6,7 @@ import pytest
 from app.ai.providers.schemas import ToolCall
 from app.dependencies import get_db_context
 from app.models.campaign import Campaign
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

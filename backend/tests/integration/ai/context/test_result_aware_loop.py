@@ -7,7 +7,7 @@ from app.ai.prompts.dm import RecalledFact
 from app.ai.providers.schemas import ToolCall
 from app.ai.router import get_gameplay_config
 from app.config_loader import load_saga_config
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,
@@ -234,8 +234,8 @@ async def test_identical_dice_results_stall_but_first_result_is_playable_progres
         ],
     )
     with (
-        patch("app.core.dice.random.randint", return_value=10),
-        patch("app.core.dice.draw_difficulty_modifier", return_value=0),
+        patch("app.core.rules.dice.random.randint", return_value=10),
+        patch("app.core.rules.dice.draw_difficulty_modifier", return_value=0),
     ):
         await _take_turn(auth_client, campaign["id"])
     assert len(captured) == 4

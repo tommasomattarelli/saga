@@ -4,7 +4,7 @@ from sqlalchemy import select
 
 from app.ai.providers.schemas import ToolCall
 from app.models.turn import Turn
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

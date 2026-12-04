@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.ai.providers.schemas import ToolCall
 from app.memory.world_state import advance_game_clock
 from app.models.campaign import Campaign
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

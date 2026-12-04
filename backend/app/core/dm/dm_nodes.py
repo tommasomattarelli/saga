@@ -26,7 +26,6 @@ from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KE
 from app.ai.providers.usage import usage_scope
 from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 from app.ai.router import get_generation_recovery_policy, get_user_generation
-from app.core.death import check_player_death
 from app.core.dm.dialogue_composition import clean_narration, compose_segments, transcript
 from app.core.dm.dialogue_reminder import dialogue_reminder
 from app.core.dm.dm_generation import (
@@ -41,6 +40,7 @@ from app.core.dm.npc_context import NarrativeObservation
 from app.core.dm.npc_results import flush_interaction_history
 from app.core.dm.operation_recorder import OperationRecorder
 from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.rules.death import check_player_death
 from app.exceptions import AIProviderError
 from app.memory.operations.operation_delta import OperationState
 from app.memory.operations.operation_results import DeathResult

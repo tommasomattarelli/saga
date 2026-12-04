@@ -9,7 +9,7 @@ from pydantic import Field
 from app.ai.tools.tools_base import DmTool, SceneMood, ToolResult, apply, register
 from app.core.npc.npc_resolver import resolve_npc
 from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, band_label
-from app.core.quests import apply_quest_update
+from app.core.rules.quests import apply_quest_update
 from app.models.psychology import PsychologyDef
 from app.models.quest import QuestRegistry, QuestStatus
 

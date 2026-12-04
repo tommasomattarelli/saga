@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.core.death import check_player_death
+from app.core.rules.death import check_player_death
 from app.models.campaign import Difficulty
 
 

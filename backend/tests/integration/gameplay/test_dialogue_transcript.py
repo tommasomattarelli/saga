@@ -11,7 +11,7 @@ from app.memory.producers.producer_prompts import prepare_request
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
 from app.models.turn import Turn
 from app.schemas.campaign import TurnResponse
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

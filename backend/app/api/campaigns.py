@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.campaign_language import LANGUAGES, default_campaign_language
+from app.core.rules.campaign_language import LANGUAGES, default_campaign_language
 from app.dependencies import get_db
 from app.models.campaign import Campaign, CampaignStatus
 from app.models.user import User

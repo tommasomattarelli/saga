@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import func, select
 
-from app.core.action_policy import ActionPolicy
+from app.core.rules.action_policy import ActionPolicy
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
 from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result

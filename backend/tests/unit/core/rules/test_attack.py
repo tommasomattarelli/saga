@@ -4,9 +4,9 @@ from unittest.mock import patch
 
 import pytest
 
-from app.core.attack import resolve_attack
-from app.core.dice import DiceOutcome, resolve_check
-from app.core.health import apply_hp_delta
+from app.core.rules.attack import resolve_attack
+from app.core.rules.dice import DiceOutcome, resolve_check
+from app.core.rules.health import apply_hp_delta
 
 PLAYER = {
     "name": "Eron",
@@ -56,7 +56,7 @@ def _hit(tier: DiceOutcome = DiceOutcome.FULL_SUCCESS):
         resolution.outcome = tier
         return resolution
 
-    return patch("app.core.attack.resolve_check", side_effect=fixed)
+    return patch("app.core.rules.attack.resolve_check", side_effect=fixed)
 
 
 class TestApplyHpDelta:
@@ -96,7 +96,7 @@ class TestApplyHpDelta:
         """ADR 0010 armor plugs in here; today it is a pass-through (B6)."""
         world, char = _world(), dict(PLAYER)
         with patch(
-            "app.core.health.reduce_damage", side_effect=lambda amount, _target: amount // 2
+            "app.core.rules.health.reduce_damage", side_effect=lambda amount, _target: amount // 2
         ):
             _, char, hp, _ = apply_hp_delta(world, char, "player", -20)
         assert hp == 30

@@ -1,6 +1,6 @@
 from app.ai.providers.usage import current_correlation
 from tests.integration.ai.npc.test_npc_beats import actor, call, speaking
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

@@ -18,14 +18,14 @@ from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 from app.schemas.campaign_export import CampaignExport
 from app.services.export_validation import ExportIntegrityError, validate_campaign_export
-from tests.integration.gameplay.test_memory_pipeline_cutover import PipelineProvider
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,
     _script,
     _take_turn,
 )
+from tests.integration.gameplay.test_memory_pipeline_cutover import PipelineProvider
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
 

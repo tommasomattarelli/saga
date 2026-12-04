@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import dependencies
-from app.core.action_policy import get_action_policy
+from app.core.rules.action_policy import get_action_policy
 from app.memory.jobs.job_claims import lock_campaign
 from app.memory.jobs.job_lifecycle import wake_memory_worker
 from app.memory.recall.context_snapshot import TurnContextSnapshot, capture_turn_context

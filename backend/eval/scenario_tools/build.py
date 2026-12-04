@@ -25,7 +25,7 @@ from typing import Any
 import yaml
 
 from app.core.npc.npc_resolver import resolve_npc
-from app.core.quests import apply_quest_update
+from app.core.rules.quests import apply_quest_update
 from app.core.world import world_instantiation
 from app.core.world.world_loader import load_world
 from app.memory.production_policy import configured_memory_policy

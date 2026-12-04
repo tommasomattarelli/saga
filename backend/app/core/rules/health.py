@@ -11,7 +11,7 @@ import random
 from enum import StrEnum
 
 from app.config_loader import load_saga_config
-from app.core.dice import DiceOutcome
+from app.core.rules.dice import DiceOutcome
 from app.memory.world_state import GameClock
 
 

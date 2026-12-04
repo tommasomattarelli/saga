@@ -12,9 +12,9 @@ import pytest
 from langchain_core.messages import AIMessage
 from sqlalchemy import select
 
-from app.core.dice import DiceOutcome, resolve_check
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.tool_preflight import ToolPreflightError
+from app.core.rules.dice import DiceOutcome, resolve_check
 from app.models.campaign import Campaign
 
 pytestmark = pytest.mark.usefixtures("configured_generation")
@@ -78,7 +78,7 @@ def _hit(tier: DiceOutcome = DiceOutcome.FULL_SUCCESS):
         resolution.outcome = tier
         return resolution
 
-    return patch("app.core.attack.resolve_check", side_effect=fixed)
+    return patch("app.core.rules.attack.resolve_check", side_effect=fixed)
 
 
 @pytest.mark.asyncio

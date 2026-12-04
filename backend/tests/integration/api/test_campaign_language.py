@@ -12,7 +12,7 @@ from app.models.turn import Turn
 from app.models.user import User
 from app.security.auth import create_access_token
 from app.services.save_service import create_campaign_save
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _autosave,
     _openai_provider,
     _reply,
@@ -41,13 +41,13 @@ async def test_config_default_is_resolved_once_not_reapplied_on_read(
     auth_client: AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "app.core.campaign_language.load_saga_config",
+        "app.core.rules.campaign_language.load_saga_config",
         lambda: {"gameplay": {"default_campaign_language": "it"}},
     )
     campaign = await _create(auth_client)
     assert campaign["language"] == "it"
     monkeypatch.setattr(
-        "app.core.campaign_language.load_saga_config",
+        "app.core.rules.campaign_language.load_saga_config",
         lambda: {"gameplay": {"default_campaign_language": "en"}},
     )
     assert (await auth_client.get(f"/api/campaigns/{campaign['id']}")).json()["language"] == "it"

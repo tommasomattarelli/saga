@@ -3,7 +3,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.core.campaign_language import LanguageCode, default_campaign_language
+from app.core.rules.campaign_language import LanguageCode, default_campaign_language
 from app.memory.world_state import migrate_world_state
 from app.models.campaign import CampaignStatus, Difficulty
 from app.models.quest import QuestRegistry

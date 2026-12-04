@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from app.ai.providers.schemas import ToolCall
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,
@@ -37,7 +37,8 @@ async def test_actor_intention_requires_a_later_real_mechanical_tool(
         ],
     )
     with patch(
-        "app.core.dice.random.randint", side_effect=lambda low, high: high if high == 20 else low
+        "app.core.rules.dice.random.randint",
+        side_effect=lambda low, high: high if high == 20 else low,
     ):
         result = await _take_turn(auth_client, created["id"], "I threaten Lyra.")
     assert len(requests) == 3 and provider.generate.await_count == 1

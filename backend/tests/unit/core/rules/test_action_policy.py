@@ -1,11 +1,11 @@
 import pytest
 
-from app.core.action_policy import ActionPolicy, get_action_policy
+from app.core.rules.action_policy import ActionPolicy, get_action_policy
 
 
 def test_action_policy_derives_finite_deadlines(monkeypatch):
     monkeypatch.setattr(
-        "app.core.action_policy.load_saga_config",
+        "app.core.rules.action_policy.load_saga_config",
         lambda: {
             "gameplay": {
                 "action_timeout_seconds": 600,
@@ -59,7 +59,7 @@ def get_action_config() -> dict[str, int]:
 
 def test_action_policy_loader_exposes_yaml_values(monkeypatch):
     monkeypatch.setattr(
-        "app.core.action_policy.load_saga_config",
+        "app.core.rules.action_policy.load_saga_config",
         lambda: {
             "gameplay": get_action_config(),
             "memory": {"production": {"admission": {"wait_timeout_seconds": 10}}},

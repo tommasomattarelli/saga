@@ -2,9 +2,9 @@ import json
 from xml.sax.saxutils import escape
 
 from app.ai.prompts.loader import template
-from app.core.campaign_language import LANGUAGES, validate_language
 from app.core.dm.dialogue_composition import NPCLine, placement_events
 from app.core.dm.npc_context import NPCBeat
+from app.core.rules.campaign_language import LANGUAGES, validate_language
 
 
 def dialogue_reminder(

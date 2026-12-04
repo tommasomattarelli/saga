@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from app.models.turn import Turn
 from tests.integration.ai.npc.test_npc_beats import actor, speaking
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,

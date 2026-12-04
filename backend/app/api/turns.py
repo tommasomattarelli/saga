@@ -13,10 +13,10 @@ from app.ai.generation.generation_context import generation_context
 from app.ai.prompts.dm import DMPromptContext
 from app.ai.router import get_gameplay_config, validate_user_generation
 from app.api.rate_limit import limiter, turns_limit
-from app.core.action_policy import get_action_policy
 from app.core.dm.dm_graph import dm_graph
 from app.core.dm.game_state import GameState
 from app.core.dm.loop_policy import recursion_limit
+from app.core.rules.action_policy import get_action_policy
 from app.dependencies import get_db
 from app.exceptions import AIProviderError, ValidationError
 from app.models.user import User

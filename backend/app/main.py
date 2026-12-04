@@ -23,7 +23,7 @@ from app.api import (
 from app.api import settings as settings_api
 from app.api.rate_limit import limiter, rate_limit_exceeded_handler
 from app.config import settings
-from app.core.action_policy import get_action_policy
+from app.core.rules.action_policy import get_action_policy
 from app.dependencies import close_db, init_db
 from app.logging_setup import setup_logging
 from app.memory.embeddings.embedding_lifecycle import recover_interrupted_rebuilds

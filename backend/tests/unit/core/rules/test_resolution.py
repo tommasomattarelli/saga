@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from app.core.dice import (
+from app.core.rules.dice import (
     DiceOutcome,
     DiceResult,
     DifficultyLevel,
@@ -79,7 +79,7 @@ class TestDifficultyDraw:
         assert max(draws) <= high
 
     def test_the_ladder_is_monotonic(self):
-        with patch("app.core.dice.random.randint", side_effect=lambda a, b: (a + b) // 2):
+        with patch("app.core.rules.dice.random.randint", side_effect=lambda a, b: (a + b) // 2):
             means = [draw_difficulty_modifier(level) for level in DifficultyLevel]
         assert means == sorted(means, reverse=True)
 
@@ -97,8 +97,8 @@ class TestCharacterModifierClamp:
 class TestResolveCheck:
     def test_total_is_die_plus_clamped_modifier_plus_draw(self):
         with (
-            patch("app.core.dice.random.randint", return_value=10),
-            patch("app.core.dice.draw_difficulty_modifier", return_value=-6),
+            patch("app.core.rules.dice.random.randint", return_value=10),
+            patch("app.core.rules.dice.draw_difficulty_modifier", return_value=-6),
         ):
             resolution = resolve_check(modifier=99, difficulty=DifficultyLevel.VERY_HARD)
 
@@ -109,8 +109,8 @@ class TestResolveCheck:
 
     def test_advantage_keeps_the_better_die(self):
         with (
-            patch("app.core.dice.random.randint", side_effect=[3, 17]),
-            patch("app.core.dice.draw_difficulty_modifier", return_value=0),
+            patch("app.core.rules.dice.random.randint", side_effect=[3, 17]),
+            patch("app.core.rules.dice.draw_difficulty_modifier", return_value=0),
         ):
             resolution = resolve_check(
                 modifier=0, difficulty=DifficultyLevel.NORMAL, advantage=True
@@ -120,8 +120,8 @@ class TestResolveCheck:
 
     def test_disadvantage_keeps_the_worse_die(self):
         with (
-            patch("app.core.dice.random.randint", side_effect=[3, 17]),
-            patch("app.core.dice.draw_difficulty_modifier", return_value=0),
+            patch("app.core.rules.dice.random.randint", side_effect=[3, 17]),
+            patch("app.core.rules.dice.draw_difficulty_modifier", return_value=0),
         ):
             resolution = resolve_check(
                 modifier=0, difficulty=DifficultyLevel.NORMAL, disadvantage=True
@@ -131,8 +131,8 @@ class TestResolveCheck:
     def test_advantage_and_disadvantage_cancel(self):
         """A5 — the D&D rule, and it keeps the pair from being a numeric lever."""
         with (
-            patch("app.core.dice.random.randint", return_value=12),
-            patch("app.core.dice.draw_difficulty_modifier", return_value=0),
+            patch("app.core.rules.dice.random.randint", return_value=12),
+            patch("app.core.rules.dice.draw_difficulty_modifier", return_value=0),
         ):
             resolution = resolve_check(
                 modifier=0,
@@ -154,8 +154,8 @@ class TestVerifiedSpreads:
         families = {"failure_hard": 0, "failure_soft": 0, "partial": 0, "full": 0}
         for die in range(1, 21):
             with (
-                patch("app.core.dice.random.randint", return_value=die),
-                patch("app.core.dice.draw_difficulty_modifier", return_value=draw),
+                patch("app.core.rules.dice.random.randint", return_value=die),
+                patch("app.core.rules.dice.draw_difficulty_modifier", return_value=draw),
             ):
                 outcome = resolve_check(
                     modifier=modifier, difficulty=DifficultyLevel.NORMAL

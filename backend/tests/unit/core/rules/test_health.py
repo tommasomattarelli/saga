@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import pytest
 
-from app.core.dice import DiceOutcome
-from app.core.health import (
+from app.core.rules.dice import DiceOutcome
+from app.core.rules.health import (
     HazardClass,
     HealClass,
     consume_dm_heal,
@@ -49,14 +49,14 @@ class TestHazardDamage:
         )
 
     def test_the_tier_doses_the_same_draw(self):
-        with patch("app.core.health.random.uniform", return_value=0.50):
+        with patch("app.core.rules.health.random.uniform", return_value=0.50):
             partial = draw_hazard_damage(HazardClass.DEADLY, DiceOutcome.PARTIAL_SUCCESS, 100)
             failure = draw_hazard_damage(HazardClass.DEADLY, DiceOutcome.HARD_FAILURE, 100)
             fumble = draw_hazard_damage(HazardClass.DEADLY, DiceOutcome.CRITICAL_FAILURE, 100)
         assert (partial, failure, fumble) == (25, 50, 75)
 
     def test_a_damaging_tier_never_rounds_down_to_nothing(self):
-        with patch("app.core.health.random.uniform", return_value=0.05):
+        with patch("app.core.rules.health.random.uniform", return_value=0.05):
             assert (
                 draw_hazard_damage(HazardClass.MINOR, DiceOutcome.PARTIAL_SUCCESS, max_hp=4) == 1
             )

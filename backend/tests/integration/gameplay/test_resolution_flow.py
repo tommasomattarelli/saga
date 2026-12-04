@@ -116,8 +116,8 @@ async def test_a_failed_trap_reaction_bites_a_share_of_max_hp(auth_client, db_se
     campaign = await _load(db_session, await _create_campaign(auth_client))
 
     with (
-        patch("app.core.dice.random.randint", return_value=1),
-        patch("app.core.health.random.uniform", return_value=0.50),
+        patch("app.core.rules.dice.random.randint", return_value=1),
+        patch("app.core.rules.health.random.uniform", return_value=0.50),
     ):
         result = await tools_node(
             _state(

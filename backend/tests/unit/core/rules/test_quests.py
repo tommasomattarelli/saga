@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.core.quests import apply_quest_update
+from app.core.rules.quests import apply_quest_update
 from app.models.quest import QuestRecord, QuestRegistry, QuestStatus
 
 
