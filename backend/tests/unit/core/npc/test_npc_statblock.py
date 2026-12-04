@@ -1,7 +1,7 @@
 """Statblocks on the NPC record, at birth and through the v7→v8 rung (ADR 0003 B2/B3/F)."""
 
-from app.core.npc_classes import DEFAULT_NPC_CLASSES, statblock_defaults
-from app.core.npc_scaffold import create_npc_record
+from app.core.npc.npc_classes import DEFAULT_NPC_CLASSES, statblock_defaults
+from app.core.npc.npc_scaffold import create_npc_record
 from app.memory.world_state import CURRENT_SCHEMA_VERSION, migrate_world_state
 from app.models.npc import IMMUTABLE_FIELDS, MUTABLE_FIELDS, NpcEngineRecord
 

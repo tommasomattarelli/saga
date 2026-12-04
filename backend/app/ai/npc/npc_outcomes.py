@@ -13,8 +13,8 @@ from app.ai.response.response_validation import (
     ValidationDiagnostic,
     validate_response,
 )
-from app.core.dialogue_markers import RESERVED_START
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.dialogue_markers import RESERVED_START
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from app.models.psychology import PsychologyDef
 
 

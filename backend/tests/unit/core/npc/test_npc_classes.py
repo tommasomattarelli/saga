@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.core.npc_classes import (
+from app.core.npc.npc_classes import (
     DEFAULT_NPC_CLASSES,
     draw_statblock,
     resolve_npc_classes,

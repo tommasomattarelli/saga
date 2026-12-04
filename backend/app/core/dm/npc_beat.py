@@ -15,8 +15,8 @@ from app.core.dm.npc_prehook import prepare_npc_calls
 from app.core.dm.npc_results import apply_actor_effects
 from app.core.dm.operation_recorder import OperationRecorder
 from app.core.dm.progress import StepProgress
-from app.core.npc_resolver import npcs_at_current_location
-from app.core.psychology import resolve_psychology
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.npc.psychology import resolve_psychology
 from app.memory.operations.operation_delta import OperationState
 from app.memory.operations.operation_results import ErrorResult, NPCResult
 

@@ -142,7 +142,7 @@ def _configure_two_npc_case(sc: Scenario) -> None:
 
     with (
         patch("app.ai.tools.tools_npc.uuid4", return_value=uuid5(NAMESPACE_URL, "saga-pr2-mira")),
-        patch("app.core.npc_classes.random", random.Random(0)),
+        patch("app.core.npc.npc_classes.random", random.Random(0)),
     ):
         result = UpdateNpc(
             name="Mira",

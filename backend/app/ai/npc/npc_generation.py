@@ -40,7 +40,7 @@ from app.ai.response.response_validation import (
     validation_diagnostics,
 )
 from app.ai.router import ModelConfig
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from app.models.psychology import PsychologyDef
 
 _NPC_CONTEXT_VERSION = "npc-context-v1"

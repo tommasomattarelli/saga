@@ -1,6 +1,6 @@
 """ADR 0009 S1 — F2 resolver: name→UUID, living-first, reject-with-candidates."""
 
-from app.core.npc_resolver import resolve_npc
+from app.core.npc.npc_resolver import resolve_npc
 
 U1 = "11111111-1111-1111-1111-111111111111"
 U2 = "22222222-2222-2222-2222-222222222222"

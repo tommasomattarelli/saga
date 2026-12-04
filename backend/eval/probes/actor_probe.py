@@ -4,8 +4,8 @@ from app.ai.npc.npc_director import invoke_single_npc
 from app.ai.npc.npc_outcomes import NPCSpeaking
 from app.ai.prompts.npc import build_npc_prompt, build_npc_system_prompt
 from app.ai.router import ModelConfig
-from app.core.npc_resolver import npcs_at_current_location
-from app.core.psychology import resolve_psychology
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.npc.psychology import resolve_psychology
 from eval.probes.probes import language
 from eval.scenario_tools.scenario import Scenario
 

@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.core.npc_fields import DEFAULT_NPC_FIELDS, default_traits, resolve_npc_fields
+from app.core.npc.npc_fields import DEFAULT_NPC_FIELDS, default_traits, resolve_npc_fields
 from app.models.npc_fields import NpcFieldDef
 from app.models.world import NpcRecord, Taxonomy
 
@@ -90,7 +90,7 @@ class TestTaxonomyBlock:
 class TestCreationScaffold:
     # ADR 0009 D1/D2 — one scaffold for every creation path.
     def test_minimal_is_engine_contract_only(self):
-        from app.core.npc_scaffold import create_npc_record
+        from app.core.npc.npc_scaffold import create_npc_record
 
         npc = create_npc_record("Bob", detail="minimal")
         assert npc["name"] == "Bob"
@@ -100,7 +100,7 @@ class TestCreationScaffold:
         assert npc["met_player"] is False
 
     def test_standard_seeds_taxonomy_defaults(self):
-        from app.core.npc_scaffold import create_npc_record
+        from app.core.npc.npc_scaffold import create_npc_record
 
         npc = create_npc_record("Bob", detail="standard")
         assert npc["traits"]["role"] == "Commoner"
@@ -108,7 +108,7 @@ class TestCreationScaffold:
         assert "fear" not in npc["traits"]  # the hardcoded fear seed is retired (G2)
 
     def test_world_npc_fields_drive_the_seed(self):
-        from app.core.npc_scaffold import create_npc_record
+        from app.core.npc.npc_scaffold import create_npc_record
 
         fields = [NpcFieldDef(name="honor_code", default="none")]
         npc = create_npc_record("Bob", detail="rich", npc_fields=fields)

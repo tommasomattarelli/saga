@@ -7,7 +7,7 @@ must render names, not uuids.
 
 from app.ai.router import GameplayConfig
 from app.core.dm.npc_prehook import prepare_npc_calls
-from app.core.npc_resolver import npcs_at_current_location
+from app.core.npc.npc_resolver import npcs_at_current_location
 from app.memory.updater import apply_typed_updates
 
 LYRA_ID = "11111111-1111-1111-1111-111111111111"

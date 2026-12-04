@@ -5,9 +5,9 @@ errors (empty = valid). Structural rules, cross-file references, and the
 per-kind param contract the static models cannot check.
 """
 
-from app.core.npc_classes import DEFAULT_NPC_CLASSES
-from app.core.npc_fields import DEFAULT_NPC_FIELDS
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.npc_classes import DEFAULT_NPC_CLASSES
+from app.core.npc.npc_fields import DEFAULT_NPC_FIELDS
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from app.core.world.relations import relation_kind_default, relation_kind_defaults
 from app.core.world.world_loader import WorldAsset
 from app.models.world import KindDef, ParamDef, ParamValue, WorldNode

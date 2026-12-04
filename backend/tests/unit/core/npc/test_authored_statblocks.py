@@ -9,7 +9,7 @@ from app.core.world.world_loader import load_world
 from app.core.world.world_validator import validate_world
 from app.models.world import NpcRecord
 
-WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 @pytest.fixture(scope="module")

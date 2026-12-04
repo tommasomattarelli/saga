@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from urllib.parse import quote
 
-from app.core.dialogue_markers import RESERVED_MARKER, RESERVED_START
+from app.core.npc.dialogue_markers import RESERVED_MARKER, RESERVED_START
 from app.schemas.narration import NarrationPart, NarrationSegment, NPCSpeechPart, TextPart
 
 _PLACEMENT = re.compile(r"\[\[\s*npc:([^:\[\]\n]+):([1-9]\d*)\s*\]\]", re.IGNORECASE)

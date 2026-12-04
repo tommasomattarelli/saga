@@ -14,7 +14,7 @@ from app.ai.npc.npc_outcomes import (
 )
 from app.ai.response.response_validation import DiagnosticCode, ResponseValidationError
 from app.ai.router import ModelConfig
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider
 
 

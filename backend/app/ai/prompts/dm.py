@@ -11,9 +11,9 @@ from app.ai.prompts.scene import render_location_block
 from app.ai.tools.tool_groups import resolve_active_tools_from_state
 from app.core.campaign_language import LANGUAGES, validate_language
 from app.core.health import hp_band
-from app.core.npc_fields import resolve_npc_fields
-from app.core.npc_resolver import npcs_at_current_location
-from app.core.psychology import band_label, is_salient, resolve_psychology
+from app.core.npc.npc_fields import resolve_npc_fields
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.npc.psychology import band_label, is_salient, resolve_psychology
 from app.core.world.world_access import WorldView
 from app.memory.recall.graph_config import get_graph_config
 from app.models.campaign import Campaign

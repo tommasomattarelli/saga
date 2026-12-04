@@ -1,8 +1,8 @@
 from dataclasses import asdict, dataclass
 
-from app.core.dialogue_markers import RESERVED_MARKER
 from app.core.dm.dialogue_composition import placement_events
 from app.core.dm.game_state import GameState
+from app.core.npc.dialogue_markers import RESERVED_MARKER
 from eval.dialogue.cases import Case
 from eval.probes.probes import language
 from eval.support.ledger import Attempt

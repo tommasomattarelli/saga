@@ -4,7 +4,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from app.core.psychology import (
+from app.core.npc.psychology import (
     DEFAULT_PSYCHOLOGY,
     band_label,
     default_values,

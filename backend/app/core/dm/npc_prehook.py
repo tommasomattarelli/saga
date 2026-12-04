@@ -6,10 +6,10 @@ from pydantic import ValidationError
 from app.ai.router import GameplayConfig
 from app.ai.tools.tools_special import InvokeNpc
 from app.core.dm.operation_recorder import OperationRecorder
-from app.core.npc_fields import resolve_npc_fields
-from app.core.npc_resolver import resolve_npc
-from app.core.npc_scaffold import create_npc_record
-from app.core.psychology import resolve_psychology
+from app.core.npc.npc_fields import resolve_npc_fields
+from app.core.npc.npc_resolver import resolve_npc
+from app.core.npc.npc_scaffold import create_npc_record
+from app.core.npc.psychology import resolve_psychology
 from app.memory.operations.operation_delta import OperationState
 from app.memory.operations.operation_results import ErrorResult, NPCResult, OperationErrorReason
 

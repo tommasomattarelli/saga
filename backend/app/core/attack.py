@@ -14,11 +14,11 @@ from app.ai.router import get_gameplay_config
 from app.config_loader import load_saga_config
 from app.core.dice import CheckResolution, DiceOutcome, DifficultyLevel, resolve_check, roll_dice
 from app.core.health import PLAYER_TARGET, apply_hp_delta
-from app.core.npc_classes import DEFAULT_NPC_CLASSES, resolve_npc_classes, statblock_defaults
-from app.core.npc_fields import resolve_npc_fields
-from app.core.npc_resolver import npc_aliases, resolve_npc
-from app.core.npc_scaffold import create_npc_record
-from app.core.psychology import resolve_psychology
+from app.core.npc.npc_classes import DEFAULT_NPC_CLASSES, resolve_npc_classes, statblock_defaults
+from app.core.npc.npc_fields import resolve_npc_fields
+from app.core.npc.npc_resolver import npc_aliases, resolve_npc
+from app.core.npc.npc_scaffold import create_npc_record
+from app.core.npc.psychology import resolve_psychology
 from app.models.npc_class import DamageClass
 
 

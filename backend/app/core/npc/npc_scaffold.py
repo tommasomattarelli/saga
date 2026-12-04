@@ -8,9 +8,9 @@ defaults (rich additionally gets fill-in-character prompt guidance — an S3 sur
 not a schema difference).
 """
 
-from app.core.npc_classes import DEFAULT_NPC_CLASSES, draw_statblock, statblock_defaults
-from app.core.npc_fields import DEFAULT_NPC_FIELDS, default_traits
-from app.core.psychology import DEFAULT_PSYCHOLOGY, default_values
+from app.core.npc.npc_classes import DEFAULT_NPC_CLASSES, draw_statblock, statblock_defaults
+from app.core.npc.npc_fields import DEFAULT_NPC_FIELDS, default_traits
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, default_values
 from app.models.npc import NpcEngineRecord
 from app.models.npc_class import NpcClassDef
 from app.models.npc_fields import NpcFieldDef

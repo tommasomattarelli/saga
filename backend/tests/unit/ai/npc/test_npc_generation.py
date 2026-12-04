@@ -14,7 +14,7 @@ from app.ai.npc.npc_generation import (
 from app.ai.npc.npc_outcomes import NPCSpeaking
 from app.ai.response.response_validation import ResponseValidationError
 from app.ai.router import ModelConfig
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.ai.npc_generation_test_support import invoke_with, response
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider
 

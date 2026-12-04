@@ -40,7 +40,7 @@ from app.core.dm.loop_policy import closing_step, dm_call_limit, step_tools
 from app.core.dm.npc_context import NarrativeObservation
 from app.core.dm.npc_results import flush_interaction_history
 from app.core.dm.operation_recorder import OperationRecorder
-from app.core.npc_resolver import npcs_at_current_location
+from app.core.npc.npc_resolver import npcs_at_current_location
 from app.exceptions import AIProviderError
 from app.memory.operations.operation_delta import OperationState
 from app.memory.operations.operation_results import DeathResult

@@ -16,7 +16,7 @@ from app.ai.generation.generation_execution_ledger import (
 )
 from app.ai.npc.npc_outcomes import NPCFailure, NPCSpeaking
 from app.ai.router import ModelConfig
-from app.core.psychology import DEFAULT_PSYCHOLOGY
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.ai.npc_generation_test_support import (
     RecordingGenerationLedger,
     execution_identity,
