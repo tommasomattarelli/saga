@@ -3,7 +3,7 @@ import uuid
 import pytest
 
 from app.ai.embeddings.embedding_config import EmbeddingBatch, legacy_space
-from app.memory.recall import RecallSnapshot, embed_recall_query
+from app.memory.recall.recall import RecallSnapshot, embed_recall_query
 
 
 @pytest.mark.asyncio
@@ -14,7 +14,7 @@ async def test_embed_recall_query_sends_action_and_composed_in_one_batch(monkeyp
         captured.extend(texts)
         return EmbeddingBatch(space, 2, ((1.0, 0.0), (0.0, 1.0)))
 
-    monkeypatch.setattr("app.memory.recall.embed_texts", fake_embed_texts)
+    monkeypatch.setattr("app.memory.recall.recall.embed_texts", fake_embed_texts)
     snapshot = RecallSnapshot(
         uuid.uuid4(), uuid.uuid4(), uuid.uuid4(), 2, legacy_space(), ("Lyra",)
     )
@@ -31,7 +31,7 @@ async def test_embed_recall_query_returns_none_when_provider_fails(monkeypatch) 
     async def fail(space, texts, *, user_id):
         raise RuntimeError("provider down")
 
-    monkeypatch.setattr("app.memory.recall.embed_texts", fail)
+    monkeypatch.setattr("app.memory.recall.recall.embed_texts", fail)
     snapshot = RecallSnapshot(uuid.uuid4(), uuid.uuid4(), uuid.uuid4(), 2, legacy_space())
 
     assert await embed_recall_query(snapshot, "act", "anchor") is None

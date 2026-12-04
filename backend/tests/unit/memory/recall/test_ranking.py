@@ -8,9 +8,9 @@ from app.memory.document_contracts import (
     FactImportance,
     FactMetadata,
 )
-from app.memory.ranking import rank_hits
-from app.memory.recall_config import RecallConfig
-from app.memory.semantic import HybridHit
+from app.memory.recall.ranking import rank_hits
+from app.memory.recall.recall_config import RecallConfig
+from app.memory.recall.semantic import HybridHit
 
 
 def _hit(content: str, score: float, *, critical: bool = False, name: str = "") -> HybridHit:

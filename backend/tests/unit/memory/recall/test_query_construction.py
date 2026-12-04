@@ -1,5 +1,5 @@
-from app.memory.context_snapshot import HistoryMessage
-from app.memory.query_construction import build_gazetteer, build_scene_anchor
+from app.memory.recall.context_snapshot import HistoryMessage
+from app.memory.recall.query_construction import build_gazetteer, build_scene_anchor
 
 
 def _state() -> tuple[dict, dict]:

@@ -9,12 +9,12 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.prompts.dm import DMPromptState, RecalledFact
-from app.memory.context_snapshot import TurnContextSnapshot
-from app.memory.query_construction import build_gazetteer, build_lexical_query
-from app.memory.ranking import rank_hits
-from app.memory.recall import PreparedRecallQuery
-from app.memory.recall_config import get_recall_config
-from app.memory.semantic import HybridHit, search_hybrid_facts
+from app.memory.recall.context_snapshot import TurnContextSnapshot
+from app.memory.recall.query_construction import build_gazetteer, build_lexical_query
+from app.memory.recall.ranking import rank_hits
+from app.memory.recall.recall import PreparedRecallQuery
+from app.memory.recall.recall_config import get_recall_config
+from app.memory.recall.semantic import HybridHit, search_hybrid_facts
 from app.models.memory_batch import MemoryBatchTurn
 from app.models.memory_fact import MemoryFactSource
 from app.models.quest import QuestStatus

@@ -6,19 +6,19 @@ from sqlalchemy import select
 
 from app.memory.history import history_path
 from app.memory.jobs.job_publication import publish_job
-from app.memory.semantic import HybridHit, search_hybrid_facts
+from app.memory.recall.semantic import HybridHit, search_hybrid_facts
 from app.models.embedding_index import EmbeddingIndex
 from app.models.memory_fact import MemoryFact
 from app.models.turn import Turn
 from tests.integration.memory.job_support import outputs_for
-from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_history_recall import (
+from tests.integration.memory.recall.test_history_recall import (
     _claimed_job,
     _embed_fact,
     _fact_payload,
     _index,
     _publish_alternate_batch,
 )
+from tests.integration.memory.storage_support import HistoryFixture
 
 
 async def _ancestry(fixture: HistoryFixture) -> tuple[uuid.UUID, ...]:

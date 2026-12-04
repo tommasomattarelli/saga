@@ -6,12 +6,12 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from app.ai.embeddings.embedding_config import legacy_space
-from app.memory.recall import PreparedRecallQuery
+from app.memory.recall.recall import PreparedRecallQuery
 
 
 @pytest.mark.asyncio
 async def test_sql_recall_does_not_embed_missing_query() -> None:
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.semantic import search_similar_facts
 
     db = AsyncMock()
     assert await search_similar_facts(uuid.uuid4(), "query", db) == []
@@ -20,7 +20,7 @@ async def test_sql_recall_does_not_embed_missing_query() -> None:
 
 @pytest.mark.asyncio
 async def test_sql_recall_uses_prepared_index_query() -> None:
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.semantic import search_similar_facts
 
     campaign_id, index_id = uuid.uuid4(), uuid.uuid4()
     fact = MagicMock()
@@ -44,7 +44,7 @@ async def test_sql_recall_uses_prepared_index_query() -> None:
 
 @pytest.mark.asyncio
 async def test_sql_recall_filters_complete_batch_input_to_history_ancestry() -> None:
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.semantic import search_similar_facts
 
     campaign_id, index_id = uuid.uuid4(), uuid.uuid4()
     db = AsyncMock()

@@ -2,7 +2,7 @@
 
 from app.ai.tools import tools_relation
 from app.ai.tools.tools_base import execute_tool
-from app.memory.graph_config import GraphConfig
+from app.memory.recall.graph_config import GraphConfig
 
 
 def _world() -> dict:

@@ -11,7 +11,6 @@ from app.core.relations import upsert_relation_edge
 from app.memory.batch.batch_input import load_batch_input
 from app.memory.document_contracts import GlobalPayload
 from app.memory.generation.generation_receipts import decode_receipt
-from app.memory.graph_config import get_graph_config
 from app.memory.jobs.job_activation import activate_artifact
 from app.memory.jobs.job_claims import JobClaim, load_claim
 from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
@@ -30,6 +29,7 @@ from app.memory.producers.producer_prompts import (
     response_contract,
 )
 from app.memory.producers.producers import build_generation_request
+from app.memory.recall.graph_config import get_graph_config
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy
 from app.models.memory_batch import MemoryBatch

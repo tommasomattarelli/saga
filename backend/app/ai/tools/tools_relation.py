@@ -15,7 +15,7 @@ from app.core.relations import (
     resolve_faction_slug,
     upsert_relation_edge,
 )
-from app.memory.graph_config import get_graph_config
+from app.memory.recall.graph_config import get_graph_config
 from app.models.quest import QuestRegistry
 
 EndpointType = Literal["npc", "faction", "player"]

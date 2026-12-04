@@ -10,16 +10,16 @@ from app.ai.context.context import build_context
 from app.ai.context.recalled_memories import _canonical_refs, _fact_ages, recall_facts
 from app.ai.embeddings.embedding_config import legacy_space
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, RecalledFact
-from app.memory.context_snapshot import TurnContextSnapshot
 from app.memory.document_contracts import (
     CanonicalReference,
     FactEntity,
     FactImportance,
     FactMetadata,
 )
-from app.memory.recall import PreparedRecallQuery, RecallSnapshot
-from app.memory.recall_config import RecallConfig
-from app.memory.semantic import HybridHit
+from app.memory.recall.context_snapshot import TurnContextSnapshot
+from app.memory.recall.recall import PreparedRecallQuery, RecallSnapshot
+from app.memory.recall.recall_config import RecallConfig
+from app.memory.recall.semantic import HybridHit
 from app.models.quest import QuestRecord, QuestRegistry
 
 

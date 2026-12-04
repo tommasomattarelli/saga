@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.npc_resolver import npcs_at_current_location
 from app.core.world_access import WorldView
-from app.memory.context_snapshot import HistoryMessage
+from app.memory.recall.context_snapshot import HistoryMessage
 
 
 def build_gazetteer(

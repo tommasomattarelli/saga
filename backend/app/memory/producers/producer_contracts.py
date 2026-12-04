@@ -23,8 +23,8 @@ from app.memory.document_contracts import (
     SummaryPayload,
     _DocumentModel,
 )
-from app.memory.graph_config import get_graph_config
 from app.memory.production_policy import FactsPolicy
+from app.memory.recall.graph_config import get_graph_config
 
 FactCategory = Literal["event", "information", "commitment", "relationship", "state_change"]
 AssertionType = Literal["occurrence", "statement", "belief", "intention"]

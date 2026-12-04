@@ -15,7 +15,7 @@ from app.memory.document_contracts import GlobalPayload
 from app.memory.history import history_path
 from app.memory.jobs.job_coverage import load_coverage
 from app.memory.production_policy import MemoryProductionPolicy
-from app.memory.recall import RecallSnapshot, snapshot_recall_query
+from app.memory.recall.recall import RecallSnapshot, snapshot_recall_query
 from app.memory.world_state import migrate_world_state
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy

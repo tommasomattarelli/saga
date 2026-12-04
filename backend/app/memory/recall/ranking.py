@@ -6,8 +6,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from difflib import SequenceMatcher
 
-from app.memory.recall_config import RecallConfig
-from app.memory.semantic import HybridHit
+from app.memory.recall.recall_config import RecallConfig
+from app.memory.recall.semantic import HybridHit
 
 
 def _is_critical(hit: HybridHit) -> bool:

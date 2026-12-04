@@ -178,8 +178,8 @@ async def test_recall_stays_on_snapshotted_index_with_vectors_after_cutover(
     from app.ai.embeddings.embedding_config import EmbeddingBatch
     from app.memory.history import history_path
     from app.memory.jobs.job_publication import publish_job
-    from app.memory.recall import embed_recall_query, snapshot_recall_query
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.recall import embed_recall_query, snapshot_recall_query
+    from app.memory.recall.semantic import search_similar_facts
     from app.models.embedding_index import text_hash
     from app.models.source_embedding import EmbeddingWorkState
     from tests.integration.memory.job_support import outputs_for
@@ -283,7 +283,7 @@ async def test_recall_stays_on_snapshotted_index_with_vectors_after_cutover(
         vector = tuple([0.1] * old_dimension)
         return EmbeddingBatch(space, old_dimension, (vector, vector))
 
-    with patch("app.memory.recall.embed_texts", new=swap_active_and_embed):
+    with patch("app.memory.recall.recall.embed_texts", new=swap_active_and_embed):
         prepared = await embed_recall_query(snapshot, "who guards the gate?", "")
     assert prepared is not None
     assert prepared.index_id == old_index_id
@@ -302,7 +302,7 @@ async def test_recall_stays_on_snapshotted_index_with_vectors_after_cutover(
         assert_no_db_held()
         raise RuntimeError("provider unavailable")
 
-    with patch("app.memory.recall.embed_texts", new=failed_query):
+    with patch("app.memory.recall.recall.embed_texts", new=failed_query):
         assert await embed_recall_query(snapshot, "who guards the gate?", "") is None
 
 
@@ -312,7 +312,7 @@ async def test_recall_skips_provider_for_indexes_without_recallable_facts(
 ) -> None:
     from unittest.mock import AsyncMock, patch
 
-    from app.memory.recall import snapshot_recall_query
+    from app.memory.recall.recall import snapshot_recall_query
 
     index = _index(
         campaign.id,
@@ -364,7 +364,7 @@ async def test_recall_skips_provider_for_indexes_without_recallable_facts(
     await db_session.commit()
 
     provider = AsyncMock()
-    with patch("app.memory.recall.embed_texts", new=provider):
+    with patch("app.memory.recall.recall.embed_texts", new=provider):
         snapshot = await snapshot_recall_query(db_session, campaign.id)
     assert snapshot is None
     provider.assert_not_called()
@@ -374,8 +374,8 @@ async def test_recall_rejects_query_prepared_for_another_campaign(
     campaign: Campaign, db_session
 ) -> None:
     from app.ai.embeddings.embedding_config import legacy_space
-    from app.memory.recall import PreparedRecallQuery
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.recall import PreparedRecallQuery
+    from app.memory.recall.semantic import search_similar_facts
 
     other = await _extra_campaign()
     prepared = PreparedRecallQuery(

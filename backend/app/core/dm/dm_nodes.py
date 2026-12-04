@@ -54,10 +54,10 @@ async def context_node(state: GameState, config: RunnableConfig) -> dict[str, An
     from sqlalchemy import select
 
     from app.dependencies import get_db_context
-    from app.memory.context_snapshot import capture_turn_context
-    from app.memory.query_construction import build_scene_anchor
-    from app.memory.recall import embed_recall_query
-    from app.memory.recall_config import get_recall_config
+    from app.memory.recall.context_snapshot import capture_turn_context
+    from app.memory.recall.query_construction import build_scene_anchor
+    from app.memory.recall.recall import embed_recall_query
+    from app.memory.recall.recall_config import get_recall_config
     from app.models.campaign import Campaign
 
     campaign_id = state["campaign_id"]

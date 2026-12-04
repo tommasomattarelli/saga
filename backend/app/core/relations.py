@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.memory.graph_config import get_graph_config
+from app.memory.recall.graph_config import get_graph_config
 
 
 def relation_kind_defaults(taxonomy: dict) -> dict[str, bool]:

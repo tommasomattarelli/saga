@@ -164,8 +164,8 @@ async def _embed_fact(fixture: HistoryFixture, fact: MemoryFact, vector: list[fl
 
 async def _recall(fixture: HistoryFixture, ancestry_ids: tuple[UUID, ...], limit: int = 3):
     from app.ai.embeddings.embedding_config import legacy_space
-    from app.memory.recall import PreparedRecallQuery
-    from app.memory.semantic import search_similar_facts
+    from app.memory.recall.recall import PreparedRecallQuery
+    from app.memory.recall.semantic import search_similar_facts
 
     index = await fixture.session.scalar(
         select(EmbeddingIndex).where(EmbeddingIndex.campaign_id == fixture.campaign.id)

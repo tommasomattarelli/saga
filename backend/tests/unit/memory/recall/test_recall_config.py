@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.config_loader import load_saga_config
-from app.memory.recall_config import RecallConfig, get_recall_config
+from app.memory.recall.recall_config import RecallConfig, get_recall_config
 
 
 class TestRecallConfig:

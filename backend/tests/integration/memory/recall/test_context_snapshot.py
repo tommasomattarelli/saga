@@ -1,4 +1,4 @@
-from app.memory.context_snapshot import capture_turn_context
+from app.memory.recall.context_snapshot import capture_turn_context
 from tests.integration.memory.storage_support import HistoryFixture, set_head
 
 

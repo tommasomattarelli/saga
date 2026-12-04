@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.memory.graph_config import GraphConfig, get_graph_config
+from app.memory.recall.graph_config import GraphConfig, get_graph_config
 
 
 class TestGraphConfig:

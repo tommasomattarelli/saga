@@ -7,8 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.context.recalled_memories import recall_facts
 from app.ai.prompts.dm import DMPromptContext, render_dm_prompt
-from app.memory.context_snapshot import TurnContextSnapshot
-from app.memory.recall import PreparedRecallQuery
+from app.memory.recall.context_snapshot import TurnContextSnapshot
+from app.memory.recall.recall import PreparedRecallQuery
 
 
 class ContextMessage(TypedDict):

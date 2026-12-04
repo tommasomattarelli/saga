@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 from app.ai.prompts.dm import build_dm_system_prompt
 from app.core.npc_resolver import npcs_at_current_location
-from app.memory.graph_config import GraphConfig
+from app.memory.recall.graph_config import GraphConfig
 from app.models.campaign import Difficulty
 
 

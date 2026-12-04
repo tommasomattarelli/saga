@@ -12,7 +12,6 @@ from app.ai.prompts.loader import template
 from app.ai.response.response_contracts import ResponseContract
 from app.memory.batch.batch_source_contracts import BatchInput
 from app.memory.document_contracts import GlobalPayload, SummaryPayload
-from app.memory.graph_config import get_graph_config
 from app.memory.producers.producer_contracts import (
     BatchPayload,
     FactsPayload,
@@ -22,6 +21,7 @@ from app.memory.producers.producer_contracts import (
 )
 from app.memory.producers.producer_examples import worked_example
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
+from app.memory.recall.graph_config import get_graph_config
 
 ProducerKind = Literal["batch", "summary", "facts", "global"]
 MemoryPayload = BatchPayload | FactsPayload | SummaryPayload | GlobalPayload

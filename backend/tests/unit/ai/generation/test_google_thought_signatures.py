@@ -21,7 +21,7 @@ from app.ai.prompts.dm import DMPromptContext, DMPromptState
 from app.ai.providers.google import GoogleProvider
 from app.ai.router import ModelConfig
 from app.core.dm.dm_graph import dm_graph
-from app.memory.context_snapshot import TurnContextSnapshot
+from app.memory.recall.context_snapshot import TurnContextSnapshot
 from app.models.quest import QuestRegistry
 
 _SIG_1 = b"\x00\x01opaque-signature-one"
@@ -156,7 +156,7 @@ def _graph_env(provider):
             "app.core.dm.dm_nodes.get_user_generation",
             new=AsyncMock(return_value=(provider, model_cfg)),
         ),
-        patch("app.memory.recall.snapshot_recall_query", new=AsyncMock(return_value=None)),
+        patch("app.memory.recall.recall.snapshot_recall_query", new=AsyncMock(return_value=None)),
         patch("app.dependencies.get_db_context", side_effect=fake_ctx),
         patch("app.core.dm.dm_nodes.build_context", new=AsyncMock(return_value=game_ctx)),
         patch("app.core.dm.dm_nodes.sanitize_player_input", side_effect=lambda x: x),

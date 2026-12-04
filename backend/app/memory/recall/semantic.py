@@ -13,7 +13,7 @@ from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.memory.document_contracts import FactMetadata
-from app.memory.recall import PreparedRecallQuery
+from app.memory.recall.recall import PreparedRecallQuery
 from app.models.memory_batch import MemoryBatchTurn
 from app.models.memory_fact import MemoryFact
 from app.models.source_embedding import EmbeddingWorkState, SourceEmbedding

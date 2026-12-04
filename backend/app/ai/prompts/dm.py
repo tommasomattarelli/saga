@@ -15,7 +15,7 @@ from app.core.npc_fields import resolve_npc_fields
 from app.core.npc_resolver import npcs_at_current_location
 from app.core.psychology import band_label, is_salient, resolve_psychology
 from app.core.world_access import WorldView
-from app.memory.graph_config import get_graph_config
+from app.memory.recall.graph_config import get_graph_config
 from app.models.campaign import Campaign
 from app.models.psychology import PsychologyDef
 from app.models.quest import QuestRegistry

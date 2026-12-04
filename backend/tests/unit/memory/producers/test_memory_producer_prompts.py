@@ -1,6 +1,5 @@
 from app.ai.prompts.loader import template
 from app.config_loader import load_saga_config
-from app.memory.graph_config import get_graph_config
 from app.memory.producers.producer_examples import worked_example
 from app.memory.producers.producer_prompts import (
     PRODUCER_VERSION,
@@ -9,6 +8,7 @@ from app.memory.producers.producer_prompts import (
     prepare_request,
 )
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
+from app.memory.recall.graph_config import get_graph_config
 from tests.unit.memory.producers.test_memory_producers import (
     facts_policy,
     request,

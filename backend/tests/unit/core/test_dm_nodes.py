@@ -135,7 +135,7 @@ class TestContextNode:
         # forwarded to build_context, so no embedding API call runs in-session.
         from app.ai.prompts.dm import DMPromptContext, DMPromptState
         from app.core.dm.dm_nodes import context_node
-        from app.memory.context_snapshot import TurnContextSnapshot
+        from app.memory.recall.context_snapshot import TurnContextSnapshot
         from app.models.quest import QuestRegistry
 
         campaign = MagicMock()
@@ -176,7 +176,9 @@ class TestContextNode:
         state["turn_context"] = turn_context
 
         with (
-            patch("app.memory.recall.snapshot_recall_query", new=AsyncMock(return_value=None)),
+            patch(
+                "app.memory.recall.recall.snapshot_recall_query", new=AsyncMock(return_value=None)
+            ),
             patch("app.dependencies.get_db_context", side_effect=fake_ctx),
             patch(
                 "app.core.dm.dm_nodes.build_context", new=AsyncMock(return_value=game_ctx)
