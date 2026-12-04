@@ -8,7 +8,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
 from app import dependencies
-from app.ai.generation_context import Generation
+from app.ai.generation.generation_context import Generation
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_user_embedding
 from app.ai.session_affinity import campaign_session

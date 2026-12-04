@@ -4,7 +4,7 @@ import uuid
 from collections.abc import Awaitable, Callable
 from pathlib import Path
 
-from app.ai.generation_context import Generation
+from app.ai.generation.generation_context import Generation
 from app.ai.router import ModelConfig
 from eval.dialogue.cases import CASES, scenario_for
 from eval.dialogue.evidence import append_evidence

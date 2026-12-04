@@ -4,8 +4,12 @@ from typing import cast
 
 import pytest
 
-from app.ai.generation_contracts import FormatMode, GenerationRequest, RawGenerationReceipt
-from app.ai.generation_errors import SchemaModeUnsupportedBeforeIO
+from app.ai.generation.generation_contracts import (
+    FormatMode,
+    GenerationRequest,
+    RawGenerationReceipt,
+)
+from app.ai.generation.generation_errors import SchemaModeUnsupportedBeforeIO
 from app.ai.generation_execution_ledger import (
     GenerationOutcomeStatus,
     InMemoryGenerationLedger,

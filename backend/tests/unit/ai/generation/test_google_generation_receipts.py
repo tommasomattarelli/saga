@@ -6,7 +6,7 @@ from typing import cast
 import httpx
 import pytest
 
-from app.ai.generation_contracts import FormatMode
+from app.ai.generation.generation_contracts import FormatMode
 from tests.unit.ai._google_generation_test_support import (
     body_with_parts,
     make_provider,

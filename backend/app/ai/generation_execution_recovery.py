@@ -6,7 +6,11 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel
 
-from app.ai.generation_contracts import FormatMode, GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import (
+    FormatMode,
+    GenerationRequest,
+    RawGenerationReceipt,
+)
 from app.ai.generation_correction import CorrectionFailure, build_correction_request
 from app.ai.generation_execution_ledger import (
     GenerationExecutionError,

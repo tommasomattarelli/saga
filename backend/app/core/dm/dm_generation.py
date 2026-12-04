@@ -6,14 +6,14 @@ from typing import cast
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     GenerationToolReceipt,
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution import (
     GenerationExecutionResult,
     GenerationProvider,

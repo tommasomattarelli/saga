@@ -13,7 +13,8 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 
 from app.ai.context import build_context
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_errors import Adapter
+from app.ai.generation.reasoning import attach_reasoning
 from app.ai.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationOutcomeStatus,
@@ -22,7 +23,6 @@ from app.ai.generation_execution_ledger import (
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, render_dm_prompt
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import usage_scope
-from app.ai.reasoning import attach_reasoning
 from app.ai.router import get_generation_recovery_policy, get_user_generation
 from app.ai.sanitizer import detect_injection, sanitize_player_input
 from app.ai.session_affinity import campaign_session_affinity

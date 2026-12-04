@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from langchain_core.messages import AIMessage
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,

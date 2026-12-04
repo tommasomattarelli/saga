@@ -8,7 +8,7 @@ import pytest
 from openai import APIStatusError, AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     GenerationToolReceipt,

@@ -5,7 +5,7 @@ from typing import cast
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     GenerationToolReceipt,

@@ -2,7 +2,7 @@ import base64
 
 import pytest
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationToolReceipt,
     RawGenerationReceipt,

@@ -11,7 +11,7 @@ import structlog
 from langchain_core.messages import HumanMessage
 
 from app.ai import npc_director
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     GenerationToolReceipt,
     RawGenerationReceipt,

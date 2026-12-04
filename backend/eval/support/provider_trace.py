@@ -2,8 +2,8 @@ import base64
 import json
 from collections.abc import AsyncIterator
 
-from app.ai import reasoning as reasoning_support
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation import reasoning as reasoning_support
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
 from app.ai.providers.usage import UsageMetadata, usage_scope

@@ -7,12 +7,12 @@ import pytest
 from sqlalchemy import text, update
 from sqlalchemy.exc import IntegrityError
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.generation_errors import (
+from app.ai.generation.generation_errors import (
     _ROUTER_RETRY_TYPES,
     _ROUTER_TERMINAL,
     Adapter,

@@ -5,7 +5,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import asdict, replace
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
 from app.ai.providers.usage import current_correlation

@@ -5,7 +5,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from unittest.mock import patch
 
-from app.ai.generation_context import Generation
+from app.ai.generation.generation_context import Generation
 from app.ai.npc_director import NPCInput
 from app.ai.npc_outcomes import NPCResult
 
@@ -33,7 +33,7 @@ async def _observe(actors: list[NPCInput], owner: uuid.UUID) -> list[NPCResult]:
 def evaluation_dispatch() -> Iterator[None]:
     with (
         patch("app.core.dm.dm_nodes.get_user_generation", _generation),
-        patch("app.ai.generation_context.get_user_generation", _generation),
+        patch("app.ai.generation.generation_context.get_user_generation", _generation),
         patch("app.core.dm.npc_beat.invoke_npcs_parallel", _observe),
     ):
         yield

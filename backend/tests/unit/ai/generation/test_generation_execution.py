@@ -2,12 +2,12 @@ import httpx
 import pytest
 from openai import APIStatusError, AsyncOpenAI
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     RawGenerationReceipt,
 )
-from app.ai.generation_errors import (
+from app.ai.generation.generation_errors import (
     Adapter,
     SchemaModeUnsupportedBeforeIO,
     classify_failure,

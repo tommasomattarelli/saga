@@ -6,7 +6,7 @@ from typing import Literal
 
 from langchain_core.messages import AIMessage
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.providers.schemas import REASONING_KEY
 from app.config_loader import load_saga_config
 

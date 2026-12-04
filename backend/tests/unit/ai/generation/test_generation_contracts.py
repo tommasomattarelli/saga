@@ -7,7 +7,7 @@ from typing import cast
 import pytest
 from pydantic import BaseModel, ConfigDict, JsonValue
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationIdentity,
     GenerationRequest,

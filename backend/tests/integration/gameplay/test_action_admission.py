@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import func, select
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.memory.job_claim_transitions import INCOMPATIBLE_JOB_REASON
 from app.memory.job_claims import claim_job, fail_claim
 from app.memory.job_worker import run_memory_pass

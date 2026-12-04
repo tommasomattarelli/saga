@@ -7,7 +7,7 @@ import httpx
 import pytest
 from google.genai.errors import APIError
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     OutputLimit,

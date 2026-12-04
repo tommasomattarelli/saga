@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import select
 
 from app import dependencies
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     GenerationToolReceipt,
@@ -13,7 +13,7 @@ from app.ai.generation_contracts import (
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution import execute_generation
 from app.ai.generation_execution_ledger import (
     GenerationAttempt,

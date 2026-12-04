@@ -6,8 +6,12 @@ from sqlalchemy import select, text
 
 from app import dependencies
 from app.ai.credentials import resolve_generation
-from app.ai.generation_contracts import FormatMode, GenerationRequest, RawGenerationReceipt
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_contracts import (
+    FormatMode,
+    GenerationRequest,
+    RawGenerationReceipt,
+)
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
 from app.memory.batch_input import load_batch_input
 from app.memory.generation_ledger import DurableMemoryGenerationLedger

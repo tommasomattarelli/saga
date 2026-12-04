@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.npc_director import NPCInput, invoke_npcs_parallel
 from app.ai.prompts.dm import build_dm_system_prompt
 from app.ai.router import ModelConfig

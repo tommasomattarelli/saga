@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,

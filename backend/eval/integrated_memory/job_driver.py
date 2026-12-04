@@ -14,10 +14,10 @@ import httpx
 from sqlalchemy import select
 
 from app import dependencies
-from app.ai.generation_attempt import single_generation_attempt
-from app.ai.generation_context import Generation, resolve_generation_context
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_attempt import single_generation_attempt
+from app.ai.generation.generation_context import Generation, resolve_generation_context
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution import GenerationProvider
 from app.ai.generation_execution_ledger import (
     InMemoryGenerationLedger,

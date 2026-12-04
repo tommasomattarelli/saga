@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.npc_director import invoke_single_npc
 from app.ai.prompts.loader import template
 from app.ai.router import GameplayConfig, ModelConfig, get_gameplay_config

@@ -34,7 +34,7 @@ def test_source_hash_tracks_frozen_clock_and_depth() -> None:
 def test_generation_request_factory_freezes_each_memory_role_and_effective_policy() -> None:
     from uuid import UUID
 
-    from app.ai.generation_contracts import FormatMode
+    from app.ai.generation.generation_contracts import FormatMode
     from app.ai.session_affinity import campaign_session
     from app.memory.producers import build_generation_request
 

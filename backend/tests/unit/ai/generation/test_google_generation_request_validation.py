@@ -5,7 +5,7 @@ import json
 import httpx
 import pytest
 
-from app.ai.generation_contracts import GenerationRequest, OutputLimit
+from app.ai.generation.generation_contracts import GenerationRequest, OutputLimit
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.response_contracts import ResponseContract
 from tests.unit.ai._google_generation_test_support import Reply, make_provider, response_body

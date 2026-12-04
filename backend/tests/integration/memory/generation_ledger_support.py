@@ -5,7 +5,11 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 
-from app.ai.generation_contracts import GenerationRequest, OutputLimit, RawGenerationReceipt
+from app.ai.generation.generation_contracts import (
+    GenerationRequest,
+    OutputLimit,
+    RawGenerationReceipt,
+)
 from app.ai.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,

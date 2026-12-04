@@ -9,7 +9,7 @@ import openai
 import pytest
 from pydantic import BaseModel, ConfigDict, JsonValue
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     OutputLimit,
@@ -400,10 +400,10 @@ async def test_rejected_cache_marker_resends_plain_system(
 ) -> None:
     from dataclasses import replace
 
-    from app.ai.cache_control import get_cache_config
+    from app.ai.generation.cache_control import get_cache_config
 
     config = replace(get_cache_config(), min_prefix_tokens=1)
-    monkeypatch.setattr("app.ai.cache_control.get_cache_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.cache_control.get_cache_config", lambda: config)
 
     generation = GenerationRequest.create(
         "<instructions>fixed</instructions><scene>live</scene>",

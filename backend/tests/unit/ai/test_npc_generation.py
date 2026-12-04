@@ -5,7 +5,7 @@ from typing import cast
 
 import pytest
 
-from app.ai.generation_contracts import FormatMode, RawGenerationReceipt
+from app.ai.generation.generation_contracts import FormatMode, RawGenerationReceipt
 from app.ai.npc_generation import (
     _wire_contract,
     build_npc_generation_request,

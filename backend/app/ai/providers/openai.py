@@ -9,8 +9,8 @@ import openai
 import structlog
 
 from app.ai.exceptions import ContentPolicyError
-from app.ai.generation_attempt import generation_attempt_is_single
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_attempt import generation_attempt_is_single
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     GenerationToolReceipt,

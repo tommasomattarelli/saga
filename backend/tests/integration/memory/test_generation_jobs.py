@@ -6,7 +6,7 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import text
 
-from app.ai.generation_context import generation_context
+from app.ai.generation.generation_context import generation_context
 from app.ai.npc_director import invoke_single_npc
 from app.dependencies import get_db_context
 from app.models.campaign import Campaign

@@ -4,8 +4,8 @@ from typing import cast
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from app.ai.cache_control import apply_cache_control, get_cache_config
-from app.ai.generation_contracts import FormatMode, GenerationRequest, OutputLimit
+from app.ai.generation.cache_control import apply_cache_control, get_cache_config
+from app.ai.generation.generation_contracts import FormatMode, GenerationRequest, OutputLimit
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, RecalledFact, render_dm_prompt
 from app.ai.response_contracts import ResponseContract
 from app.models.quest import QuestRecord, QuestRegistry
@@ -35,7 +35,7 @@ def make_request(
 
 def _low_minimum(monkeypatch: pytest.MonkeyPatch) -> None:
     config = replace(get_cache_config(), min_prefix_tokens=1)
-    monkeypatch.setattr("app.ai.cache_control.get_cache_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.cache_control.get_cache_config", lambda: config)
 
 
 def test_static_prefix_is_marked_and_dynamic_tail_is_not(

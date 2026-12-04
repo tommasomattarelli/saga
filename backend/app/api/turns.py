@@ -8,7 +8,7 @@ import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.generation_context import generation_context
+from app.ai.generation.generation_context import generation_context
 from app.ai.prompts.dm import DMPromptContext
 from app.ai.router import get_gameplay_config, validate_user_generation
 from app.ai.session_affinity import campaign_session

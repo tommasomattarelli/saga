@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
 from app.ai.npc_director import invoke_single_npc
 from app.ai.npc_generation import build_npc_generation_request

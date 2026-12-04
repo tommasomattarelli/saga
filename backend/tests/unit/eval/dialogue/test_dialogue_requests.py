@@ -7,7 +7,11 @@ import pytest
 from eval.dialogue.requests import SuiteProvider
 from eval.support.ledger import BudgetExhaustedError, RequestLedger
 
-from app.ai.generation_contracts import GenerationRequest, OutputLimit, RawGenerationReceipt
+from app.ai.generation.generation_contracts import (
+    GenerationRequest,
+    OutputLimit,
+    RawGenerationReceipt,
+)
 from app.ai.providers.schemas import AgentResponse
 from app.ai.response_contracts import ResponseContract
 from app.core.dm.dm_generation import DMNarrative

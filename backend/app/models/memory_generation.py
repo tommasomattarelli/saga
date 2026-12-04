@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from app.ai.generation_contracts import FormatMode
+from app.ai.generation.generation_contracts import FormatMode
 from app.models.base import Base, TimestampMixin, UUIDMixin
 
 

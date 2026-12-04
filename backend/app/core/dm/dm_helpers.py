@@ -6,7 +6,7 @@ import json
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from app.ai import reasoning
+from app.ai.generation import reasoning
 from app.ai.providers.schemas import REASONING_KEY, TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 
 

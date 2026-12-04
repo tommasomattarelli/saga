@@ -9,7 +9,11 @@ from google import genai
 from google.genai import types
 from pydantic import JsonValue
 
-from app.ai.generation_contracts import FormatMode, GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import (
+    FormatMode,
+    GenerationRequest,
+    RawGenerationReceipt,
+)
 from app.ai.providers.google_generation_receipt import receipt_from_body
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.response_contracts import parse_json_document

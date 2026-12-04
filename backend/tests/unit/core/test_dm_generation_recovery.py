@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationExecutionIdentity,

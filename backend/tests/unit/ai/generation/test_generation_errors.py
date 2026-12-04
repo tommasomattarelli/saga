@@ -7,7 +7,7 @@ import httpx
 import pytest
 from openai import APIConnectionError, APITimeoutError
 
-from app.ai.generation_errors import (
+from app.ai.generation.generation_errors import (
     Adapter,
     FailureAction,
     FailureSignals,

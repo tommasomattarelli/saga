@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from app.ai.generation_attempt import (
+from app.ai.generation.generation_attempt import (
     generation_attempt_is_single,
     single_generation_attempt,
 )

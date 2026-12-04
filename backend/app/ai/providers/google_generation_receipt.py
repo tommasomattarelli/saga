@@ -6,7 +6,7 @@ from typing import cast
 
 from pydantic import JsonValue
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,

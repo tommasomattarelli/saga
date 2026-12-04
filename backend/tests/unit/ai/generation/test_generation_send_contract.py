@@ -3,7 +3,7 @@ from typing import cast
 
 import pytest
 
-from app.ai.generation_contracts import GenerationRequest
+from app.ai.generation.generation_contracts import GenerationRequest
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
 

@@ -8,7 +8,7 @@ from sqlalchemy import event
 from sqlalchemy.pool import ConnectionPoolEntry
 
 from app import dependencies
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers import base
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse

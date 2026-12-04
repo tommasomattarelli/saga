@@ -4,8 +4,8 @@ from uuid import uuid4
 
 import pytest
 
-from app.ai.generation_contracts import RawGenerationReceipt
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationRecoveryPolicy,

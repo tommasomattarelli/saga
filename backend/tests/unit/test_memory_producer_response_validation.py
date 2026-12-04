@@ -9,7 +9,7 @@ from tests.unit.test_memory_producers import request
 
 
 def test_memory_receipt_validator_accepts_each_real_contract() -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.memory.document_contracts import GlobalPayload, SummaryPayload
     from app.memory.producer_contracts import BatchPayload, FactsPayload
     from app.memory.producers import build_generation_request, memory_response_validator
@@ -59,7 +59,7 @@ def test_memory_receipt_validator_accepts_each_real_contract() -> None:
 
 
 def test_memory_receipt_validator_accepts_cumulative_correction_derivation() -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.memory.document_contracts import SummaryPayload
     from app.memory.producers import build_generation_request, memory_response_validator
 
@@ -86,7 +86,7 @@ def test_memory_receipt_validator_accepts_cumulative_correction_derivation() -> 
 
 
 def test_memory_receipt_validator_rejects_changed_frozen_source_prefix() -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.memory.producers import build_generation_request, memory_response_validator
 
     prepared = request("summary")
@@ -126,7 +126,7 @@ def test_memory_receipt_validator_rejects_changed_frozen_source_prefix() -> None
 def test_memory_receipt_validator_rejects_context_failures_with_safe_diagnostics(
     field: str, value: object, path: tuple[str | int, ...]
 ) -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response_validation import ResponseValidationError
     from app.memory.producer_contracts import MemoryOutputError
     from app.memory.producers import build_generation_request, memory_response_validator
@@ -167,7 +167,7 @@ def test_memory_receipt_validator_rejects_context_failures_with_safe_diagnostics
 
 
 def test_memory_receipt_validator_never_exposes_raw_receipt_diagnostics() -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response_validation import ResponseValidationError
     from app.memory.producers import build_generation_request, memory_response_validator
 
@@ -194,7 +194,7 @@ def test_memory_receipt_validator_never_exposes_raw_receipt_diagnostics() -> Non
 
 
 def test_memory_receipt_validator_enforces_policy_fact_limit_locally() -> None:
-    from app.ai.generation_contracts import RawGenerationReceipt
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.response_validation import ResponseValidationError
     from app.memory.producers import build_generation_request, memory_response_validator
 

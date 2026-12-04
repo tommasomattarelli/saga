@@ -10,7 +10,7 @@ from dataclasses import replace
 import httpx
 import openai
 
-from app.ai.generation_context import Generation, generation_context
+from app.ai.generation.generation_context import Generation, generation_context
 from app.ai.prompts.dm import build_dm_system_prompt
 from app.ai.providers.local import LocalProvider
 from app.ai.router import ModelConfig, get_user_generation

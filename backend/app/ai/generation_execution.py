@@ -9,18 +9,18 @@ from google.genai.errors import APIError as GoogleAPIError
 from openai import APIStatusError
 from pydantic import BaseModel
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     RawGenerationReceipt,
 )
-from app.ai.generation_correction import CorrectionFailure
-from app.ai.generation_errors import (
+from app.ai.generation.generation_errors import (
     Adapter,
     FailureAction,
     FailureSignals,
     SchemaModeUnsupportedBeforeIO,
     classify_failure,
 )
+from app.ai.generation_correction import CorrectionFailure
 from app.ai.generation_execution_ledger import (
     GenerationAttempt,
     GenerationExecutionError,

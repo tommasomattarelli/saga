@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy import text
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.generation_execution_ledger import (
     GenerationAttempt,
     GenerationExecutionError,

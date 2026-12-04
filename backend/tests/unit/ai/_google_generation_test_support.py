@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, ConfigDict
 
-from app.ai.generation_contracts import FormatMode, GenerationRequest, OutputLimit
+from app.ai.generation.generation_contracts import FormatMode, GenerationRequest, OutputLimit
 from app.ai.providers.google import GoogleProvider
 from app.ai.response_contracts import ResponseContract
 

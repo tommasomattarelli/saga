@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import select, text, update
 from sqlalchemy.exc import IntegrityError
 
-from app.ai.generation_contracts import FormatMode
+from app.ai.generation.generation_contracts import FormatMode
 from app.models.memory_generation import MemoryGeneration
 from tests.integration.memory.job_support import job_sources, new_identity_job, send_identity
 from tests.integration.memory.storage_support import HistoryFixture

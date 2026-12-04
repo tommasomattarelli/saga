@@ -7,9 +7,9 @@ import pytest
 from langchain_core.messages import AIMessage
 from sqlalchemy import func, select
 
-from app.ai.generation_context import generation_context
-from app.ai.generation_contracts import RawGenerationReceipt
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_context import generation_context
+from app.ai.generation.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationRecoveryPolicy,
@@ -103,7 +103,9 @@ async def recorded_batch(f: HistoryFixture, provider: AsyncMock, monkeypatch: py
     async def user_generation(_user_id):
         return provider, config
 
-    monkeypatch.setattr("app.ai.generation_context.get_user_generation", user_generation)
+    monkeypatch.setattr(
+        "app.ai.generation.generation_context.get_user_generation", user_generation
+    )
     state = tool_state(
         user_id=user_id,
         calls=[

@@ -5,9 +5,9 @@ from typing import cast
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 
-from app.ai.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_contracts import RawGenerationReceipt
+from app.ai.generation.reasoning import attach_reasoning, extract_reasoning, get_reasoning_config
 from app.ai.providers.schemas import REASONING_KEY
-from app.ai.reasoning import attach_reasoning, extract_reasoning, get_reasoning_config
 from app.core.dm.dm_helpers import messages_to_raw
 from app.memory.generation_receipts import encode_receipt
 
@@ -60,7 +60,7 @@ def test_current_turn_keeps_reasoning_only_on_last_assistant(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = replace(get_reasoning_config(), context="current_turn")
-    monkeypatch.setattr("app.ai.reasoning.get_reasoning_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.reasoning.get_reasoning_config", lambda: config)
     first = AIMessage(content="one")
     second = AIMessage(content="two")
     attach_reasoning(first, _receipt_with("first chain"))
@@ -89,7 +89,7 @@ def test_current_turn_drops_reasoning_when_last_step_has_none(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = replace(get_reasoning_config(), context="current_turn")
-    monkeypatch.setattr("app.ai.reasoning.get_reasoning_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.reasoning.get_reasoning_config", lambda: config)
     earlier = AIMessage(content="one")
     attach_reasoning(earlier, _receipt())
 
@@ -137,7 +137,7 @@ def test_reasoning_is_capped(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = replace(get_reasoning_config(), max_chars_per_step=5)
-    monkeypatch.setattr("app.ai.reasoning.get_reasoning_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.reasoning.get_reasoning_config", lambda: config)
 
     assert extract_reasoning(_receipt_with("abcdefgh")) == "abcde"
 
@@ -146,7 +146,7 @@ def test_disabled_toggles_suppress_reasoning(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     config = replace(get_reasoning_config(), keep_current_step=False, eval_capture=False)
-    monkeypatch.setattr("app.ai.reasoning.get_reasoning_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.reasoning.get_reasoning_config", lambda: config)
     from eval.support.provider_trace import _receipt_evidence
 
     message = AIMessage(content="visible")

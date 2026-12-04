@@ -156,7 +156,11 @@ async def test_frozen_retry_limit_counts_attempts_and_stops_before_a_third(
 async def test_eval_ledger_allows_a_second_send_after_recoverable_error(tmp_path) -> None:
     from eval.integrated_memory.job_driver import _EvalGenerationProvider
 
-    from app.ai.generation_contracts import GenerationRequest, OutputLimit, RawGenerationReceipt
+    from app.ai.generation.generation_contracts import (
+        GenerationRequest,
+        OutputLimit,
+        RawGenerationReceipt,
+    )
     from app.ai.providers.local import LocalProvider, OpenAICompatibleResponseError
     from app.ai.response_contracts import ResponseContract
     from app.memory.document_contracts import SummaryPayload
@@ -257,8 +261,8 @@ async def test_integrated_fault_injection_recovers_invalid_facts(tmp_path) -> No
 
     from eval.integrated_memory.job_driver import _EvalGenerationProvider
 
-    from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
-    from app.ai.generation_errors import Adapter
+    from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
+    from app.ai.generation.generation_errors import Adapter
     from app.ai.generation_execution_ledger import (
         GenerationRecoveryPolicy,
         InMemoryGenerationLedger,

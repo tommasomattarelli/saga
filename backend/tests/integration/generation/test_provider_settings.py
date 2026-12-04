@@ -31,7 +31,7 @@ async def test_local_profile_without_endpoint_does_not_inherit_instance_endpoint
         ),
     )
     monkeypatch.setattr(
-        "app.ai.generation_profile.get_instance_default",
+        "app.ai.generation.generation_profile.get_instance_default",
         lambda: ModelConfig(
             provider="local", model="instance-model", max_tokens=100, local_endpoint="ollama"
         ),
@@ -80,7 +80,7 @@ async def test_local_alias_url_change_invalidates_opt_in(
     auth_client: AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "app.ai.generation_profile.get_instance_default",
+        "app.ai.generation.generation_profile.get_instance_default",
         lambda: ModelConfig(provider="google", model="configured", max_tokens=100),
     )
     response = await auth_client.patch(
@@ -96,7 +96,7 @@ async def test_local_alias_url_change_invalidates_opt_in(
     original = response.json()["generation_format_fingerprint"]
 
     monkeypatch.setattr(
-        "app.ai.generation_profile.get_local_endpoints",
+        "app.ai.generation.generation_profile.get_local_endpoints",
         lambda: {"ollama": "http://changed.invalid/v1"},
     )
     payload = (await auth_client.get("/api/settings")).json()
@@ -122,9 +122,9 @@ async def test_generation_config_rejects_non_boolean_format_defaults(
 
         validate_generation_config()
 
-    monkeypatch.setattr("app.ai.generation_profile.load_saga_config", lambda: config)
+    monkeypatch.setattr("app.ai.generation.generation_profile.load_saga_config", lambda: config)
     with pytest.raises(ValueError, match="fallback defaults must be booleans"):
-        from app.ai.generation_profile import resolve_generation_format_settings
+        from app.ai.generation.generation_profile import resolve_generation_format_settings
 
         resolve_generation_format_settings(None)
 

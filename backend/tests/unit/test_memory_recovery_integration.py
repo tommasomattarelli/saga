@@ -6,8 +6,8 @@ from uuid import UUID
 
 import pytest
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution_ledger import (
     GenerationAttempt,
     GenerationLedger,

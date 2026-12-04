@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app import dependencies
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
 from app.memory.job_execution import execute_job
 from app.memory.job_scheduler import coordinate_memory

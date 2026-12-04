@@ -6,7 +6,7 @@ from uuid import UUID
 import pytest
 from sqlalchemy import select
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.memory.job_worker import _campaign_intervals, run_memory_pass, run_memory_worker
 from app.models.memory_document import MemorySummary
 from app.models.memory_generation import MemoryGeneration

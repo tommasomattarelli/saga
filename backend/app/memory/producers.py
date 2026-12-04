@@ -2,13 +2,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import cast
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationRequest,
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.generation_errors import Adapter
+from app.ai.generation.generation_errors import Adapter
 from app.ai.generation_execution import GenerationProvider, execute_generation
 from app.ai.generation_execution_ledger import (
     GenerationLedger,

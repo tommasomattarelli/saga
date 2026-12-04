@@ -216,7 +216,7 @@ async def get_user_generation(user_id: uuid.UUID | str) -> tuple[AIProvider, Mod
 
 
 async def get_generation() -> tuple[AIProvider, ModelConfig]:
-    from app.ai.generation_context import resolve_generation_context
+    from app.ai.generation.generation_context import resolve_generation_context
 
     return await resolve_generation_context()
 

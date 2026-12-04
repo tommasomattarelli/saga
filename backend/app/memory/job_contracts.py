@@ -19,7 +19,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.ai.generation_contracts import FormatMode
+from app.ai.generation.generation_contracts import FormatMode
 
 _IDENTITY_VERSION = 1
 _HASH_PATTERN = r"^[0-9a-f]{64}$"

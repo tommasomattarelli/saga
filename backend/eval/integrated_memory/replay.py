@@ -15,7 +15,7 @@ from sqlalchemy import select
 
 from app import dependencies
 from app.ai.destination_identity import destination_fingerprint
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     GenerationToolReceipt,
     RawGenerationReceipt,
@@ -197,7 +197,7 @@ async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
 
     with (
         patch.object(dm_nodes, "get_user_generation", resolve),
-        patch("app.ai.generation_context.get_user_generation", resolve),
+        patch("app.ai.generation.generation_context.get_user_generation", resolve),
         patch.object(recall, "embed_recall_query", no_recall),
         patch.object(tools_callable, "afunc", seeded_tools),
         patch.object(limiter, "enabled", False),
