@@ -7,8 +7,11 @@ from app.models.campaign import Campaign
 from app.models.memory_fact import MemoryFact
 from app.models.turn import Turn
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_validation import ExportIntegrityError, validate_campaign_export
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
+from app.services.export.export_validation import ExportIntegrityError, validate_campaign_export
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 
 async def test_export_versioned_empty_campaign_has_complete_collections(auth_client) -> None:

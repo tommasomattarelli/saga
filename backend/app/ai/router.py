@@ -16,8 +16,8 @@ from app.exceptions import ValidationError
 from app.models.user import User
 
 if TYPE_CHECKING:
-    from app.ai.embedding_config import EmbeddingSpace, ResolvedEmbedding
-    from app.ai.generation_execution import GenerationRecoveryPolicy
+    from app.ai.embeddings.embedding_config import EmbeddingSpace, ResolvedEmbedding
+    from app.ai.generation.generation_execution import GenerationRecoveryPolicy
 
 PROVIDER_NAMES = ("openai", "openrouter", "google", "local")
 
@@ -73,7 +73,7 @@ def get_instance_default() -> ModelConfig:
 
 
 def get_generation_recovery_policy() -> GenerationRecoveryPolicy:
-    from app.ai.generation_execution import GenerationRecoveryPolicy
+    from app.ai.generation.generation_execution import GenerationRecoveryPolicy
 
     value = _load_config().get("generation", {}).get("max_sends_per_result")
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:
@@ -188,7 +188,9 @@ async def get_user_embedding(
 
 def validate_embedding_config() -> None:
     """Startup validation entry point; registration lives with the rebuild agent."""
-    from app.ai.embedding_config import validate_embedding_config as _validate
+    from app.ai.embeddings.embedding_config import (
+        validate_embedding_config as _validate,
+    )
 
     _validate()
 
@@ -209,14 +211,14 @@ async def get_user_generation(user_id: uuid.UUID | str) -> tuple[AIProvider, Mod
     if config.provider == "openrouter" and _load_config().get("generation", {}).get(
         "openrouter_session_affinity", True
     ):
-        from app.ai.session_affinity import campaign_provider
+        from app.ai.context.session_affinity import campaign_provider
 
         provider = campaign_provider(provider)
     return provider, config
 
 
 async def get_generation() -> tuple[AIProvider, ModelConfig]:
-    from app.ai.generation_context import resolve_generation_context
+    from app.ai.generation.generation_context import resolve_generation_context
 
     return await resolve_generation_context()
 

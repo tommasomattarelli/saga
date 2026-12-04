@@ -12,21 +12,20 @@ import structlog
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 
-from app.ai.context import build_context
-from app.ai.generation_errors import Adapter
-from app.ai.generation_execution_ledger import (
+from app.ai.context.context import build_context
+from app.ai.context.session_affinity import campaign_session_affinity
+from app.ai.generation.generation_errors import Adapter
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionError,
     GenerationOutcomeStatus,
     InMemoryGenerationLedger,
 )
+from app.ai.generation.reasoning import attach_reasoning
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, render_dm_prompt
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import usage_scope
-from app.ai.reasoning import attach_reasoning
+from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 from app.ai.router import get_generation_recovery_policy, get_user_generation
-from app.ai.sanitizer import detect_injection, sanitize_player_input
-from app.ai.session_affinity import campaign_session_affinity
-from app.core.death import check_player_death
 from app.core.dm.dialogue_composition import clean_narration, compose_segments, transcript
 from app.core.dm.dialogue_reminder import dialogue_reminder
 from app.core.dm.dm_generation import (
@@ -40,10 +39,11 @@ from app.core.dm.loop_policy import closing_step, dm_call_limit, step_tools
 from app.core.dm.npc_context import NarrativeObservation
 from app.core.dm.npc_results import flush_interaction_history
 from app.core.dm.operation_recorder import OperationRecorder
-from app.core.npc_resolver import npcs_at_current_location
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.rules.death import check_player_death
 from app.exceptions import AIProviderError
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import DeathResult
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import DeathResult
 from app.models.quest import QuestRegistry
 
 _llm_io = logging.getLogger("llm_io")
@@ -54,10 +54,10 @@ async def context_node(state: GameState, config: RunnableConfig) -> dict[str, An
     from sqlalchemy import select
 
     from app.dependencies import get_db_context
-    from app.memory.context_snapshot import capture_turn_context
-    from app.memory.query_construction import build_scene_anchor
-    from app.memory.recall import embed_recall_query
-    from app.memory.recall_config import get_recall_config
+    from app.memory.recall.context_snapshot import capture_turn_context
+    from app.memory.recall.query_construction import build_scene_anchor
+    from app.memory.recall.recall import embed_recall_query
+    from app.memory.recall.recall_config import get_recall_config
     from app.models.campaign import Campaign
 
     campaign_id = state["campaign_id"]

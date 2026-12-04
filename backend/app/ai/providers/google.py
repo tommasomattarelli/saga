@@ -11,8 +11,8 @@ from google import genai
 from google.genai import types as genai_types
 
 from app.ai.exceptions import ContentPolicyError
-from app.ai.generation_attempt import generation_attempt_is_single
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_attempt import generation_attempt_is_single
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
 from app.ai.providers.google_destination import resolve_google_destination
 from app.ai.providers.google_generation import (

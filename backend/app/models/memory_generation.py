@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
-from app.ai.generation_contracts import FormatMode
+from app.ai.generation.generation_contracts import FormatMode
 from app.models.base import Base, TimestampMixin, UUIDMixin
 
 
@@ -219,7 +219,7 @@ class MemoryGeneration(Base, UUIDMixin, TimestampMixin):
 def verify_generation_send_snapshots(
     session: Session, _flush_context: object, _instances: object
 ) -> None:
-    from app.memory.job_contracts import MemoryGenerationRequestIdentitySnapshot
+    from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
 
     for generation in session.new.union(session.dirty):
         if not isinstance(generation, MemoryGeneration):
@@ -238,6 +238,6 @@ def verify_generation_send_snapshots(
             ):
                 raise ValueError("A durable generation request identity is invalid.")
         if generation.receipt is not None:
-            from app.memory.generation_receipts import decode_receipt
+            from app.memory.generation.generation_receipts import decode_receipt
 
             decode_receipt(generation.receipt, generation.raw_candidate)

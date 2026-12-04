@@ -7,23 +7,23 @@ from uuid import uuid4
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationIdentity,
     OutputLimit,
     RawGenerationReceipt,
 )
 from app.ai.router import ModelConfig
-from app.memory.generation_receipts import encode_receipt
-from app.memory.job_contracts import (
+from app.memory.generation.generation_receipts import encode_receipt
+from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryGenerationRequestIdentitySnapshot,
     MemoryJobExecutionIdentity,
     MemoryJobManifest,
 )
-from app.memory.job_publication import JobOutput
-from app.memory.producer_prompts import PRODUCER_VERSION, PreparedMemoryRequest
-from app.memory.producers import build_generation_request
+from app.memory.jobs.job_publication import JobOutput
+from app.memory.producers.producer_prompts import PRODUCER_VERSION, PreparedMemoryRequest
+from app.memory.producers.producers import build_generation_request
 from app.models.memory_batch import MemoryBatch
 from app.models.memory_document import MemoryState
 from app.models.memory_generation import MemoryGeneration
@@ -31,8 +31,8 @@ from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn
 from app.models.user import User
 from app.security.encryption import encrypt_api_key
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 async def job_sources(f: HistoryFixture) -> tuple[list[Turn], MemoryBatch, MemoryState]:

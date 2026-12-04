@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 
 
 class SequenceProvider:

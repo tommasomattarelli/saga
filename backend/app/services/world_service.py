@@ -18,11 +18,11 @@ import structlog
 from fastapi import HTTPException, status
 
 from app.config_loader import load_saga_config
-from app.core.world_library import ensure_library, world_path, worlds_dir
-from app.core.world_loader import WorldAsset, WorldLoadError, load_world
-from app.core.world_paths import is_portable_component, is_world_slug, validate_world_tree
-from app.core.world_validator import validate_world
-from app.core.world_writer import to_editable, write_world
+from app.core.world.world_library import ensure_library, world_path, worlds_dir
+from app.core.world.world_loader import WorldAsset, WorldLoadError, load_world
+from app.core.world.world_paths import is_portable_component, is_world_slug, validate_world_tree
+from app.core.world.world_validator import validate_world
+from app.core.world.world_writer import to_editable, write_world
 
 logger = structlog.get_logger()
 

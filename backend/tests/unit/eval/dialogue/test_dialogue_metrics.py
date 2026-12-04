@@ -7,7 +7,7 @@ from eval.dialogue.requests import SuiteProvider
 from eval.dialogue.runtime import evaluation_dispatch
 from eval.support.ledger import RequestLedger
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.router import ModelConfig
 from tests.unit.eval.dialogue.typed_provider_test_support import (
     dm_receipt,

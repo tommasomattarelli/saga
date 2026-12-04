@@ -24,10 +24,10 @@ from typing import Any
 
 import yaml
 
-from app.core import world_instantiation
-from app.core.npc_resolver import resolve_npc
-from app.core.quests import apply_quest_update
-from app.core.world_loader import load_world
+from app.core.npc.npc_resolver import resolve_npc
+from app.core.rules.quests import apply_quest_update
+from app.core.world import world_instantiation
+from app.core.world.world_loader import load_world
 from app.memory.production_policy import configured_memory_policy
 from app.memory.updater import _HANDLERS, apply_typed_updates
 from app.models.quest import QuestRegistry

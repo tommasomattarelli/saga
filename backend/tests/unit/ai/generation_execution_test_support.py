@@ -5,17 +5,17 @@ from typing import cast
 
 from pydantic import BaseModel, ConfigDict
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_execution_ledger import (
     GenerationLedger,
     GenerationSendKind,
 )
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import (
     DiagnosticCode,
     ResponseValidationError,
     ValidatedResponse,
@@ -45,7 +45,7 @@ def generation_request(*, allow_json: bool = False) -> GenerationRequest:
 
 
 def execution_identity(base: GenerationRequest, limit: int = 3) -> str:
-    from app.ai.generation_execution_ledger import (
+    from app.ai.generation.generation_execution_ledger import (
         GenerationExecutionIdentity,
         GenerationRecoveryPolicy,
     )

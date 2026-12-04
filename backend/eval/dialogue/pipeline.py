@@ -2,16 +2,16 @@ import copy
 import uuid
 from dataclasses import asdict
 
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel
-from app.ai.npc_outcomes import NPCResult
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
+from app.ai.npc.npc_outcomes import NPCResult
 from app.ai.prompts.dm import campaign_prompt_context
 from app.ai.router import ModelConfig
-from app.core.dialogue_markers import strip_markers
 from app.core.dm.dm_graph import route_after_tools
 from app.core.dm.dm_helpers import last_ai_message, raw_history_to_lc
 from app.core.dm.dm_nodes import dm_node, post_process_node
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.game_state import GameState
+from app.core.npc.dialogue_markers import strip_markers
 from app.models.quest import QuestRegistry
 from eval.dialogue.cases import case_for_scenario_name
 from eval.dialogue.metrics import ActorDispatch, pipeline_metrics

@@ -8,7 +8,7 @@ from eval.memory_capture import (
     partition_capture,
 )
 
-from app.memory.batch_source_contracts import BatchTurnSource
+from app.memory.batch.batch_source_contracts import BatchTurnSource
 
 
 def test_ordered_turns_reject_duplicate_ids() -> None:

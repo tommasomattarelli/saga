@@ -8,23 +8,23 @@ import structlog
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.generation_context import generation_context
+from app.ai.context.session_affinity import campaign_session
+from app.ai.generation.generation_context import generation_context
 from app.ai.prompts.dm import DMPromptContext
 from app.ai.router import get_gameplay_config, validate_user_generation
-from app.ai.session_affinity import campaign_session
 from app.api.rate_limit import limiter, turns_limit
-from app.core.action_policy import get_action_policy
 from app.core.dm.dm_graph import dm_graph
 from app.core.dm.game_state import GameState
 from app.core.dm.loop_policy import recursion_limit
+from app.core.rules.action_policy import get_action_policy
 from app.dependencies import get_db
 from app.exceptions import AIProviderError, ValidationError
 from app.models.user import User
 from app.schemas.campaign import TurnResponse, TurnSubmit
 from app.security.auth import get_current_user
-from app.services.action_claims import ActionClaim, claim_action, interrupt_action
-from app.services.action_errors import ActionError
-from app.services.action_persistence import publish_action
+from app.services.actions.action_claims import ActionClaim, claim_action, interrupt_action
+from app.services.actions.action_errors import ActionError
+from app.services.actions.action_persistence import publish_action
 
 logger = structlog.get_logger()
 router = APIRouter()

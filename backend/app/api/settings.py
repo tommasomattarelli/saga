@@ -8,8 +8,8 @@ from app.ai.credentials import (
     has_personal_key,
     server_key_present,
 )
-from app.ai.embedding_config import get_embedding_default_space
-from app.ai.generation_profile import resolve_generation_format_settings
+from app.ai.embeddings.embedding_config import get_embedding_default_space
+from app.ai.generation.generation_profile import resolve_generation_format_settings
 from app.ai.router import (
     PROVIDER_NAMES,
     get_allowed_providers,

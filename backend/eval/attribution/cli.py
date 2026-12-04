@@ -9,14 +9,17 @@ from dataclasses import replace
 from pathlib import Path
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-from app.ai.generation_attempt import single_generation_attempt
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.ai.generation_errors import Adapter
-from app.ai.generation_execution_ledger import GenerationRecoveryPolicy, InMemoryGenerationLedger
+from app.ai.generation.generation_attempt import single_generation_attempt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
+from app.ai.generation.generation_execution_ledger import (
+    GenerationRecoveryPolicy,
+    InMemoryGenerationLedger,
+)
 from app.ai.providers.base import AIProvider
 from app.ai.router import ModelConfig
-from app.memory.producer_prompts import prepare_request
-from app.memory.producers import execute_memory_generation
+from app.memory.producers.producer_prompts import prepare_request
+from app.memory.producers.producers import execute_memory_generation
 from app.memory.production_policy import configured_memory_policy
 from eval.attribution.manifest import (
     LIVE_MODEL,

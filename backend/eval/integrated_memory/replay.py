@@ -15,7 +15,7 @@ from sqlalchemy import select
 
 from app import dependencies
 from app.ai.destination_identity import destination_fingerprint
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     GenerationToolReceipt,
     RawGenerationReceipt,
@@ -24,7 +24,7 @@ from app.ai.generation_contracts import (
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import ToolCall
 from app.ai.router import ModelConfig
-from app.memory.batch_source_contracts import BatchInput
+from app.memory.batch.batch_source_contracts import BatchInput
 from app.models.memory_job import MemoryJob
 from app.schemas.campaign import TurnResponse, TurnSubmit
 from eval.integrated_memory.source_evidence import OperationEvidence, PersistedTurnEvidence
@@ -69,7 +69,9 @@ async def create_replay_campaign(
 async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
     from app.api.rate_limit import limiter
     from app.core.dm import dm_graph, dm_nodes
-    from app.memory import embedding_worker, job_lifecycle, recall
+    from app.memory.embeddings import embedding_worker
+    from app.memory.jobs import job_lifecycle
+    from app.memory.recall import recall
 
     if any(
         task is not None and not task.done()
@@ -197,7 +199,7 @@ async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
 
     with (
         patch.object(dm_nodes, "get_user_generation", resolve),
-        patch("app.ai.generation_context.get_user_generation", resolve),
+        patch("app.ai.generation.generation_context.get_user_generation", resolve),
         patch.object(recall, "embed_recall_query", no_recall),
         patch.object(tools_callable, "afunc", seeded_tools),
         patch.object(limiter, "enabled", False),
@@ -247,7 +249,7 @@ async def replay_sources(
         try:
             if turn.request_id != request_id or turn.player_action != source.player_action:
                 raise AssertionError(f"API response diverged at source turn {source.turn_id}")
-            from app.memory.batch_input import load_turn_input
+            from app.memory.batch.batch_input import load_turn_input
 
             async with dependencies.async_session() as db:
                 persisted = (await load_turn_input(db, campaign_id, (turn.turn_id,))).turns[0]

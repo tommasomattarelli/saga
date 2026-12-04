@@ -8,15 +8,15 @@ import openai
 import pytest
 from httpx import AsyncClient
 
-from app.ai.generation_context import generation_context
-from app.ai.generation_errors import Adapter
-from app.ai.generation_execution_ledger import InMemoryGenerationLedger
+from app.ai.generation.generation_context import generation_context
+from app.ai.generation.generation_errors import Adapter
+from app.ai.generation.generation_execution_ledger import InMemoryGenerationLedger
 from app.ai.providers import base
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_generation, get_generation_recovery_policy, get_user_generation
-from app.memory.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
-from app.memory.producers import execute_memory_generation
+from app.memory.batch.batch_source_contracts import BatchInput
+from app.memory.producers.producer_prompts import prepare_request
+from app.memory.producers.producers import execute_memory_generation
 from app.memory.production_policy import FactsPolicy
 from app.security.auth import decode_token
 from tests.action_support import action_body
@@ -212,7 +212,7 @@ async def test_campaign_scope_survives_owner_rebinding_and_background_request_ex
     auth_client: AsyncClient,
     affinity_client: tuple[LocalProvider, list[httpx.Request]],
 ) -> None:
-    from app.ai.session_affinity import campaign_session
+    from app.ai.context.session_affinity import campaign_session
 
     provider, requests = affinity_client
     owner, campaigns = await configure(auth_client)
@@ -262,7 +262,7 @@ async def test_config_can_disable_campaign_affinity_without_mutating_shared_clie
     from copy import deepcopy
 
     from app.ai import router
-    from app.ai.session_affinity import campaign_session
+    from app.ai.context.session_affinity import campaign_session
 
     provider, requests = affinity_client
     owner, campaigns = await configure(auth_client)
@@ -284,7 +284,7 @@ async def test_non_openrouter_generation_never_receives_campaign_header(
     provider_name: str,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.ai.session_affinity import campaign_session
+    from app.ai.context.session_affinity import campaign_session
 
     provider, requests = affinity_client
     monkeypatch.setattr(provider, "provider_kind", provider_name)

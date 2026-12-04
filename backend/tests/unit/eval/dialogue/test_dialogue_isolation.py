@@ -8,7 +8,7 @@ from eval.dialogue.requests import SuiteProvider
 from eval.dialogue.runtime import evaluation_dispatch
 from eval.support.ledger import RequestLedger
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.usage import capture_usage
 from app.ai.router import ModelConfig
 from tests.unit.eval.dialogue.typed_provider_test_support import (
@@ -24,7 +24,7 @@ async def test_overlapping_pipelines_keep_generation_actor_observation_and_metri
 ):
     forbidden = AsyncMock(side_effect=AssertionError("Unexpected profile/database access"))
     monkeypatch.setattr("app.core.dm.dm_nodes.get_user_generation", forbidden)
-    monkeypatch.setattr("app.ai.generation_context.get_user_generation", forbidden)
+    monkeypatch.setattr("app.ai.generation.generation_context.get_user_generation", forbidden)
     ledger = RequestLedger(tmp_path / "ledger.jsonl", budget=6)
     both_started = asyncio.Event()
     starts = []

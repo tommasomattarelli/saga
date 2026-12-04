@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from cryptography.exceptions import InvalidTag
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingCredential,
     EmbeddingSpace,
     ResolvedEmbedding,
@@ -117,7 +117,7 @@ def resolve_generation(user: User) -> tuple[ModelConfig, str | None, str | None]
         raise ValidationError(f"Provider `{provider}` is not enabled on this instance.")
     if not model:
         raise ValidationError("Choose a generation model in settings.")
-    from app.ai.generation_profile import (
+    from app.ai.generation.generation_profile import (
         resolve_generation_destination,
         resolve_generation_format_settings,
     )

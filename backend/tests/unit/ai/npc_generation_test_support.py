@@ -5,14 +5,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
+from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,
     InMemoryGenerationLedger,
 )
-from app.ai.npc_director import invoke_single_npc
-from app.ai.npc_outcomes import NPCResult
+from app.ai.npc.npc_director import invoke_single_npc
+from app.ai.npc.npc_outcomes import NPCResult
 from app.ai.router import ModelConfig
 from app.models.psychology import PsychologyDef
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider
@@ -66,7 +66,7 @@ async def invoke_with(
     psychology: PsychologyDef | None = None,
 ) -> NPCResult:
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation",
+        "app.ai.npc.npc_director.get_generation",
         AsyncMock(
             return_value=(
                 provider,
@@ -81,10 +81,10 @@ async def invoke_with(
             )
         ),
     )
-    from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
+    from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
 
     monkeypatch.setattr(
-        "app.ai.npc_director.get_generation_recovery_policy",
+        "app.ai.npc.npc_director.get_generation_recovery_policy",
         lambda: GenerationRecoveryPolicy(budget),
     )
     result = await invoke_single_npc(

@@ -9,9 +9,9 @@ from __future__ import annotations
 from pydantic import Field
 
 from app.ai.tools.tools_base import DmTool, ToolResult, apply, register
-from app.core.attack import resolve_attack
-from app.core.health import HealClass, consume_dm_heal, dm_heal_budget_left, draw_heal_amount
-from app.core.npc_resolver import npcs_at_current_location
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.rules.attack import resolve_attack
+from app.core.rules.health import HealClass, consume_dm_heal, dm_heal_budget_left, draw_heal_amount
 from app.models.npc_class import DamageClass
 
 

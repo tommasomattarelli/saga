@@ -4,7 +4,7 @@ from sqlalchemy import CheckConstraint, ForeignKey, ForeignKeyConstraint, Intege
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.memory.operation_contracts import OperationPayload
+from app.memory.operations.operation_contracts import OperationPayload
 from app.models.base import Base, TimestampMixin, UUIDMixin
 from app.models.validated_json import ValidatedJSON
 

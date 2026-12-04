@@ -5,8 +5,8 @@ from collections import Counter
 
 from langchain_core.messages import ToolMessage
 
-from app.ai.npc_director import NPCInput, invoke_npcs_parallel
-from app.ai.npc_outcomes import NPCFailure
+from app.ai.npc.npc_director import NPCInput, invoke_npcs_parallel
+from app.ai.npc.npc_outcomes import NPCFailure
 from app.ai.router import get_gameplay_config
 from app.core.dm.dialogue_composition import NPCLine, public_name, register_lines
 from app.core.dm.game_state import GameState
@@ -15,10 +15,10 @@ from app.core.dm.npc_prehook import prepare_npc_calls
 from app.core.dm.npc_results import apply_actor_effects
 from app.core.dm.operation_recorder import OperationRecorder
 from app.core.dm.progress import StepProgress
-from app.core.npc_resolver import npcs_at_current_location
-from app.core.psychology import resolve_psychology
-from app.memory.operation_delta import OperationState
-from app.memory.operation_results import ErrorResult, NPCResult
+from app.core.npc.npc_resolver import npcs_at_current_location
+from app.core.npc.psychology import resolve_psychology
+from app.memory.operations.operation_delta import OperationState
+from app.memory.operations.operation_results import ErrorResult, NPCResult
 
 
 async def execute_npc_beat(

@@ -13,8 +13,8 @@ from typing import ClassVar
 from pydantic import BaseModel, ValidationError
 
 from app.ai.prompts.loader import template
-from app.memory.operation_contracts import OperationOutcome
-from app.memory.operation_results import OperationErrorReason
+from app.memory.operations.operation_contracts import OperationOutcome
+from app.memory.operations.operation_results import OperationErrorReason
 from app.memory.updater import apply_typed_updates
 from app.models.quest import QuestRegistry
 
@@ -145,9 +145,9 @@ class DmTool(BaseModel):
 
     @classmethod
     def to_generation_schema(cls, taxonomy: dict | None = None) -> dict[str, object]:
+        from app.ai.response.wire_contracts import wire_model_for
         from app.ai.tools.tools_npc import UpdateNpc
         from app.ai.tools.tools_world import ChangeNpcPsychology
-        from app.ai.wire_contracts import wire_model_for
 
         argument_model: type[BaseModel] = (
             wire_model_for(cls) if cls is UpdateNpc or cls is ChangeNpcPsychology else cls

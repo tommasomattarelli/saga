@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies import get_db
-from app.memory.history import history_ancestry
+from app.memory.history.history import history_ancestry
 from app.models.campaign import Campaign
 from app.models.turn import Turn
 from app.models.user import User

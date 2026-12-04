@@ -7,15 +7,15 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
 
-from app.memory.job_retention import cleanup_terminal_generation_payloads
+from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.turn import Turn
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import (
     HistoryFixture,
     production_policy,
 )
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 @pytest.mark.asyncio

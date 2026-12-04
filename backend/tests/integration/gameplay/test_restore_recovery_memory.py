@@ -1,18 +1,18 @@
 from sqlalchemy import func, select, text
 
-from app.memory.job_claims import recover_jobs
-from app.memory.job_publication import publish_job
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import recover_jobs
+from app.memory.jobs.job_publication import publish_job
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_document import MemoryState
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn
 from tests.integration.memory.job_support import outputs_for
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
 )
-from tests.integration.memory.test_job_publication import _claimed_job
 
 
 async def test_api_restore_reuses_late_batch_inside_saved_raw_limit_without_new_attempt(

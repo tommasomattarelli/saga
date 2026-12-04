@@ -254,7 +254,7 @@ Line numbers refer to `b72a3f2`; recheck symbols if the base changes.
 - `backend/app/ai/providers/local.py:32-58` and `openai.py:30-55`: boolean JSON mode sends `json_object`, not a response schema.
 - `local.py:82-110` and `openai.py:81-113`: native tools; malformed argument JSON is replaced with an empty dictionary, losing the failed response representation.
 - `backend/app/ai/providers/google.py:167-194,215-238`: JSON MIME generation and separate tool declarations; no common schema execution pipeline.
-- `backend/app/ai/generation_attempt.py:5-20`: single-attempt context is a boolean, not a shared counter.
+- `backend/app/ai/generation/generation_attempt.py:5-20`: single-attempt context is a boolean, not a shared counter.
 - OpenAI/local disable SDK retries for `generate` under that context, not uniformly for tool mode. Google has its own retry wrapper.
 - `backend/app/ai/providers/openai_compat.py:38-49`: existing checks for missing choices and truncated responses.
 - Refusal handling and usage capture are not uniform across adapters; preserve diagnostics without broadening into an unrelated observability redesign.
@@ -275,24 +275,24 @@ Line numbers refer to `b72a3f2`; recheck symbols if the base changes.
 
 ### 5.3 NPC
 
-- `backend/app/ai/npc_director.py:41-91`: JSON-mode request, fence handling and general `json_repair` before validation.
-- `backend/app/ai/npc_outcomes.py:41-75`: strict actor model but permissive transformations, including nonnumeric-value dropping and float-to-int conversion.
+- `backend/app/ai/npc/npc_director.py:41-91`: JSON-mode request, fence handling and general `json_repair` before validation.
+- `backend/app/ai/npc/npc_outcomes.py:41-75`: strict actor model but permissive transformations, including nonnumeric-value dropping and float-to-int conversion.
 - `backend/app/memory/updater.py:30-68`: axis filtering/effect bounds; classify gameplay behavior separately from output repair.
 - `backend/app/ai/prompts/templates/npc.yaml`: semantic instructions/examples to align with the canonical response contract.
 
 ### 5.4 Memory producers and jobs
 
-- `backend/app/memory/producers.py:18-37`: generation and complete output validation.
-- `backend/app/memory/producer_prompts.py:23-31,44-80,101-138`: four response contracts, duplicate-key/nonfinite rejection, policy-enriched schema currently placed in the prompt, frozen instruction hashes.
-- `backend/app/memory/producer_contracts.py:31-95,148-178`: generated facts, attribution/source validation and policy constraints.
+- `backend/app/memory/producers/producers.py:18-37`: generation and complete output validation.
+- `backend/app/memory/producers/producer_prompts.py:23-31,44-80,101-138`: four response contracts, duplicate-key/nonfinite rejection, policy-enriched schema currently placed in the prompt, frozen instruction hashes.
+- `backend/app/memory/producers/producer_contracts.py:31-95,148-178`: generated facts, attribution/source validation and policy constraints.
 - `backend/app/memory/document_contracts.py:11-43`: closed, strict document models and text checks.
-- `backend/app/memory/job_requests.py:42-145,148-205`: frozen prompt envelopes, roles, source IDs/hashes and restoration checks.
-- `backend/app/memory/job_claims.py:47-117,147-175,200-209`: durable claims, failure states, four-attempt policy per cycle and manual retry-cycle reset.
-- `backend/app/memory/job_execution.py:24-34,94-130`: request restoration, generation sequence, raw held only in memory and publication.
+- `backend/app/memory/jobs/job_requests.py:42-145,148-205`: frozen prompt envelopes, roles, source IDs/hashes and restoration checks.
+- `backend/app/memory/jobs/job_claims.py:47-117,147-175,200-209`: durable claims, failure states, four-attempt policy per cycle and manual retry-cycle reset.
+- `backend/app/memory/jobs/job_execution.py:24-34,94-130`: request restoration, generation sequence, raw held only in memory and publication.
 - `backend/app/models/memory_generation.py:84-97`: metadata columns without durable raw payload.
-- `backend/app/memory/job_publication.py:38-139`: atomic validation and publication; preserve this authority.
-- `backend/app/memory/job_scheduler.py:79-90`: existing scope lookup does not fully establish candidate-compatible request identity.
-- `backend/app/services/campaign_export.py:76-153`: safe explicit export fields, not raw outputs.
+- `backend/app/memory/jobs/job_publication.py:38-139`: atomic validation and publication; preserve this authority.
+- `backend/app/memory/jobs/job_scheduler.py:79-90`: existing scope lookup does not fully establish candidate-compatible request identity.
+- `backend/app/services/export/campaign_export.py:76-153`: safe explicit export fields, not raw outputs.
 
 ### 5.5 Evaluation
 

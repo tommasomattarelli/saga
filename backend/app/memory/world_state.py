@@ -10,8 +10,8 @@ from uuid import uuid4
 import structlog
 from pydantic import BaseModel, computed_field
 
-from app.core.npc_classes import DEFAULT_NPC_CLASSES, draw_statblock
-from app.core.psychology import DEFAULT_PSYCHOLOGY, default_values
+from app.core.npc.npc_classes import DEFAULT_NPC_CLASSES, draw_statblock
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, default_values
 from app.models.npc import NpcEngineRecord
 
 logger = structlog.get_logger()

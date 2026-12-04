@@ -2,12 +2,11 @@ import json
 import uuid
 from dataclasses import asdict
 
-from app.ai.generation_context import generation_context
-from app.ai.npc_director import invoke_single_npc
-from app.ai.npc_outcomes import NPCSilent, NPCSpeaking
+from app.ai.generation.generation_context import generation_context
+from app.ai.npc.npc_director import invoke_single_npc
+from app.ai.npc.npc_outcomes import NPCSilent, NPCSpeaking
 from app.ai.prompts.dm import campaign_prompt_context
 from app.ai.router import ModelConfig
-from app.core.dialogue_markers import RESERVED_MARKER, strip_markers
 from app.core.dm.dialogue_composition import (
     clean_narration,
     compose_segments,
@@ -17,7 +16,8 @@ from app.core.dm.dialogue_composition import (
 )
 from app.core.dm.dm_nodes import step_system_prompt
 from app.core.dm.npc_context import NPCBeat, PublicNPCResult
-from app.core.npc_resolver import npcs_at_current_location, resolve_npc
+from app.core.npc.dialogue_markers import RESERVED_MARKER, strip_markers
+from app.core.npc.npc_resolver import npcs_at_current_location, resolve_npc
 from eval.dialogue.conversation import run_conversation
 from eval.dialogue.pipeline import initial_state, run_pipeline
 from eval.dialogue.requests import SuiteProvider

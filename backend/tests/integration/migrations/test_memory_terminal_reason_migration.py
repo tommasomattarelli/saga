@@ -1,12 +1,15 @@
 from json import loads
 from uuid import uuid4
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationIdentity,
     OutputLimit,
 )
-from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobExecutionIdentity
+from app.memory.jobs.job_contracts import (
+    MemoryGenerationIdentitySnapshot,
+    MemoryJobExecutionIdentity,
+)
 from tests.integration.migrations.migration_db import HEAD_REVISION, DisposableDatabase
 from tests.integration.migrations.test_generation_recovery_storage_migration import (
     JOB_ID,

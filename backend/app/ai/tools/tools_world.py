@@ -7,9 +7,9 @@ import copy
 from pydantic import Field
 
 from app.ai.tools.tools_base import DmTool, SceneMood, ToolResult, apply, register
-from app.core.npc_resolver import resolve_npc
-from app.core.psychology import DEFAULT_PSYCHOLOGY, band_label
-from app.core.quests import apply_quest_update
+from app.core.npc.npc_resolver import resolve_npc
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, band_label
+from app.core.rules.quests import apply_quest_update
 from app.models.psychology import PsychologyDef
 from app.models.quest import QuestRegistry, QuestStatus
 
@@ -45,8 +45,8 @@ class MoveTo(DmTool):
         self, world_state: dict, char_data: dict, baseline: dict | None
     ) -> ToolResult:
         from app.config_loader import load_saga_config
-        from app.core.travel import TravelConfig, attempt_move
-        from app.core.world_access import WorldView
+        from app.core.world.travel import TravelConfig, attempt_move
+        from app.core.world.world_access import WorldView
         from app.memory.world_state import advance_game_clock
 
         view = WorldView(baseline or {}, world_state)

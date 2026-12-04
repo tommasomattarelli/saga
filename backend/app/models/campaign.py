@@ -17,7 +17,7 @@ from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.campaign_language import default_campaign_language
+from app.core.rules.campaign_language import default_campaign_language
 from app.models.base import Base, TimestampMixin, UUIDMixin
 
 if TYPE_CHECKING:

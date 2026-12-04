@@ -13,12 +13,12 @@ from collections.abc import Awaitable
 import openai
 from openai.types import CreateEmbeddingResponse
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     OPENAI_MAX_EMBEDDING_INPUTS,
     EmbeddingPolicy,
     ResolvedEmbedding,
 )
-from app.ai.embedding_validation import (
+from app.ai.embeddings.embedding_validation import (
     IN_BAND_REJECTION,
     has_in_band_error,
     request_with_finite_retry,

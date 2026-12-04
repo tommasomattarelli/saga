@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.core.action_policy import get_action_policy
+from app.core.rules.action_policy import get_action_policy
 from app.models.user import User
 from app.security.auth import get_current_user
 

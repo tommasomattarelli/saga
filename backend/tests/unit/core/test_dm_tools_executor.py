@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from app.ai.npc_outcomes import NPCSpeaking
+from app.ai.npc.npc_outcomes import NPCSpeaking
 
 
 def _fixed_roll(die: int, draw: int):
     """Drive the real resolver instead of mocking its result (std 5)."""
     return (
-        patch("app.core.dice.random.randint", return_value=die),
-        patch("app.core.dice.draw_difficulty_modifier", return_value=draw),
+        patch("app.core.rules.dice.random.randint", return_value=die),
+        patch("app.core.rules.dice.draw_difficulty_modifier", return_value=draw),
     )
 
 
@@ -123,7 +123,7 @@ class TestHandleDiceHazard:
 
         char_data = {"hp": {"current": 100, "max": 100}}
         die, draw = _fixed_roll(2, 0)  # total 2 → hard_failure
-        with die, draw, patch("app.core.health.random.uniform", return_value=0.50):
+        with die, draw, patch("app.core.rules.health.random.uniform", return_value=0.50):
             result_str, roll_data, char_data = _handle_dice(
                 {"stat": "DEX", "check": "dodge", "difficulty": "hard", "hazard_class": "deadly"},
                 char_data,

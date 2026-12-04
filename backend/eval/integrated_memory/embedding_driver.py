@@ -8,8 +8,8 @@ from sqlalchemy import select
 
 from app import dependencies
 from app.ai.router import get_user_embedding
-from app.memory import embedding_batch as batch
-from app.memory import embedding_queue, embedding_worker
+from app.memory.embeddings import embedding_batch as batch
+from app.memory.embeddings import embedding_queue, embedding_worker
 from app.models.memory_fact import MemoryFactSource
 from app.models.source_embedding import SourceEmbedding
 from eval.integrated_memory.evidence_io import append_json

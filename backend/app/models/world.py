@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from app.core.dice import DifficultyLevel
+from app.core.rules.dice import DifficultyLevel
 from app.models.npc_class import DamageClass, HpClass, NpcClassDef
 from app.models.npc_fields import NpcFieldDef
 from app.models.psychology import PsychologyDef

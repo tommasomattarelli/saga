@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.campaign_language import LANGUAGES, default_campaign_language
+from app.core.rules.campaign_language import LANGUAGES, default_campaign_language
 from app.dependencies import get_db
 from app.models.campaign import Campaign, CampaignStatus
 from app.models.user import User
@@ -135,7 +135,7 @@ async def get_campaign_map(
     if not campaign:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found")
 
-    from app.core.world_access import WorldView
+    from app.core.world.world_access import WorldView
 
     baseline = campaign.world_baseline or {}
     overlay = campaign.world_state or {}

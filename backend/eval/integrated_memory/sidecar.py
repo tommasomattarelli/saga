@@ -2,10 +2,10 @@ from pathlib import Path
 from uuid import UUID
 
 from app import dependencies
-from app.ai.generation_attempt import single_generation_attempt
-from app.ai.generation_context import generation_context
-from app.memory.batch_input import load_batch_input
-from app.memory.producer_prompts import prepare_request
+from app.ai.generation.generation_attempt import single_generation_attempt
+from app.ai.generation.generation_context import generation_context
+from app.memory.batch.batch_input import load_batch_input
+from app.memory.producers.producer_prompts import prepare_request
 from eval.integrated_memory.evidence_io import append_json
 from eval.integrated_memory.job_driver import GenerationResolver, record_generation
 from eval.integrated_memory.ledger import AttemptScope, IntegratedLedger

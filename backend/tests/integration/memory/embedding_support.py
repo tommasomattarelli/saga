@@ -1,6 +1,6 @@
 """Builders and provider fakes for the ADR 0018 B rebuild tests.
 
-Provider calls are faked at the single seam in ``app.memory.embedding_queue``;
+Provider calls are faked at the single seam in ``app.memory.embeddings.embedding_queue``;
 the database is always the real PostgreSQL test database.
 """
 
@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory import embedding_queue
+from app.memory.embeddings import embedding_queue
 from app.models.campaign import Campaign, Difficulty
 from app.models.memory_fact import MemoryFact
 from app.models.turn import Turn

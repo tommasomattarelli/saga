@@ -5,18 +5,18 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from httpx import AsyncClient
 
-from app.ai.generation_context import generation_context
-from app.ai.generation_contracts import RawGenerationReceipt
-from app.ai.generation_errors import Adapter
-from app.ai.generation_execution_ledger import (
+from app.ai.generation.generation_context import generation_context
+from app.ai.generation.generation_contracts import RawGenerationReceipt
+from app.ai.generation.generation_errors import Adapter
+from app.ai.generation.generation_execution_ledger import (
     GenerationRecoveryPolicy,
     InMemoryGenerationLedger,
 )
 from app.ai.router import get_generation
 from app.exceptions import ValidationError
-from app.memory.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
-from app.memory.producers import execute_memory_generation
+from app.memory.batch.batch_source_contracts import BatchInput
+from app.memory.producers.producer_prompts import prepare_request
+from app.memory.producers.producers import execute_memory_generation
 from app.memory.production_policy import FactsPolicy
 from app.security.auth import decode_token
 

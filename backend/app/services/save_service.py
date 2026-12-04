@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.campaign import Campaign
 from app.models.memory_document import MemoryState
 from app.models.save import Save

@@ -12,8 +12,11 @@ from __future__ import annotations
 from google import genai
 from google.genai import types as genai_types
 
-from app.ai.embedding_config import EmbeddingPolicy
-from app.ai.embedding_validation import request_with_finite_retry, validate_embedding_entries
+from app.ai.embeddings.embedding_config import EmbeddingPolicy
+from app.ai.embeddings.embedding_validation import (
+    request_with_finite_retry,
+    validate_embedding_entries,
+)
 
 
 def _transient_google(exc: Exception) -> bool:

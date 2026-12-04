@@ -7,12 +7,12 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from langchain_core.messages import AIMessage
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationToolReceipt,
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.generation_execution_ledger import GenerationRecoveryPolicy
+from app.ai.generation.generation_execution_ledger import GenerationRecoveryPolicy
 from app.ai.providers.google_generation import _contents
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY
 from app.ai.router import ModelConfig

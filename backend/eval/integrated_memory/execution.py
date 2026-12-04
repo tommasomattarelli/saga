@@ -8,20 +8,20 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
 from app import dependencies
-from app.ai.generation_context import Generation
+from app.ai.context.session_affinity import campaign_session
+from app.ai.generation.generation_context import Generation
 from app.ai.providers.local import LocalProvider
 from app.ai.router import get_user_embedding
-from app.ai.session_affinity import campaign_session
 from app.config_loader import load_saga_config
 from app.main import create_app
-from app.memory.context_snapshot import capture_turn_context
-from app.memory.embedding_lifecycle import new_index
-from app.memory.job_identity import effective_session_affinity, memory_job_session_scope
+from app.memory.embeddings.embedding_lifecycle import new_index
+from app.memory.jobs.job_identity import effective_session_affinity, memory_job_session_scope
+from app.memory.recall.context_snapshot import capture_turn_context
 from app.models.campaign import Campaign
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
 from app.security.auth import create_access_token
-from app.services.campaign_export import build_campaign_export
+from app.services.export.campaign_export import build_campaign_export
 from eval.dialogue.limits import FreeRequestLimiter
 from eval.integrated_memory.embedding_driver import drain_embeddings
 from eval.integrated_memory.evidence_io import write_json

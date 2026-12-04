@@ -6,12 +6,12 @@ from sqlalchemy import select
 
 from app.ai.providers.schemas import ToolCall
 from app.dependencies import get_db_context
-from app.memory.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
+from app.memory.batch.batch_source_contracts import BatchInput
+from app.memory.producers.producer_prompts import prepare_request
 from app.memory.production_policy import FactsPolicy, GlobalPolicy
 from app.models.turn import Turn
 from app.schemas.campaign import TurnResponse
-from tests.integration.gameplay.test_quest_persistence import (
+from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,
     _reply,
@@ -106,7 +106,7 @@ async def test_complete_transcript_is_the_single_persisted_and_memory_source(
         assert prompt.count("A sealed promise.") == prompt.count("Do not forget.") == 1
         assert "[[npc" not in prompt and "NPC dialogues:" not in prompt
 
-    with patch("app.ai.context.recall_facts", new=AsyncMock(return_value=())):
+    with patch("app.ai.context.context.recall_facts", new=AsyncMock(return_value=())):
         await _take_turn(auth_client, created["id"], "I wait.")
     history = [m["content"] for m in requests[-1]["messages"] if m["role"] == "assistant"]
     assert history == [actual["narration"]]

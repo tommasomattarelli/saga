@@ -6,8 +6,8 @@ import pytest
 from sqlalchemy import text, update
 from sqlalchemy.exc import IntegrityError
 
-from app.ai.generation_contracts import FormatMode
-from app.memory.job_contracts import MemoryGenerationRequestIdentitySnapshot
+from app.ai.generation.generation_contracts import FormatMode
+from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
 from app.models.memory_generation import MemoryGeneration
 from tests.integration.memory.job_support import (
     job_sources,

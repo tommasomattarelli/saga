@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from app.ai.providers.schemas import AgentResponse
 
 if TYPE_CHECKING:
-    from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+    from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 
 _llm_io = logging.getLogger("llm_io")
 

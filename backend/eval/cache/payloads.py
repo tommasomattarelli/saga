@@ -6,8 +6,8 @@ from langchain_core.messages import AIMessage
 from openai.types.chat import ChatCompletionMessageParam, ChatCompletionToolParam
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
-from app.ai.npc_director import NPCInput
-from app.ai.npc_outcomes import NPCResult, NPCSpeaking
+from app.ai.npc.npc_director import NPCInput
+from app.ai.npc.npc_outcomes import NPCResult, NPCSpeaking
 from app.ai.providers.openai_compat import strip_provider_metadata
 from app.ai.router import get_gameplay_config
 from app.ai.tools.dm_tools import get_tool_schemas

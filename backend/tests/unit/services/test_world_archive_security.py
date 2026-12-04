@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from fastapi import HTTPException
 
-from app.core.world_library import ensure_library, worlds_dir
+from app.core.world.world_library import ensure_library, worlds_dir
 from app.services import world_service
 
 

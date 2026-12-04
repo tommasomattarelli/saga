@@ -588,8 +588,8 @@ production adoption remains a separately reviewed PR after evidence and owner ap
 
 **S2 note (2026-11-04, implementation/evaluation audit).** The owner approved an
 offline scope audit and a freeze, not further prompt tuning or live execution.
-`backend/eval/dialogue_trial.py`, `dialogue_pipeline.py` and
-`dialogue_conversation.py` measure different boundaries:
+`backend/eval/dialogue/trial.py`, `backend/eval/dialogue/pipeline.py` and
+`backend/eval/dialogue/conversation.py` measure different boundaries:
 
 | Cases | Measured boundary | Not established |
 |---|---|---|

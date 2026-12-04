@@ -8,9 +8,9 @@ from sqlalchemy.exc import IntegrityError
 from app.memory.document_contracts import FactEntity, FactImportance, FactMetadata, GlobalPayload
 from app.models.memory_document import MemoryGlobalCheckpoint, MemoryState, MemorySummary
 from app.models.memory_fact import MemoryFact, MemoryFactSource
+from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.document_support import generation, summary
 from tests.integration.memory.storage_support import HistoryFixture
-from tests.integration.memory.test_batch_storage import batch
 
 
 def fact_metadata(*, level: str = "ordinary") -> FactMetadata:

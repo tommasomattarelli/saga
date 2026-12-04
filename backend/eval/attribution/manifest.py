@@ -6,8 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.memory.batch_source_contracts import BatchInput
-from app.memory.producer_prompts import prepare_request
+from app.memory.batch.batch_source_contracts import BatchInput
+from app.memory.producers.producer_prompts import prepare_request
 from app.memory.production_policy import configured_memory_policy
 from eval.integrated_memory.evidence_io import write_json
 from eval.support.digest import digest

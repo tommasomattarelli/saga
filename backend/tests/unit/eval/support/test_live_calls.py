@@ -179,7 +179,7 @@ async def test_actor_resume_identity_matches_the_actual_provider_request(tmp_pat
 
     from eval.support.live_calls import run_trial
 
-    from app.ai.generation_contracts import GenerationRequest, RawGenerationReceipt
+    from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
     from app.ai.router import ModelConfig
 
     class TypedProvider:

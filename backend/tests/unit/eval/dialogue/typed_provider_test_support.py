@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from collections.abc import Awaitable, Callable
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     GenerationRequest,
     GenerationToolReceipt,
     RawGenerationReceipt,

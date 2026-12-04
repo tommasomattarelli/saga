@@ -8,8 +8,8 @@ from uuid import uuid4
 
 import structlog
 
-from app.core.npc_resolver import resolve_npc
-from app.core.psychology import DEFAULT_PSYCHOLOGY, default_values
+from app.core.npc.npc_resolver import resolve_npc
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, default_values
 from app.memory.world_state import merge_world_state
 from app.models.npc import NpcEngineRecord
 from app.models.psychology import PsychologyDef

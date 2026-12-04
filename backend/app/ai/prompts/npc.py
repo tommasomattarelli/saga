@@ -4,8 +4,8 @@ from xml.sax.saxutils import escape
 
 from app.ai.prompts.loader import template
 from app.ai.router import get_gameplay_config
-from app.core.campaign_language import LANGUAGES, validate_language
-from app.core.psychology import DEFAULT_PSYCHOLOGY, band_label
+from app.core.npc.psychology import DEFAULT_PSYCHOLOGY, band_label
+from app.core.rules.campaign_language import LANGUAGES, validate_language
 from app.models.psychology import PsychologyDef
 
 NPC_BASE_PROMPT = template("npc", "base")

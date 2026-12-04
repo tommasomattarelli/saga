@@ -9,8 +9,8 @@ from langgraph.graph.message import add_messages
 from app.ai.prompts.dm import DMPromptContext
 from app.core.dm.dialogue_composition import NPCLine
 from app.core.dm.npc_context import NarrativeObservation, NPCBeat
-from app.memory.context_snapshot import TurnContextSnapshot
-from app.memory.operation_contracts import RecordedOperation
+from app.memory.operations.operation_contracts import RecordedOperation
+from app.memory.recall.context_snapshot import TurnContextSnapshot
 from app.models.quest import QuestRegistry
 
 

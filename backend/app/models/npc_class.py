@@ -10,7 +10,7 @@ from enum import StrEnum
 from pydantic import BaseModel, ConfigDict, field_validator
 
 from app.config_loader import load_saga_config
-from app.core.dice import DifficultyLevel
+from app.core.rules.dice import DifficultyLevel
 
 
 class HpClass(StrEnum):

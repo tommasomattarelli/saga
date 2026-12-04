@@ -7,7 +7,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.generation_context import generation_context
+from app.ai.generation.generation_context import generation_context
 from app.ai.router import (
     get_generation,
     get_instance_default,

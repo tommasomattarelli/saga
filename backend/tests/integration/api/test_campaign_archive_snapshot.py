@@ -8,13 +8,16 @@ from sqlalchemy import text
 from app.models.base import Base
 from app.models.memory_document import MemorySummary
 from app.models.turn import Turn
-from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
+from tests.integration.memory.jobs.test_job_publication import _claimed_job
+from tests.integration.memory.jobs.test_job_reconciliation import outputs
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (
     history_fixture as history_fixture,  # noqa: F401
 )
-from tests.integration.memory.test_job_publication import _claimed_job
-from tests.integration.memory.test_job_reconciliation import outputs
+from tests.integration.services.actions.test_action_requests import (
+    campaign_and_action,
+    graph_result,
+)
 
 
 @pytest.mark.usefixtures("configured_generation")
@@ -22,7 +25,7 @@ async def test_archive_keeps_snapshot_when_an_action_commits_between_reads(
     auth_client,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.services import campaign_export
+    from app.services.export import campaign_export
 
     campaign_id, body = await campaign_and_action(auth_client)
 
@@ -60,8 +63,8 @@ async def test_archive_keeps_prepublication_job_and_document_snapshot(
     history_fixture: HistoryFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory.job_publication import publish_job
-    from app.services import campaign_export
+    from app.memory.jobs.job_publication import publish_job
+    from app.services.export import campaign_export
 
     fixture = history_fixture
     job, claim, generations, batch, _ = await _claimed_job(fixture)

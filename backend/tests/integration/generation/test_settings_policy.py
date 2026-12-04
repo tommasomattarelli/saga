@@ -3,7 +3,7 @@
 import pytest
 from httpx import AsyncClient
 
-from app.ai.embedding_config import get_embedding_default_space
+from app.ai.embeddings.embedding_config import get_embedding_default_space
 from app.ai.router import get_allowed_providers, get_instance_default, get_local_endpoints
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_validation import ExportIntegrityError, validate_campaign_export
+from app.services.export.export_validation import ExportIntegrityError, validate_campaign_export
 
 
 def main() -> int:

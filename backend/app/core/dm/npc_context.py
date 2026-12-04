@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.core.dialogue_markers import strip_markers
+from app.core.npc.dialogue_markers import strip_markers
 
 
 @dataclass(frozen=True)

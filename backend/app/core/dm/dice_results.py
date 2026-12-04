@@ -1,6 +1,6 @@
-from app.core.dice import DifficultyLevel, resolve_check
 from app.core.dm.dm_helpers import get_or_create_segment
-from app.core.health import HazardClass, draw_hazard_damage
+from app.core.rules.dice import DifficultyLevel, resolve_check
+from app.core.rules.health import HazardClass, draw_hazard_damage
 from app.memory.updater import apply_typed_updates
 
 _STAT_FULL_NAMES = {

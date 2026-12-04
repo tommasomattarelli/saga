@@ -7,15 +7,15 @@ from typing import Any, Literal, cast
 from pydantic import Field
 
 from app.ai.tools.tools_base import DmTool, ToolResult, register
-from app.core.npc_resolver import resolve_npc
-from app.core.relations import (
+from app.core.npc.npc_resolver import resolve_npc
+from app.core.world.relations import (
     relation_kind_default,
     relation_kind_defaults,
     relation_kind_descriptions,
     resolve_faction_slug,
     upsert_relation_edge,
 )
-from app.memory.graph_config import get_graph_config
+from app.memory.recall.graph_config import get_graph_config
 from app.models.quest import QuestRegistry
 
 EndpointType = Literal["npc", "faction", "player"]

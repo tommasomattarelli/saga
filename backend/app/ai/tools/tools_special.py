@@ -5,8 +5,8 @@ from __future__ import annotations
 from pydantic import Field
 
 from app.ai.tools.tools_base import DmTool, ToolResult, register
-from app.core.dice import DifficultyLevel
-from app.core.health import HazardClass
+from app.core.rules.dice import DifficultyLevel
+from app.core.rules.health import HazardClass
 
 
 @register

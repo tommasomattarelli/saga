@@ -14,7 +14,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.ai.embedding_config import (
+from app.ai.embeddings.embedding_config import (
     EmbeddingPolicy,
     EmbeddingSpace,
     ResolvedEmbedding,
@@ -22,8 +22,8 @@ from app.ai.embedding_config import (
     get_embedding_policy,
 )
 from app.ai.router import get_instance_default
-from app.memory.batch_source_contracts import BatchInput
-from app.memory.job_coverage import coverage_counts
+from app.memory.batch.batch_source_contracts import BatchInput
+from app.memory.jobs.job_coverage import coverage_counts
 from app.memory.production_policy import MemoryProductionPolicy, configured_memory_policy
 from eval.support.digest import digest
 from eval.support.digest import implementation_fingerprint as _fingerprint

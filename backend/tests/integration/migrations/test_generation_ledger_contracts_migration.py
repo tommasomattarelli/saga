@@ -4,14 +4,17 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.exc import IntegrityError
 
-from app.ai.generation_contracts import (
+from app.ai.generation.generation_contracts import (
     FormatMode,
     GenerationIdentity,
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.memory.generation_receipts import encode_receipt
-from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobExecutionIdentity
+from app.memory.generation.generation_receipts import encode_receipt
+from app.memory.jobs.job_contracts import (
+    MemoryGenerationIdentitySnapshot,
+    MemoryJobExecutionIdentity,
+)
 from tests.integration.migrations.migration_db import DisposableDatabase
 from tests.integration.migrations.test_generation_recovery_storage_migration import (
     GENERATION_ID,
