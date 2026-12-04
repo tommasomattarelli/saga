@@ -15,7 +15,7 @@ resolution gate. This record covers two separate PRs, not only the quest bug.
 The following paths were checked against `main` at `56f61c6` during the
 2026-10-20 exploration:
 
-- `backend/app/core/world_instantiation.py` seeds `campaign.quests["active"]`
+- `backend/app/core/world/world_instantiation.py` seeds `campaign.quests["active"]`
   from the world's `scenario.initial_quests`, including descriptions and objectives.
 - `backend/app/memory/updater.py` handles `quest_update` by writing
   `character_data["active_quests"]`. Starting an already-active quest does not
@@ -30,7 +30,7 @@ The following paths were checked against `main` at `56f61c6` during the
   frontend journal reads its `active` and `completed` lists, but the turn hook/store
   cannot update that registry. The frontend separately expects a per-record
   `status` that the authored seed does not supply.
-- `backend/eval/scenario_build.py` works around the split by copying quests into
+- `backend/eval/scenario_tools/build.py` works around the split by copying quests into
   character data before replay and copying them back afterwards.
 - There is a campaign export endpoint, but **no campaign import endpoint**. World
   import/export is a different, existing feature.

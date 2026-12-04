@@ -323,7 +323,7 @@ design TODO.
   min/max, std 14) apply to both.
 - **E4 — Code locations (Resolved S0; closes old TODO E-ii).** Meta-schema + Node models
   in `backend/app/models/world.py`; the referential-integrity validator in
-  `backend/app/core/world_validator.py`.
+  `backend/app/core/world/world_validator.py`.
 
 Old **TODO E-i** (the SAGA-owned per-kind parameter catalog) is **dissolved by P0**: no
 central catalog exists — its replacement is (a) the meta-schema, (b) the engine
