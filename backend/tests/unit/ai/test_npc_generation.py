@@ -12,7 +12,7 @@ from app.ai.npc_generation import (
     validate_npc_response,
 )
 from app.ai.npc_outcomes import NPCSpeaking
-from app.ai.response_validation import ResponseValidationError
+from app.ai.response.response_validation import ResponseValidationError
 from app.ai.router import ModelConfig
 from app.core.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.ai.npc_generation_test_support import invoke_with, response

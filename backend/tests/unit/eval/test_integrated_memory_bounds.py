@@ -162,7 +162,7 @@ async def test_eval_ledger_allows_a_second_send_after_recoverable_error(tmp_path
         RawGenerationReceipt,
     )
     from app.ai.providers.local import LocalProvider, OpenAICompatibleResponseError
-    from app.ai.response_contracts import ResponseContract
+    from app.ai.response.response_contracts import ResponseContract
     from app.memory.document_contracts import SummaryPayload
 
     class FlakyProvider:

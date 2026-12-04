@@ -16,7 +16,7 @@ from app.ai.generation.generation_contracts import (
 )
 from app.ai.providers.google_generation_receipt import receipt_from_body
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
-from app.ai.response_contracts import parse_json_document
+from app.ai.response.response_contracts import parse_json_document
 
 SYNTHETIC_CALL_ID_PREFIX = "saga-call-"
 

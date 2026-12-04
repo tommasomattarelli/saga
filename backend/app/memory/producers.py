@@ -15,7 +15,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationOutcomeStatus,
     GenerationRecoveryPolicy,
 )
-from app.ai.response_validation import (
+from app.ai.response.response_validation import (
     DiagnosticCode,
     ResponseValidationError,
     ValidatedResponse,

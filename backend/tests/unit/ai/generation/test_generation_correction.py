@@ -8,8 +8,8 @@ from pydantic import BaseModel, JsonValue
 from app.ai.generation.generation_contracts import FormatMode, GenerationRequest, OutputLimit
 from app.ai.generation.generation_correction import CorrectionFailure, build_correction_request
 from app.ai.npc_outcomes import NPC_RESPONSE_CONTRACT, NPCResponse
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ResponseValidationError,

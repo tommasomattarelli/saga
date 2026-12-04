@@ -145,9 +145,9 @@ class DmTool(BaseModel):
 
     @classmethod
     def to_generation_schema(cls, taxonomy: dict | None = None) -> dict[str, object]:
+        from app.ai.response.wire_contracts import wire_model_for
         from app.ai.tools.tools_npc import UpdateNpc
         from app.ai.tools.tools_world import ChangeNpcPsychology
-        from app.ai.wire_contracts import wire_model_for
 
         argument_model: type[BaseModel] = (
             wire_model_for(cls) if cls is UpdateNpc or cls is ChangeNpcPsychology else cls

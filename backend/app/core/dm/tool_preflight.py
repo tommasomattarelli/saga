@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from pydantic import ValidationError
 
-from app.ai.response_validation import (
+from app.ai.response.response_validation import (
     DiagnosticCode,
     validation_diagnostics,
 )

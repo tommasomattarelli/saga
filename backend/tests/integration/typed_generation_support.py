@@ -16,11 +16,11 @@ from app.ai.generation.generation_contracts import (
 from app.ai.npc_outcomes import NPC_RESPONSE_CONTRACT
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
-from app.ai.response_contracts import parse_json_document
+from app.ai.response.response_contracts import parse_json_document
+from app.ai.response.wire_contracts import encode_wire
 from app.ai.tools.dm_tools import get_tool
 from app.ai.tools.tools_npc import UpdateNpc
 from app.ai.tools.tools_world import ChangeNpcPsychology
-from app.ai.wire_contracts import encode_wire
 
 
 def full_prompt(call: dict) -> str:

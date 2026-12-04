@@ -1,6 +1,6 @@
 """Tests for the anti-injection sanitizer."""
 
-from app.ai.sanitizer import detect_injection, sanitize_player_input
+from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 
 
 class TestSanitizer:

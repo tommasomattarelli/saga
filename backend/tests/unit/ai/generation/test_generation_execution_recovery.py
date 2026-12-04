@@ -14,7 +14,7 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationRecoveryPolicy,
     InMemoryGenerationLedger,
 )
-from app.ai.response_validation import (
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ResponseValidationError,

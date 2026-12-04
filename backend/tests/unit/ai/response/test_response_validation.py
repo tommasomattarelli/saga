@@ -3,8 +3,8 @@ from typing import Annotated
 import pytest
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ResponseValidationError,

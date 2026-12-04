@@ -12,7 +12,7 @@ from app.ai.npc_outcomes import (
     npc_response_schema,
     parse_actor_result,
 )
-from app.ai.response_validation import DiagnosticCode, ResponseValidationError
+from app.ai.response.response_validation import DiagnosticCode, ResponseValidationError
 from app.ai.router import ModelConfig
 from app.core.psychology import DEFAULT_PSYCHOLOGY
 from tests.unit.eval.dialogue.typed_provider_test_support import TypedResponseProvider

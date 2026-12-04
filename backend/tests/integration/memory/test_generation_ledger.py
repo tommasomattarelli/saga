@@ -24,8 +24,8 @@ from app.ai.generation.generation_execution_ledger import (
     SendOutcome,
 )
 from app.ai.providers.usage import UsageMetadata
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ValidationDiagnostic,

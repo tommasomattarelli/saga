@@ -9,7 +9,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
 )
 from app.ai.providers.usage import capture_usage, current_correlation
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 from app.core.dm.dm_generation import DMNarrative
 
 

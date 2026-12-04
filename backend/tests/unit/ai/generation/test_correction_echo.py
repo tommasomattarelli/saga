@@ -21,8 +21,8 @@ from app.ai.generation.generation_execution_recovery import (
     correction_candidate,
     get_correction_config,
 )
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import Normalization
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import Normalization
 
 _RAW = json.dumps(
     {

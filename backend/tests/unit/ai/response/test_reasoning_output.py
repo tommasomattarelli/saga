@@ -4,7 +4,7 @@ into every later prompt — these are the two things that stop that (#78)."""
 
 import pytest
 
-from app.ai.sanitizer import parse_json_payload, strip_reasoning
+from app.ai.response.sanitizer import parse_json_payload, strip_reasoning
 
 
 class TestStripReasoning:

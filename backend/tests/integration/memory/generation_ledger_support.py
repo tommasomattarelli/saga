@@ -14,8 +14,8 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationExecutionIdentity,
     GenerationRecoveryPolicy,
 )
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import validate_response
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import validate_response
 from app.memory.job_claims import JobClaim
 from app.memory.job_contracts import MemoryGenerationIdentitySnapshot, MemoryJobExecutionIdentity
 from tests.integration.memory.job_support import job_sources, new_job
@@ -56,7 +56,7 @@ def request_for(
 
 def validate_receipt(receipt: RawGenerationReceipt, _request: GenerationRequest):
     if receipt.text is None:
-        from app.ai.response_validation import (
+        from app.ai.response.response_validation import (
             DiagnosticCode,
             ResponseValidationError,
             ValidationDiagnostic,

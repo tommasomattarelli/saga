@@ -12,7 +12,7 @@ from pydantic import BaseModel, JsonValue
 
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import UsageMetadata
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 
 
 def _validate_fallback_permissions(

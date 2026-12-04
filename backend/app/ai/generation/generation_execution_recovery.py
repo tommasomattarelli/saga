@@ -21,7 +21,7 @@ from app.ai.generation.generation_execution_ledger import (
     SendOutcome,
     SendReservation,
 )
-from app.ai.response_validation import Normalization, ValidatedResponse
+from app.ai.response.response_validation import Normalization, ValidatedResponse
 from app.config_loader import load_saga_config
 
 

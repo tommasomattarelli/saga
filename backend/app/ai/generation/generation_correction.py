@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from app.ai.generation.generation_contracts import FormatMode, GenerationRequest
-from app.ai.response_validation import (
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ValidationDiagnostic,

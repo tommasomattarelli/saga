@@ -13,7 +13,7 @@ from app.ai.generation.generation_contracts import (
     OutputLimit,
     RawGenerationReceipt,
 )
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 from tests.unit.ai._google_generation_test_support import (
     Reply,
     body_with_parts,

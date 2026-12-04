@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.generation.generation_execution_ledger import GenerationSendKind
-from app.ai.response_validation import ResponseValidationError, validate_response
+from app.ai.response.response_validation import ResponseValidationError, validate_response
 from app.core.relations import upsert_relation_edge
 from app.memory.batch_input import load_batch_input
 from app.memory.document_contracts import GlobalPayload

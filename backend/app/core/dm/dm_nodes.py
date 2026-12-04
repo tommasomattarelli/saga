@@ -23,8 +23,8 @@ from app.ai.generation.reasoning import attach_reasoning
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, render_dm_prompt
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
 from app.ai.providers.usage import usage_scope
+from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 from app.ai.router import get_generation_recovery_policy, get_user_generation
-from app.ai.sanitizer import detect_injection, sanitize_player_input
 from app.ai.session_affinity import campaign_session_affinity
 from app.core.death import check_player_death
 from app.core.dm.dialogue_composition import clean_narration, compose_segments, transcript

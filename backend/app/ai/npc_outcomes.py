@@ -6,8 +6,8 @@ from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StrictInt
 
-from app.ai.response_contracts import ResponseContract
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract
+from app.ai.response.response_validation import (
     DiagnosticCode,
     ResponseValidationError,
     ValidationDiagnostic,

@@ -39,7 +39,7 @@ from app.ai.generation.generation_execution_recovery import (
     resume_generation,
 )
 from app.ai.providers.local import OpenAICompatibleResponseError
-from app.ai.response_validation import (
+from app.ai.response.response_validation import (
     Normalization,
     ResponseValidationError,
     ValidatedResponse,

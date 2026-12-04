@@ -14,7 +14,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
     RawToolArguments,
 )
-from app.ai.response_validation import Normalization, ResponseValidationError
+from app.ai.response.response_validation import Normalization, ResponseValidationError
 from app.ai.router import ModelConfig
 from app.ai.tools.dm_tools import get_tool
 from app.core.dm.dm_generation import (

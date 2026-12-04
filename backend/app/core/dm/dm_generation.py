@@ -24,8 +24,8 @@ from app.ai.generation.generation_execution_ledger import (
     GenerationRecoveryPolicy,
 )
 from app.ai.prefix_style import apply_prefix_style
-from app.ai.response_contracts import ResponseContract, parse_json_document
-from app.ai.response_validation import (
+from app.ai.response.response_contracts import ResponseContract, parse_json_document
+from app.ai.response.response_validation import (
     DiagnosticCode,
     Normalization,
     ResponseValidationError,
@@ -34,11 +34,11 @@ from app.ai.response_validation import (
     validate_response,
     validation_diagnostics,
 )
+from app.ai.response.wire_contracts import decode_wire, wire_model_for
 from app.ai.router import ModelConfig
 from app.ai.tools.dm_tools import get_tool
 from app.ai.tools.tools_npc import UpdateNpc
 from app.ai.tools.tools_world import ChangeNpcPsychology
-from app.ai.wire_contracts import decode_wire, wire_model_for
 
 
 class DMNarrative(BaseModel):

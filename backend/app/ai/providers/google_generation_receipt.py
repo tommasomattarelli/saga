@@ -12,7 +12,7 @@ from app.ai.generation.generation_contracts import (
     RawToolArguments,
 )
 from app.ai.providers.usage import UsageMetadata
-from app.ai.response_contracts import parse_json_document
+from app.ai.response.response_contracts import parse_json_document
 
 
 def _string(value: object, field: str) -> str | None:

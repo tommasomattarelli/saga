@@ -7,7 +7,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ValidationError
 
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 
 _JSON_FENCE = re.compile(
     r"\A[ \t\r\n]*```json(?:\r\n|\n)(.*?)(?:\r\n|\n)```[ \t\r\n]*\Z", re.DOTALL

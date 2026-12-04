@@ -1,5 +1,6 @@
 """Unit tests for DM tool definitions and execution."""
 
+from app.ai.response.wire_contracts import wire_model_for
 from app.ai.tools.dm_tools import (
     VISIBLE_TOOLS,
     AddItem,
@@ -15,7 +16,6 @@ from app.ai.tools.dm_tools import (
     get_tool,
     get_tool_schemas,
 )
-from app.ai.wire_contracts import wire_model_for
 
 # ── Schema generation ─────────────────────────────────────────────────────────
 

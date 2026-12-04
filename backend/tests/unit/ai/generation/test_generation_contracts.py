@@ -17,7 +17,7 @@ from app.ai.generation.generation_contracts import (
     RawToolArguments,
 )
 from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KEY
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 
 
 class Payload(BaseModel):

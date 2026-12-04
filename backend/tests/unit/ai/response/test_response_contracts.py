@@ -4,7 +4,7 @@ from typing import Annotated
 import pytest
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from app.ai.response_contracts import ResponseContract, parse_json_document
+from app.ai.response.response_contracts import ResponseContract, parse_json_document
 
 
 class ExamplePayload(BaseModel):

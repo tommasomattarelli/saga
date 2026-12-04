@@ -18,7 +18,7 @@ from app.ai.generation.generation_contracts import (
 from app.ai.providers import base as provider_base
 from app.ai.providers.local import LocalProvider, OpenAICompatibleResponseError
 from app.ai.providers.usage import UsageMetadata, usage_scope
-from app.ai.response_contracts import ResponseContract
+from app.ai.response.response_contracts import ResponseContract
 
 WIRE_SCHEMA: dict[str, JsonValue] = {
     "type": "object",

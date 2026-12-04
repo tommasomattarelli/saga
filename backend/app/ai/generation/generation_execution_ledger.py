@@ -11,7 +11,7 @@ from app.ai.generation.generation_contracts import (
     GenerationIdentity,
     RawGenerationReceipt,
 )
-from app.ai.response_validation import Normalization, ValidationDiagnostic
+from app.ai.response.response_validation import Normalization, ValidationDiagnostic
 
 
 class GenerationExecutionError(Exception):

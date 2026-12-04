@@ -3,9 +3,9 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
+from app.ai.response.wire_contracts import decode_wire, encode_wire, wire_model_for
 from app.ai.tools.tools_npc import UpdateNpc
 from app.ai.tools.tools_world import ChangeNpcPsychology
-from app.ai.wire_contracts import decode_wire, encode_wire, wire_model_for
 
 ToolModel = type[UpdateNpc] | type[ChangeNpcPsychology]
 

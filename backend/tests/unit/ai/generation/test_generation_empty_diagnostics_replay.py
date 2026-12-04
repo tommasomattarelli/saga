@@ -11,7 +11,7 @@ from app.ai.generation.generation_execution_ledger import (
     InMemoryGenerationLedger,
     SendOutcome,
 )
-from app.ai.response_validation import ResponseValidationError, ValidatedResponse
+from app.ai.response.response_validation import ResponseValidationError, ValidatedResponse
 from tests.unit.ai.generation_execution_test_support import (
     Payload,
     execution_identity,
