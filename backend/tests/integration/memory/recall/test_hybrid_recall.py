@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 from sqlalchemy import select
 
-from app.memory.history import history_path
+from app.memory.history.history import history_path
 from app.memory.jobs.job_publication import publish_job
 from app.memory.recall.semantic import HybridHit, search_hybrid_facts
 from app.models.embedding_index import EmbeddingIndex

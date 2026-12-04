@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import select
 
 from app.memory.batch.batch_input import load_batch_input
-from app.memory.history import HistoryIntegrityError
+from app.memory.history.history import HistoryIntegrityError
 from app.models.turn_operation import TurnOperation
 from tests.integration.memory.batch.test_batch_storage import batch
 from tests.integration.memory.batch_input_support import (

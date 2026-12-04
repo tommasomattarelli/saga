@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.history import history_ancestry
+from app.memory.history.history import history_ancestry
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 
 

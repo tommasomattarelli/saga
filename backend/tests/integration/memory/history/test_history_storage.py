@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from app.memory.history import HistoryIntegrityError, history_path
+from app.memory.history.history import HistoryIntegrityError, history_path
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.save import Save
 from tests.integration.memory.storage_support import HistoryFixture

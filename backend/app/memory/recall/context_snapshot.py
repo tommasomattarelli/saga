@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.ai.prompts.dm import DMPromptContext, DMPromptState, campaign_prompt_context
 from app.ai.prompts.prefix_style import visible_turn_ids
 from app.memory.document_contracts import GlobalPayload
-from app.memory.history import history_path
+from app.memory.history.history import history_path
 from app.memory.jobs.job_coverage import load_coverage
 from app.memory.production_policy import MemoryProductionPolicy
 from app.memory.recall.recall import RecallSnapshot, snapshot_recall_query

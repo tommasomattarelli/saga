@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import select
 
 from app.ai.router import ModelConfig
-from app.memory.history import history_path
+from app.memory.history.history import history_path
 from app.memory.jobs.job_claims import claim_job
 from app.memory.jobs.job_identity import build_execution_identity
 from app.memory.jobs.job_publication import publish_job

@@ -176,7 +176,7 @@ async def test_recall_stays_on_snapshotted_index_with_vectors_after_cutover(
     legacy: bool,
 ) -> None:
     from app.ai.embeddings.embedding_config import EmbeddingBatch
-    from app.memory.history import history_path
+    from app.memory.history.history import history_path
     from app.memory.jobs.job_publication import publish_job
     from app.memory.recall.recall import embed_recall_query, snapshot_recall_query
     from app.memory.recall.semantic import search_similar_facts

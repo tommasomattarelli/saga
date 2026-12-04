@@ -42,7 +42,9 @@ async def full_raw_history(client, monkeypatch: pytest.MonkeyPatch) -> tuple[str
             "admission": policy.admission.model_copy(update={"wait_timeout_seconds": 0.02}),
         }
     )
-    monkeypatch.setattr("app.memory.campaign_history.configured_memory_policy", lambda: fast)
+    monkeypatch.setattr(
+        "app.memory.history.campaign_history.configured_memory_policy", lambda: fast
+    )
 
     async def generate(state, **kwargs):
         return graph_result(state)
