@@ -3,15 +3,15 @@ from typing import Protocol
 from uuid import UUID
 
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_history_validation import validate_history
-from app.services.export_integrity import (
+from app.services.export.export_history_validation import validate_history
+from app.services.export.export_integrity import (
     ExportIntegrityError,
     _require,
     _unique,
 )
-from app.services.export_job_validation import validate_jobs
-from app.services.export_memory_validation import validate_memory
-from app.services.export_selection_validation import validate_selections
+from app.services.export.export_job_validation import validate_jobs
+from app.services.export.export_memory_validation import validate_memory
+from app.services.export.export_selection_validation import validate_selections
 
 
 class _OwnedRow(Protocol):

@@ -4,8 +4,8 @@ from uuid import UUID
 
 from app.schemas.campaign_export import CampaignExport
 from app.schemas.campaign_export_memory import ExportBatchTurn
-from app.services.export_fact_validation import validate_facts
-from app.services.export_integrity import _acyclic, _ancestors, _require, _unique
+from app.services.export.export_fact_validation import validate_facts
+from app.services.export.export_integrity import _acyclic, _ancestors, _require, _unique
 
 
 def ordered_members(batch_turns: Sequence[ExportBatchTurn]) -> dict[UUID, list[ExportBatchTurn]]:

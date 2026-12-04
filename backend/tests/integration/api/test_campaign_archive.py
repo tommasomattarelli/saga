@@ -7,7 +7,7 @@ from app.models.campaign import Campaign
 from app.models.memory_fact import MemoryFact
 from app.models.turn import Turn
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_validation import ExportIntegrityError, validate_campaign_export
+from app.services.export.export_validation import ExportIntegrityError, validate_campaign_export
 from tests.integration.gameplay.test_action_requests import campaign_and_action, graph_result
 
 

@@ -5,7 +5,7 @@ from uuid import uuid4
 import pytest
 from scripts.validate_campaign_export import main
 
-from tests.unit.services.test_export_validation import empty_archive
+from tests.unit.services.export.test_export_validation import empty_archive
 
 
 def test_offline_validator_accepts_a_valid_archive(tmp_path, monkeypatch, capsys) -> None:

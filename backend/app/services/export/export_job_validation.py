@@ -2,8 +2,8 @@ from collections import defaultdict
 from uuid import UUID
 
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_integrity import _require, _unique
-from app.services.export_memory_validation import ordered_members
+from app.services.export.export_integrity import _require, _unique
+from app.services.export.export_memory_validation import ordered_members
 
 
 def validate_jobs(archive: CampaignExport) -> None:

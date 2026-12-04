@@ -17,7 +17,7 @@ from app.models.save import Save
 from app.models.turn import Turn
 from app.models.turn_operation import TurnOperation
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_validation import ExportIntegrityError, validate_campaign_export
+from app.services.export.export_validation import ExportIntegrityError, validate_campaign_export
 from tests.integration.core.rules.test_quest_persistence import (
     _create_campaign,
     _openai_provider,

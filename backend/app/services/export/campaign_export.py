@@ -38,7 +38,7 @@ from app.schemas.campaign_export import (
     ExportTurn,
     ExportTurnOperation,
 )
-from app.services.export_validation import validate_campaign_export
+from app.services.export.export_validation import validate_campaign_export
 
 
 class CampaignExportNotFoundError(ValueError):

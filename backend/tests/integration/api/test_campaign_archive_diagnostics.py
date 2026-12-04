@@ -2,7 +2,7 @@ import pytest
 
 from app.models.memory_job import MemoryJobAttempt
 from app.models.turn import Turn
-from app.services.campaign_export import build_campaign_export
+from app.services.export.campaign_export import build_campaign_export
 from tests.integration.memory.jobs.test_job_publication import _claimed_job
 from tests.integration.memory.storage_support import HistoryFixture
 from tests.integration.memory.storage_support import (

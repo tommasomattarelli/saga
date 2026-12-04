@@ -6,8 +6,8 @@ from pydantic import ValidationError
 from app.models.user import User
 from app.schemas.campaign_export import CampaignExport
 from app.security.auth import get_current_user
-from app.services.campaign_export import CampaignExportNotFoundError, build_campaign_export
-from app.services.export_validation import ExportIntegrityError
+from app.services.export.campaign_export import CampaignExportNotFoundError, build_campaign_export
+from app.services.export.export_validation import ExportIntegrityError
 
 router = APIRouter()
 

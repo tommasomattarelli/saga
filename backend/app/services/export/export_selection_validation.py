@@ -1,8 +1,8 @@
 from uuid import UUID
 
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_history_validation import head_in_history
-from app.services.export_integrity import _ancestors, _require
+from app.services.export.export_history_validation import head_in_history
+from app.services.export.export_integrity import _ancestors, _require
 
 
 def validate_selections(archive: CampaignExport) -> None:

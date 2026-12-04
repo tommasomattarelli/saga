@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from app.schemas.campaign_export import CampaignExport, ExportCampaign, ExportTurn
 from app.schemas.campaign_export_history import ExportContinuation
 from app.schemas.campaign_export_memory import ExportJob, ExportMemoryBatch, ExportMemoryFact
-from app.services.export_validation import ExportIntegrityError, validate_campaign_export
+from app.services.export.export_validation import ExportIntegrityError, validate_campaign_export
 
 
 def empty_archive() -> CampaignExport:

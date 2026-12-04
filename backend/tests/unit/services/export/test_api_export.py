@@ -9,8 +9,8 @@ from app.main import app
 from app.models.user import User
 from app.schemas.campaign_export import CampaignExport, ExportCampaign
 from app.security.auth import get_current_user
-from app.services.campaign_export import CampaignExportNotFoundError
-from app.services.export_validation import ExportIntegrityError
+from app.services.export.campaign_export import CampaignExportNotFoundError
+from app.services.export.export_validation import ExportIntegrityError
 
 
 @pytest.fixture

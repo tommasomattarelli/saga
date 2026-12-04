@@ -21,7 +21,7 @@ from app.models.campaign import Campaign
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
 from app.security.auth import create_access_token
-from app.services.campaign_export import build_campaign_export
+from app.services.export.campaign_export import build_campaign_export
 from eval.dialogue.limits import FreeRequestLimiter
 from eval.integrated_memory.embedding_driver import drain_embeddings
 from eval.integrated_memory.evidence_io import write_json

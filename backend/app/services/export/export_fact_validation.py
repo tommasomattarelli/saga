@@ -2,7 +2,7 @@ from collections import defaultdict
 from uuid import UUID
 
 from app.schemas.campaign_export import CampaignExport
-from app.services.export_integrity import _require, _unique
+from app.services.export.export_integrity import _require, _unique
 
 
 def validate_facts(archive: CampaignExport, ordered_members: dict[UUID, list[UUID]]) -> None:
