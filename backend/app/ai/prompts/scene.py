@@ -5,8 +5,8 @@ and travel options — capped by the `world.scene` knobs in saga.config.yaml.
 """
 
 from app.config_loader import load_saga_config
-from app.core.travel import TravelConfig, _edge_minutes
-from app.core.world_access import WorldView
+from app.core.world.travel import TravelConfig, _edge_minutes
+from app.core.world.world_access import WorldView
 
 
 def _scene_knobs() -> dict:

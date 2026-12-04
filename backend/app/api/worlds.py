@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, File, Response, UploadFile, status
 
-from app.core.world_library import ensure_library, list_worlds
+from app.core.world.world_library import ensure_library, list_worlds
 from app.models.user import User
 from app.security.auth import get_current_user
 from app.services import world_service

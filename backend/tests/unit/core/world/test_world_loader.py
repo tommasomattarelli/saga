@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from app.core.world_loader import WorldLoadError, load_world
+from app.core.world.world_loader import WorldLoadError, load_world
 
 TAXONOMY = {
     "kinds": [

@@ -45,8 +45,8 @@ class MoveTo(DmTool):
         self, world_state: dict, char_data: dict, baseline: dict | None
     ) -> ToolResult:
         from app.config_loader import load_saga_config
-        from app.core.travel import TravelConfig, attempt_move
-        from app.core.world_access import WorldView
+        from app.core.world.travel import TravelConfig, attempt_move
+        from app.core.world.world_access import WorldView
         from app.memory.world_state import advance_game_clock
 
         view = WorldView(baseline or {}, world_state)

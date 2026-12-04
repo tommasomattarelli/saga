@@ -4,10 +4,10 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config_loader import load_saga_config
-from app.core.world_instantiation import instantiate_world
-from app.core.world_library import ensure_library, world_path
-from app.core.world_loader import WorldAsset, WorldLoadError, load_world
-from app.core.world_validator import validate_world
+from app.core.world.world_instantiation import instantiate_world
+from app.core.world.world_library import ensure_library, world_path
+from app.core.world.world_loader import WorldAsset, WorldLoadError, load_world
+from app.core.world.world_validator import validate_world
 from app.memory.history.campaign_history import initialize_campaign_history
 from app.memory.world_state import migrate_world_state
 from app.models.campaign import Campaign

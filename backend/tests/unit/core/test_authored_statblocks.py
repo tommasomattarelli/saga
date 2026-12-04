@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from app.core.world_instantiation import instantiate_world
-from app.core.world_loader import load_world
-from app.core.world_validator import validate_world
+from app.core.world.world_instantiation import instantiate_world
+from app.core.world.world_loader import load_world
+from app.core.world.world_validator import validate_world
 from app.models.world import NpcRecord
 
 WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"

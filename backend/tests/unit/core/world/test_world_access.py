@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from app.core.world_access import WorldView
-from app.core.world_instantiation import instantiate_world
-from app.core.world_loader import load_world
+from app.core.world.world_access import WorldView
+from app.core.world.world_instantiation import instantiate_world
+from app.core.world.world_loader import load_world
 
-EXAMPLE_WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+EXAMPLE_WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 @pytest.fixture(scope="module")

@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from app.core.world_loader import load_world
-from app.core.world_validator import validate_world
+from app.core.world.world_loader import load_world
+from app.core.world.world_validator import validate_world
 
 TAXONOMY = {
     "kinds": [

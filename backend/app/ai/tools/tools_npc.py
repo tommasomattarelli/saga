@@ -18,7 +18,7 @@ from app.core.npc_fields import resolve_npc_fields
 from app.core.npc_resolver import npc_aliases, resolve_npc
 from app.core.npc_scaffold import create_npc_record
 from app.core.psychology import resolve_psychology
-from app.core.world_access import WorldView
+from app.core.world.world_access import WorldView
 
 _ENGINE_WRITABLE = ("name", "condition", "location", "faction")
 

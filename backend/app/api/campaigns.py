@@ -135,7 +135,7 @@ async def get_campaign_map(
     if not campaign:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found")
 
-    from app.core.world_access import WorldView
+    from app.core.world.world_access import WorldView
 
     baseline = campaign.world_baseline or {}
     overlay = campaign.world_state or {}

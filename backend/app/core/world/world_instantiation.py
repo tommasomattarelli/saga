@@ -12,8 +12,8 @@ import structlog
 from app.core.npc_classes import DEFAULT_NPC_CLASSES, draw_statblock, statblock_defaults
 from app.core.npc_fields import DEFAULT_NPC_FIELDS, default_traits
 from app.core.psychology import DEFAULT_PSYCHOLOGY, default_values
-from app.core.relations import relation_kind_default, relation_kind_defaults
-from app.core.world_loader import WorldAsset
+from app.core.world.relations import relation_kind_default, relation_kind_defaults
+from app.core.world.world_loader import WorldAsset
 from app.memory.world_state import CURRENT_SCHEMA_VERSION, GameClock
 from app.models.npc import NpcEngineRecord
 from app.models.quest import QuestRecord, QuestRegistry

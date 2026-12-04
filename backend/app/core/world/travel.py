@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import networkx as nx
 
-from app.core.world_access import WorldView
+from app.core.world.world_access import WorldView
 
 _DICE_RE = re.compile(r"^(\d+)d(\d+)([+-]\d+)?$")
 

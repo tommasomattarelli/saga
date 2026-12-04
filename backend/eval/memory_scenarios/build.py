@@ -15,11 +15,11 @@ from langchain_core.messages import AIMessage
 from pydantic import JsonValue
 
 from app.ai.npc.npc_outcomes import NPCSilent, NPCSpeaking
-from app.core import world_instantiation
 from app.core.dm.dm_nodes import post_process_node
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.game_state import GameState
-from app.core.world_loader import load_world
+from app.core.world import world_instantiation
+from app.core.world.world_loader import load_world
 from app.memory.batch.batch_source_contracts import BatchInput, BatchTurnSource
 from app.memory.batch.source_projection import project_operations
 from app.memory.operations.operation_contracts import RecordedOperation

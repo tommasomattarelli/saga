@@ -7,7 +7,7 @@ from httpx import AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.world_library import ensure_library, worlds_dir
+from app.core.world.world_library import ensure_library, worlds_dir
 from app.models.campaign import Campaign
 from app.services import world_service
 

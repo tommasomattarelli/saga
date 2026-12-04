@@ -1,6 +1,6 @@
 """ADR 0008 S2 — game home + world library (C9/I5b)."""
 
-from app.core import world_library
+from app.core.world import world_library
 
 
 class TestSagaHome:

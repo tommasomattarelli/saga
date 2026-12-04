@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from app.core import world_library
-from app.core.world_loader import WorldLoadError, load_world
-from app.core.world_writer import to_editable, write_world
+from app.core.world import world_library
+from app.core.world.world_loader import WorldLoadError, load_world
+from app.core.world.world_writer import to_editable, write_world
 
-EXAMPLE_WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+EXAMPLE_WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 @pytest.fixture

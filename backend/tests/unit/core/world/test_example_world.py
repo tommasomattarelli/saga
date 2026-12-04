@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from app.core.world_loader import load_world
-from app.core.world_validator import validate_world
+from app.core.world.world_loader import load_world
+from app.core.world.world_validator import validate_world
 
-EXAMPLE_WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+EXAMPLE_WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 def test_example_world_loads_and_validates():

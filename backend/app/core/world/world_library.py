@@ -15,12 +15,12 @@ import structlog
 import yaml
 
 from app.config_loader import load_saga_config
-from app.core.world_paths import is_world_slug
+from app.core.world.world_paths import is_world_slug
 
 logger = structlog.get_logger()
 
 # Docker mounts bundled worlds at /worlds; locally they live at <repo>/worlds.
-_REPO_WORLDS = Path(__file__).resolve().parents[3] / "worlds"
+_REPO_WORLDS = Path(__file__).resolve().parents[4] / "worlds"
 
 
 def saga_home() -> Path:

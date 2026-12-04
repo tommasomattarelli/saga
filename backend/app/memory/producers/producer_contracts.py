@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import Field, field_validator, model_validator
 
-from app.core.relations import (
+from app.core.world.relations import (
     relation_kind_default,
     relation_kind_defaults,
     relation_zero_stance_kinds,

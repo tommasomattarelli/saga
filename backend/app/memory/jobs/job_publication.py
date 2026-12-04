@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.generation.generation_execution_ledger import GenerationSendKind
 from app.ai.response.response_validation import ResponseValidationError, validate_response
-from app.core.relations import upsert_relation_edge
+from app.core.world.relations import upsert_relation_edge
 from app.memory.batch.batch_input import load_batch_input
 from app.memory.document_contracts import GlobalPayload
 from app.memory.generation.generation_receipts import decode_receipt

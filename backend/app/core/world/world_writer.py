@@ -9,8 +9,8 @@ from pathlib import Path
 
 import yaml
 
-from app.core.world_loader import WorldAsset, WorldLoadError
-from app.core.world_paths import is_world_slug, validate_world_tree
+from app.core.world.world_loader import WorldAsset, WorldLoadError
+from app.core.world.world_paths import is_world_slug, validate_world_tree
 
 
 def _clean(data: dict) -> dict:

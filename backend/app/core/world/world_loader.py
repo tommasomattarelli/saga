@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from app.core.world_paths import is_world_slug, validate_world_tree
+from app.core.world.world_paths import is_world_slug, validate_world_tree
 from app.models.world import (
     EdgeDef,
     EncounterTable,

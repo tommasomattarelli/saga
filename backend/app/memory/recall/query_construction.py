@@ -7,7 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.npc_resolver import npcs_at_current_location
-from app.core.world_access import WorldView
+from app.core.world.world_access import WorldView
 from app.memory.recall.context_snapshot import HistoryMessage
 
 

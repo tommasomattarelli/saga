@@ -3,12 +3,12 @@
 import uuid
 from pathlib import Path
 
-from app.core.world_instantiation import instantiate_world
-from app.core.world_loader import load_world
+from app.core.world.world_instantiation import instantiate_world
+from app.core.world.world_loader import load_world
 from app.memory.world_state import CURRENT_SCHEMA_VERSION
 from app.models.world import ReputationTier
 
-EXAMPLE_WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+EXAMPLE_WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 def is_uuid(value: str) -> bool:

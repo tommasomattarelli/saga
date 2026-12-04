@@ -93,8 +93,8 @@ def test_remove_item_removes_from_inventory():
 def _example_world():
     from pathlib import Path
 
-    from app.core.world_instantiation import instantiate_world
-    from app.core.world_loader import load_world
+    from app.core.world.world_instantiation import instantiate_world
+    from app.core.world.world_loader import load_world
 
     world_dir = Path(__file__).parents[4] / "worlds" / "the-awakening"
     baseline, state, _ = instantiate_world(load_world(world_dir))

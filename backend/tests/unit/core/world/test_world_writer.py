@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from app.core.world_loader import load_world
-from app.core.world_writer import to_editable, write_world
+from app.core.world.world_loader import load_world
+from app.core.world.world_writer import to_editable, write_world
 
-EXAMPLE_WORLD = Path(__file__).parents[4] / "worlds" / "the-awakening"
+EXAMPLE_WORLD = Path(__file__).parents[5] / "worlds" / "the-awakening"
 
 
 def test_to_editable_carries_the_full_surface():
@@ -52,7 +52,7 @@ def test_write_world_builds_dirs_only_where_needed(tmp_path):
 def test_round_trip_with_custom_npc_fields(tmp_path):
     # ADR 0009 G1/G4: declared npc_fields + flat authored custom trait survive
     # the write → load → validate cycle.
-    from app.core.world_validator import validate_world
+    from app.core.world.world_validator import validate_world
 
     payload = to_editable(load_world(EXAMPLE_WORLD))
     payload["taxonomy"]["npc_fields"] = [
@@ -90,7 +90,7 @@ def test_write_world_edit_then_reload(tmp_path):
 def test_round_trip_with_authored_statblocks(tmp_path):
     # ADR 0003 B3/F: an authored statblock and a world-defined npc_class survive
     # the write → load → validate cycle, and stay out of the descriptive traits.
-    from app.core.world_validator import validate_world
+    from app.core.world.world_validator import validate_world
 
     payload = to_editable(load_world(EXAMPLE_WORLD))
     payload["taxonomy"]["npc_classes"] = [
@@ -127,7 +127,7 @@ def test_round_trip_with_authored_statblocks(tmp_path):
 
 
 def test_an_undeclared_class_is_caught_on_reload(tmp_path):
-    from app.core.world_validator import validate_world
+    from app.core.world.world_validator import validate_world
 
     payload = to_editable(load_world(EXAMPLE_WORLD))
     payload["taxonomy"]["npc_classes"] = [{"name": "commoner"}]

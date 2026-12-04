@@ -8,7 +8,7 @@ from pydantic import Field
 
 from app.ai.tools.tools_base import DmTool, ToolResult, register
 from app.core.npc_resolver import resolve_npc
-from app.core.relations import (
+from app.core.world.relations import (
     relation_kind_default,
     relation_kind_defaults,
     relation_kind_descriptions,
