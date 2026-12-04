@@ -7,7 +7,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 
 from app import dependencies
-from app.memory.job_retention import cleanup_terminal_generation_payloads
+from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_generation import MemoryGeneration

@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select
 
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.memory.job_worker import _campaign_intervals, run_memory_pass, run_memory_worker
+from app.memory.jobs.job_worker import _campaign_intervals, run_memory_pass, run_memory_worker
 from app.models.memory_document import MemorySummary
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob
@@ -196,7 +196,7 @@ async def test_real_pipeline_cascades_original_batches_into_global(
 
     monkeypatch.setattr(provider, "send", send)
     monkeypatch.setattr(
-        "app.memory.job_execution.get_provider", lambda *_args, **_kwargs: provider
+        "app.memory.jobs.job_execution.get_provider", lambda *_args, **_kwargs: provider
     )
     for _ in range(5):
         await run_memory_pass(f.campaign.id)

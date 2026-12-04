@@ -24,7 +24,7 @@ from app.ai.generation.generation_execution_ledger import (
 )
 from app.ai.response.response_validation import DiagnosticCode, Normalization, ValidationDiagnostic
 from app.memory.generation_receipts import decode_receipt, encode_receipt
-from app.memory.job_claims import JobClaim, load_claim
+from app.memory.jobs.job_claims import JobClaim, load_claim
 from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryGenerationRequestIdentitySnapshot,

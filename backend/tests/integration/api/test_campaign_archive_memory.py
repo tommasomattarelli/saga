@@ -6,7 +6,7 @@ from sqlalchemy import select
 
 from app.ai.providers.schemas import ToolCall
 from app.ai.router import ModelConfig
-from app.memory.job_worker import run_memory_pass
+from app.memory.jobs.job_worker import run_memory_pass
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_batch import MemoryBatch, MemoryBatchTurn
 from app.models.memory_document import MemoryGlobalCheckpoint, MemoryState, MemorySummary
@@ -113,7 +113,9 @@ async def test_archive_exports_complete_records_from_real_memory_pipeline(
         )
 
     monkeypatch.setattr("app.core.dm.dm_nodes.get_user_generation", resolve)
-    monkeypatch.setattr("app.memory.job_execution.get_provider", lambda *args, **kwargs: provider)
+    monkeypatch.setattr(
+        "app.memory.jobs.job_execution.get_provider", lambda *args, **kwargs: provider
+    )
     created = await auth_client.post(
         "/api/campaigns",
         json={

@@ -7,7 +7,7 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
 
-from app.memory.job_retention import cleanup_terminal_generation_payloads
+from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.turn import Turn

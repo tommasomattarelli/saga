@@ -1,8 +1,8 @@
 from sqlalchemy import func, select, text
 
-from app.memory.job_claims import recover_jobs
-from app.memory.job_publication import publish_job
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import recover_jobs
+from app.memory.jobs.job_publication import publish_job
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_document import MemoryState
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobAttempt

@@ -16,7 +16,7 @@ from app.ai.generation.generation_execution_ledger import (
 )
 from app.ai.response.response_contracts import ResponseContract
 from app.ai.response.response_validation import validate_response
-from app.memory.job_claims import JobClaim
+from app.memory.jobs.job_claims import JobClaim
 from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryJobExecutionIdentity,

@@ -6,9 +6,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies import get_db
-from app.memory.job_claims import lock_campaign, retry_job
-from app.memory.job_lifecycle import wake_memory_worker
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import lock_campaign, retry_job
+from app.memory.jobs.job_lifecycle import wake_memory_worker
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_job import MemoryJob
 from app.models.user import User
 from app.security.auth import get_current_user

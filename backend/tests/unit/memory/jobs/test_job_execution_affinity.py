@@ -6,7 +6,7 @@ import pytest
 @pytest.mark.asyncio
 async def test_execute_job_scopes_internal_execution_to_campaign(mocker):
     from app.ai.context.session_affinity import _campaign
-    from app.memory import job_execution
+    from app.memory.jobs import job_execution
 
     campaign_id, job_id = uuid4(), uuid4()
     internal = mocker.patch.object(

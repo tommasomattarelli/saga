@@ -9,8 +9,8 @@ from app.ai.router import get_generation_recovery_policy
 from app.config_loader import load_saga_config
 from app.exceptions import ValidationError
 from app.memory.batch.batch_input import load_batch_input, load_turn_input
-from app.memory.job_activation import activate_artifact
-from app.memory.job_claims import lock_campaign
+from app.memory.jobs.job_activation import activate_artifact
+from app.memory.jobs.job_claims import lock_campaign
 from app.memory.jobs.job_coverage import MemoryCoverage, load_coverage
 from app.memory.jobs.job_identity import build_execution_identity, current_memory_job_session_scope
 from app.memory.jobs.job_requests import build_job_manifest, job_manifest_hash

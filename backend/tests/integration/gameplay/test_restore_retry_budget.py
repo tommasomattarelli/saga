@@ -1,6 +1,6 @@
 from sqlalchemy import func, select, text
 
-from app.memory.job_claims import JobClaim, claim_job, fail_claim
+from app.memory.jobs.job_claims import JobClaim, claim_job, fail_claim
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from app.models.turn import Turn

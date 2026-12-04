@@ -2,8 +2,8 @@ from uuid import uuid4
 
 from sqlalchemy import func, select
 
-from app.memory.job_claims import claim_job, fail_claim
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import claim_job, fail_claim
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_batch import MemoryBatchTurn
 from app.models.memory_document import MemoryState
 from app.models.memory_job import MemoryJob
@@ -83,7 +83,7 @@ async def test_restore_and_changed_templates_do_not_reset_existing_work(
     def no_new_prompt(*args, **kwargs):
         raise AssertionError("An existing job must retain its original frozen instructions")
 
-    monkeypatch.setattr("app.memory.job_scheduler.build_job_manifest", no_new_prompt)
+    monkeypatch.setattr("app.memory.jobs.job_scheduler.build_job_manifest", no_new_prompt)
     assert await coordinate_memory(f.session, f.campaign.id) == (job_id,)
     await f.session.commit()
     job = await f.session.get(MemoryJob, job_id, populate_existing=True)

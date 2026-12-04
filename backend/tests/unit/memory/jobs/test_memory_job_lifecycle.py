@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from app.memory import job_lifecycle
+from app.memory.jobs import job_lifecycle
 
 
 async def test_worker_start_is_idempotent_and_stop_cancels_active_work(

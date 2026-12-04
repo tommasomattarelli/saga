@@ -21,7 +21,7 @@ from app.ai.generation.generation_errors import (
 )
 from app.ai.providers.usage import UsageMetadata
 from app.memory.generation_receipts import decode_receipt, encode_receipt
-from app.memory.job_retention import cleanup_terminal_generation_payloads
+from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
 from app.models.memory_generation import MemoryGeneration
 from tests.integration.memory.job_support import job_sources, new_identity_job, send_identity
 from tests.integration.memory.storage_support import HistoryFixture

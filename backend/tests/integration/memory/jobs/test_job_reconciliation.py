@@ -2,8 +2,8 @@ from uuid import uuid4
 
 from sqlalchemy import func, select
 
-from app.memory.job_publication import JobOutput, publish_job
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_publication import JobOutput, publish_job
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_document import MemoryState
 from app.models.memory_generation import MemoryGeneration
 from app.models.memory_job import MemoryJob

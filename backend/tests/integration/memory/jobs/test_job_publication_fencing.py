@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import func, select, text
 
-from app.memory.job_publication import PublicationLeaseExpiredError, publish_job
+from app.memory.jobs.job_publication import PublicationLeaseExpiredError, publish_job
 from app.models.memory_document import MemoryState, MemorySummary
 from app.models.memory_fact import MemoryFact
 from app.models.memory_job import MemoryJob
@@ -14,7 +14,7 @@ async def test_lease_expiring_during_publication_rolls_back_documents_and_cursor
     history_fixture: HistoryFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory.job_activation import activate_artifact
+    from app.memory.jobs.job_activation import activate_artifact
     from app.models.turn import Turn
 
     f = history_fixture
@@ -38,7 +38,7 @@ async def test_lease_expiring_during_publication_rolls_back_documents_and_cursor
         )
         return activated
 
-    monkeypatch.setattr("app.memory.job_publication.activate_artifact", expire)
+    monkeypatch.setattr("app.memory.jobs.job_publication.activate_artifact", expire)
     with pytest.raises(PublicationLeaseExpiredError):
         await publish_job(
             f.session,

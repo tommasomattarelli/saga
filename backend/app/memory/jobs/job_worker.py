@@ -7,10 +7,10 @@ from sqlalchemy import exists, func, or_, select
 
 from app import dependencies
 from app.ai.router import get_memory_terminal_payload_retention_days
-from app.memory.job_claims import recover_jobs
-from app.memory.job_execution import execute_job
-from app.memory.job_retention import cleanup_terminal_generation_payloads
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import recover_jobs
+from app.memory.jobs.job_execution import execute_job
+from app.memory.jobs.job_retention import cleanup_terminal_generation_payloads
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy
 from app.models.memory_generation import MemoryGeneration

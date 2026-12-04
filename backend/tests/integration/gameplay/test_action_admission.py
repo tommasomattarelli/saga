@@ -5,9 +5,9 @@ import pytest
 from sqlalchemy import func, select
 
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
-from app.memory.job_claim_transitions import INCOMPATIBLE_JOB_REASON
-from app.memory.job_claims import claim_job, fail_claim
-from app.memory.job_worker import run_memory_pass
+from app.memory.jobs.job_claim_transitions import INCOMPATIBLE_JOB_REASON
+from app.memory.jobs.job_claims import claim_job, fail_claim
+from app.memory.jobs.job_worker import run_memory_pass
 from app.memory.production_policy import configured_memory_policy
 from app.models.campaign import Campaign
 from app.models.memory_job import MemoryJob, MemoryJobTerminalReason
@@ -77,7 +77,7 @@ async def test_raw_ceiling_waits_without_claim_then_same_request_can_resume(
     await db_session.close()
     provider = TypedMemoryPipelineProvider(assert_no_db_held)
     monkeypatch.setattr(
-        "app.memory.job_execution.get_provider", lambda *_args, **_kwargs: provider
+        "app.memory.jobs.job_execution.get_provider", lambda *_args, **_kwargs: provider
     )
     assert await run_memory_pass(UUID(campaign_id)) == 1
     resumed = await auth_client.post(f"/api/campaigns/{campaign_id}/action", json=body)

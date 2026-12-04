@@ -69,7 +69,8 @@ async def create_replay_campaign(
 async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
     from app.api.rate_limit import limiter
     from app.core.dm import dm_graph, dm_nodes
-    from app.memory import embedding_worker, job_lifecycle, recall
+    from app.memory import embedding_worker, recall
+    from app.memory.jobs import job_lifecycle
 
     if any(
         task is not None and not task.done()

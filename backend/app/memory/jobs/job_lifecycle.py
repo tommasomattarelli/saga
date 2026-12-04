@@ -1,6 +1,6 @@
 import asyncio
 
-from app.memory.job_worker import run_memory_worker
+from app.memory.jobs.job_worker import run_memory_worker
 
 _task: asyncio.Task[None] | None = None
 _stop = asyncio.Event()

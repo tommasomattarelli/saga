@@ -9,7 +9,7 @@ from sqlalchemy import select
 
 from app.memory import embedding_worker
 from app.memory.embedding_lifecycle import ensure_campaign_embedding_index
-from app.memory.job_publication import publish_job
+from app.memory.jobs.job_publication import publish_job
 from app.models.embedding_index import EmbeddingIndex, EmbeddingRebuildState
 from app.models.memory_fact import MemoryFact
 from app.models.source_embedding import EmbeddingWorkState, SourceEmbedding

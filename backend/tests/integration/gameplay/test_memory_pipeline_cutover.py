@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.ai.providers.base import AIProvider
 from app.ai.providers.schemas import AgentResponse
 from app.ai.router import ModelConfig
-from app.memory.job_worker import run_memory_pass
+from app.memory.jobs.job_worker import run_memory_pass
 from app.models.memory_document import MemoryGlobalCheckpoint, MemoryState, MemorySummary
 from app.models.memory_job import MemoryJob
 from app.models.source_embedding import SourceEmbedding
@@ -66,7 +66,9 @@ async def test_real_api_graph_worker_and_prompt_use_three_disjoint_levels(
         )
 
     monkeypatch.setattr("app.core.dm.dm_nodes.get_user_generation", resolve)
-    monkeypatch.setattr("app.memory.job_execution.get_provider", lambda *args, **kwargs: provider)
+    monkeypatch.setattr(
+        "app.memory.jobs.job_execution.get_provider", lambda *args, **kwargs: provider
+    )
     created = await auth_client.post(
         "/api/campaigns",
         json={

@@ -2,12 +2,12 @@ import pytest
 from sqlalchemy import select
 
 from app.memory.batch.batch_input import load_batch_input
-from app.memory.job_claims import JobClaim, claim_job
-from app.memory.job_publication import JobOutput, publish_job
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claims import JobClaim, claim_job
 from app.memory.jobs.job_coverage import load_coverage
 from app.memory.jobs.job_identity import config_from_identity
+from app.memory.jobs.job_publication import JobOutput, publish_job
 from app.memory.jobs.job_requests import restore_job_requests
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.memory_job import MemoryJob, MemoryJobAttempt
 from tests.integration.memory.job_support import (
     _durable_generation,

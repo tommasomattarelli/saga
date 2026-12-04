@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from sqlalchemy import select
 
 from app.memory.history import history_path
-from app.memory.job_publication import publish_job
+from app.memory.jobs.job_publication import publish_job
 from app.memory.semantic import HybridHit, search_hybrid_facts
 from app.models.embedding_index import EmbeddingIndex
 from app.models.memory_fact import MemoryFact

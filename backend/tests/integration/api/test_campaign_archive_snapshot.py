@@ -60,7 +60,7 @@ async def test_archive_keeps_prepublication_job_and_document_snapshot(
     history_fixture: HistoryFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory.job_publication import publish_job
+    from app.memory.jobs.job_publication import publish_job
     from app.services import campaign_export
 
     fixture = history_fixture

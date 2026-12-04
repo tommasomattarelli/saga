@@ -9,8 +9,8 @@ from sqlalchemy import func, select
 from app import dependencies
 from app.ai.generation.generation_contracts import GenerationRequest, RawGenerationReceipt
 from app.ai.providers.base import AIProvider
-from app.memory.job_execution import execute_job
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_execution import execute_job
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.models.campaign import Campaign, Difficulty
 from app.models.history import HistoryContinuation, MemoryPolicy
 from app.models.memory_document import MemorySummary
@@ -80,7 +80,7 @@ async def test_execution_reserves_calls_and_only_publishes_complete_split_result
         replies.extend([facts, facts])
     provider = ControlledProvider(replies)
     monkeypatch.setattr(
-        "app.memory.job_execution.get_provider", lambda *_args, **_kwargs: provider
+        "app.memory.jobs.job_execution.get_provider", lambda *_args, **_kwargs: provider
     )
     original = dependencies.async_session
     sessions_in_use = 0
@@ -139,7 +139,7 @@ async def test_affinity_toggle_blocks_before_io_and_retry_keeps_frozen_identity(
     history_fixture: HistoryFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory import job_claims, job_execution
+    from app.memory.jobs import job_claims, job_execution
 
     f = history_fixture
     await configure_openrouter_generation(f, model="test-model:free")
@@ -206,7 +206,7 @@ async def test_changed_generation_identity_blocks_before_io_without_budget_reset
     monkeypatch: pytest.MonkeyPatch,
     change: str,
 ) -> None:
-    from app.memory import job_claims, job_execution
+    from app.memory.jobs import job_claims, job_execution
 
     f = history_fixture
     user = await configure_local_generation(f)
@@ -257,12 +257,14 @@ async def test_corrupt_job_manifest_is_blocked_as_integrity_failure(
     history_fixture: HistoryFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from app.memory import job_execution
+    from app.memory.jobs import job_execution
 
     f = history_fixture
     await configure_local_generation(f)
     await active_history(f, 4)
-    monkeypatch.setattr("app.memory.job_scheduler.job_manifest_hash", lambda _manifest: "0" * 64)
+    monkeypatch.setattr(
+        "app.memory.jobs.job_scheduler.job_manifest_hash", lambda _manifest: "0" * 64
+    )
     (job_id,) = await coordinate_memory(f.session, f.campaign.id)
     await f.session.commit()
     job = await f.session.get(MemoryJob, job_id)
@@ -378,7 +380,7 @@ async def test_integrated_driver_ledgers_real_job_calls_and_preserves_invalid_ra
         driver = MemoryDriver(plan, ledger, f.campaign.id, tmp_path, resolve)
         monkeypatch.setattr(FreeRequestLimiter, "wait", AsyncMock(return_value=0.0))
         monkeypatch.setattr(
-            "app.memory.job_execution.get_provider", lambda *_args, **_kwargs: provider
+            "app.memory.jobs.job_execution.get_provider", lambda *_args, **_kwargs: provider
         )
         if valid:
             await driver._job(job_id)
@@ -447,7 +449,7 @@ async def test_one_deadline_covers_both_specialists_and_persists_failure(
 
     monkeypatch.setattr(provider, "send", delayed)
     monkeypatch.setattr(
-        "app.memory.job_execution.get_provider", lambda *_args, **_kwargs: provider
+        "app.memory.jobs.job_execution.get_provider", lambda *_args, **_kwargs: provider
     )
     assert not await execute_job(f.campaign.id, job_id)
     assert len(provider.calls) == 2 and cancelled.is_set()

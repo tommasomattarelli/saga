@@ -12,8 +12,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import dependencies
 from app.core.action_policy import get_action_policy
 from app.memory.context_snapshot import TurnContextSnapshot, capture_turn_context
-from app.memory.job_claims import lock_campaign
-from app.memory.job_lifecycle import wake_memory_worker
+from app.memory.jobs.job_claims import lock_campaign
+from app.memory.jobs.job_lifecycle import wake_memory_worker
 from app.models.campaign import Campaign, CampaignStatus
 from app.models.history import HistoryContinuation
 from app.models.turn import Turn

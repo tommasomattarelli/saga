@@ -1,9 +1,9 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.memory.job_claim_transitions import is_integrity_block_reason
-from app.memory.job_scheduler import coordinate_memory
+from app.memory.jobs.job_claim_transitions import is_integrity_block_reason
 from app.memory.jobs.job_coverage import load_coverage
+from app.memory.jobs.job_scheduler import coordinate_memory
 from app.memory.production_policy import MemoryProductionPolicy
 from app.models.campaign import Campaign
 from app.models.history import MemoryPolicy

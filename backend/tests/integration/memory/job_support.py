@@ -15,13 +15,13 @@ from app.ai.generation.generation_contracts import (
 )
 from app.ai.router import ModelConfig
 from app.memory.generation_receipts import encode_receipt
-from app.memory.job_publication import JobOutput
 from app.memory.jobs.job_contracts import (
     MemoryGenerationIdentitySnapshot,
     MemoryGenerationRequestIdentitySnapshot,
     MemoryJobExecutionIdentity,
     MemoryJobManifest,
 )
+from app.memory.jobs.job_publication import JobOutput
 from app.memory.producers.producer_prompts import PRODUCER_VERSION, PreparedMemoryRequest
 from app.memory.producers.producers import build_generation_request
 from app.models.memory_batch import MemoryBatch

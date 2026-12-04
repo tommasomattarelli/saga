@@ -12,8 +12,8 @@ from app.memory.batch.batch_input import load_batch_input
 from app.memory.document_contracts import GlobalPayload
 from app.memory.generation_receipts import decode_receipt
 from app.memory.graph_config import get_graph_config
-from app.memory.job_activation import activate_artifact
-from app.memory.job_claims import JobClaim, load_claim
+from app.memory.jobs.job_activation import activate_artifact
+from app.memory.jobs.job_claims import JobClaim, load_claim
 from app.memory.jobs.job_contracts import MemoryGenerationRequestIdentitySnapshot
 from app.memory.jobs.job_identity import config_from_identity
 from app.memory.jobs.job_requests import restore_job_requests
