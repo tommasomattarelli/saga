@@ -12,3 +12,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Internal
+
+- Regrouped backend modules by responsibility across `ai`, `memory`, `core` and `services`, mirrored their test layout, and removed the unused engine stub.
