@@ -239,7 +239,7 @@ async def test_penultimate_actor_intention_cannot_resolve_damage_in_final_step(
         ],
     )
     result = await _take_turn(auth_client, created["id"])
-    assert len(dm) == 3
+    assert len(dm) == 2
     assert result["character_data"]["hp"] == created["character_data"]["hp"]
     assert "Prepares to strike" in full_prompt(dm[1])
     lyra = next(n for n in result["world_state"]["npcs"].values() if n["name"] == "Lyra")

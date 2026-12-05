@@ -89,19 +89,21 @@ async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
     def select_action(messages: list[dict[str, object]]) -> None:
         nonlocal current_index
         for message in reversed(messages):
-            action = message.get("content")
-            if isinstance(action, str):
-                match = next(
-                    (
-                        index
-                        for index, turn in enumerate(sources.turns)
-                        if turn.player_action == action
-                    ),
-                    None,
-                )
-                if match is not None:
-                    current_index = match
-                    return
+            content = message.get("content")
+            if not isinstance(content, str):
+                continue
+            action = content.split("<character", 1)[0].strip()
+            match = next(
+                (
+                    index
+                    for index, turn in enumerate(sources.turns)
+                    if turn.player_action == action
+                ),
+                None,
+            )
+            if match is not None:
+                current_index = match
+                return
 
     class OfflineProvider:
         calls_by_index: dict[int, int] = {}
@@ -124,7 +126,10 @@ async def authored_boundaries(sources: BatchInput) -> AsyncIterator[None]:
 
             select_action(request.messages)
             index = current_index
+            history = [m for m in request.messages if m.get("role") in ("user", "assistant")]
             count = self.calls_by_index.get(index, 0)
+            if len(history) > 2 * (index + 1):
+                count = 1
             self.calls_by_index[index] = count + 1
             chapter = CHAPTERS[index]
             npc = npc_name

@@ -132,13 +132,20 @@ def test_recalled_memories_stay_last_block_in_real_tail(
     assert tail.rstrip().endswith("</recalled_memories>")
 
 
-def test_scene_block_declares_refresh_and_tool_prevalence() -> None:
+@pytest.mark.parametrize(
+    "fragment",
+    [
+        "refreshed after each tool result",
+        "tool results prevail",
+        "Earlier tool calls are not repeated",
+    ],
+)
+def test_scene_block_declares_refresh_and_tool_prevalence(fragment: str) -> None:
     state = DMPromptState({}, {}, {}, QuestRegistry())
     prompt = render_dm_prompt(state, DMPromptContext(), set())
     scene = prompt.split("<scene>", 1)[1].split("</scene>", 1)[0]
 
-    assert "refreshed after each tool result" in scene
-    assert "tool results prevail" in scene
+    assert fragment in scene
 
 
 def test_request_preserves_tool_declarations_mode_and_signatures(
