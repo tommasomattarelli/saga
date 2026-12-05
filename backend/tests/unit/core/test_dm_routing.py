@@ -78,6 +78,24 @@ class TestRouteAfterTools:
         state = _make_state(messages=[ai_msg], step_count=1, narration="some narration")
         assert route_after_tools(state) == "dm_node"
 
+    def test_routes_to_post_process_at_closing_without_retry(self):
+        ai_msg = AIMessage(content="", tool_calls=[])
+        state = _make_state(
+            messages=[ai_msg], step_count=8, narration="The end.", closing_step=True
+        )
+        assert route_after_tools(state) == "post_process_node"
+
+    def test_routes_to_dm_node_for_closing_retry_after_rejected_tools(self):
+        ai_msg = AIMessage(content="", tool_calls=[])
+        state = _make_state(
+            messages=[ai_msg],
+            step_count=8,
+            narration="",
+            closing_step=True,
+            closing_retry_pending=True,
+        )
+        assert route_after_tools(state) == "dm_node"
+
     def test_routes_to_dm_node_for_meaningful_tool_request_dice(self):
         tc = {"id": "1", "name": "request_dice", "args": {}, "type": "tool_call"}
         ai_msg = AIMessage(content="", tool_calls=[tc])

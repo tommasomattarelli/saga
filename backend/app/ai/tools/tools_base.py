@@ -231,6 +231,10 @@ def execute_tool(
         )
 
 
+def all_tool_names() -> set[str]:
+    return set(_TOOLS)
+
+
 def visible_tool_names() -> frozenset[str]:
     """Names of all registered tools the frontend should display in real time."""
     return frozenset(cls.tool_name() for cls in _TOOLS.values() if cls.visible())

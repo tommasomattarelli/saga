@@ -1,6 +1,5 @@
 from app.ai.router import get_gameplay_config
 from app.ai.tools.dm_tools import get_tool
-from app.ai.tools.tool_groups import resolve_active_tools_from_state
 from app.core.dm.game_state import GameState
 
 
@@ -23,13 +22,6 @@ def closing_step(state: GameState) -> bool:
         or state.get("consecutive_empty_steps", 0)
         >= get_gameplay_config().consecutive_empty_steps_max
     )
-
-
-def step_tools(world_state: dict, *, closing: bool) -> set[str]:
-    active = resolve_active_tools_from_state(world_state)
-    if not closing:
-        return active
-    return {name for name in active if (tool := get_tool(name)) is not None and tool.terminal_safe}
 
 
 def needs_followup(names: set[str]) -> bool:

@@ -26,6 +26,7 @@ from app.ai.providers.schemas import TEXT_SIGNATURE_KEY, TOOL_CALL_SIGNATURES_KE
 from app.ai.providers.usage import usage_scope
 from app.ai.response.sanitizer import detect_injection, sanitize_player_input
 from app.ai.router import get_generation_recovery_policy, get_user_generation
+from app.ai.tools.dm_tools import all_tool_names
 from app.core.dm.dialogue_composition import clean_narration, compose_segments, transcript
 from app.core.dm.dialogue_reminder import dialogue_reminder
 from app.core.dm.dm_generation import (
@@ -35,7 +36,7 @@ from app.core.dm.dm_generation import (
 )
 from app.core.dm.dm_helpers import get_or_create_segment, messages_to_raw, raw_history_to_lc
 from app.core.dm.game_state import GameState
-from app.core.dm.loop_policy import closing_step, dm_call_limit, step_tools
+from app.core.dm.loop_policy import closing_step, dm_call_limit
 from app.core.dm.npc_context import NarrativeObservation
 from app.core.dm.npc_results import flush_interaction_history
 from app.core.dm.operation_recorder import OperationRecorder
@@ -124,11 +125,15 @@ async def context_node(state: GameState, config: RunnableConfig) -> dict[str, An
 
 
 async def dm_node(state: GameState, config: RunnableConfig) -> dict[str, Any]:
-    if state["step_count"] >= dm_call_limit(state):
+    if state.get("closing_retry_pending", False):
+        # The retry is the granted final prose pass: allow one step beyond the cap.
+        if state["step_count"] > dm_call_limit(state):
+            raise ValueError("DM call budget exhausted.")
+    elif state["step_count"] >= dm_call_limit(state):
         raise ValueError("DM call budget exhausted.")
     provider, model_cfg = await get_user_generation(state["user_id"])
     closing = closing_step(state)
-    allowed_tools = step_tools(state["world_state"], closing=closing)
+    allowed_tools = all_tool_names()
     system_prompt = step_system_prompt(state, allowed_tools, closing)
 
     logger.info(
@@ -261,6 +266,7 @@ async def dm_node(state: GameState, config: RunnableConfig) -> dict[str, Any]:
         "step_count": state["step_count"] + 1,
         "allowed_tools": sorted(allowed_tools),
         "closing_step": closing,
+        "closing_retry_pending": False,
         "system_prompt": system_prompt,
         **_record_narration(state, public_text),
     }

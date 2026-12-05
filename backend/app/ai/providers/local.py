@@ -19,6 +19,7 @@ from app.ai.generation.generation_contracts import (
     RawGenerationReceipt,
     RawToolArguments,
 )
+from app.ai.generation.wire_dump import dump_wire
 from app.ai.providers.base import AIProvider
 from app.ai.providers.openai_compat import first_choice, stream_choice, strip_provider_metadata
 from app.ai.providers.schemas import AgentResponse, ToolCall
@@ -127,6 +128,13 @@ class LocalProvider(AIProvider):
             raw_response = await client.chat.completions.with_raw_response.create(**kwargs)  # type: ignore[call-overload]
         response = raw_response.parse()
         capture_usage(response, model=request.model)
+        dump_wire(
+            provider=self.provider_kind,
+            model=request.model,
+            kwargs=kwargs,
+            response_id=response.id,
+            response_text=raw_response.http_response.text,
+        )
         usage = extract_usage_metadata(response, model=request.model)
         if not response.choices:
             error = getattr(response, "error", None)

@@ -11,6 +11,7 @@ from app.ai.tools.tools_base import (
     DmTool,
     SceneMood,
     ToolResult,
+    all_tool_names,
     execute_tool,
     get_tool,
     get_tool_schemas,
@@ -35,6 +36,7 @@ VISIBLE_TOOLS: frozenset[str] = visible_tool_names()
 
 __all__ = [
     "AddItem",
+    "all_tool_names",
     "AdvanceTime",
     "Attack",
     "ChangeNpcPsychology",

@@ -8,7 +8,7 @@ from app.ai.prompts.loader import template
 from app.ai.prompts.obligations import compose_obligations
 from app.ai.prompts.presets import PERSONA_PRESETS
 from app.ai.prompts.scene import render_location_block
-from app.ai.tools.tool_groups import resolve_active_tools_from_state
+from app.ai.tools.dm_tools import all_tool_names
 from app.core.npc.npc_fields import resolve_npc_fields
 from app.core.npc.npc_resolver import npcs_at_current_location
 from app.core.npc.psychology import band_label, is_salient, resolve_psychology
@@ -152,11 +152,7 @@ def build_dm_system_prompt(
         quests=QuestRegistry.model_validate(campaign.quests or {}),
     )
     context = campaign_prompt_context(campaign, summary_context, global_summary, recalled_memories)
-    active = (
-        resolve_active_tools_from_state(scene.world_state)
-        if allowed_tools is None
-        else allowed_tools
-    )
+    active = all_tool_names() if allowed_tools is None else allowed_tools
     return render_dm_prompt(scene, context, active, closing=closing)
 
 
@@ -222,9 +218,9 @@ def render_dm_prompt(
     instructions = BASE_DM_PROMPT.replace("{campaign_language}", f"{LANGUAGES[code]} ({code})")
     lines.append(f"<instructions>\n<dm_core>\n{instructions}\n</dm_core>")
     lines.append(f"<engine>\n{compose_obligations(allowed_tools)}\n</engine>")
-    if closing:
-        lines.append(template("dm", "closing"))
     lines.append("</instructions>")
+    if closing:
+        lines.append(f"\n{template('dm', 'closing')}")
 
     # <character>
     loc_attr = f' location="{location_display}"' if location_display else ""
@@ -237,6 +233,10 @@ def render_dm_prompt(
 
     # <scene>
     lines.append("\n<scene>")
+    lines.append(
+        "  This block reflects the current canonical state; it is refreshed after each tool "
+        "result and tool results prevail on any conflict."
+    )
     if position and view.node(position):
         lines.extend(render_location_block(view, position))
     else:
