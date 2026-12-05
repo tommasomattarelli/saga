@@ -28,6 +28,21 @@ def get_prefix_config() -> PrefixConfig:
     return PrefixConfig(style, recent)
 
 
+def _merge_dynamic_tail(
+    messages: list[dict[str, object]], dynamic: str
+) -> list[dict[str, object]]:
+    if not dynamic.strip():
+        return list(messages)
+    for index in reversed(range(len(messages))):
+        message = messages[index]
+        if isinstance(message, dict) and message.get("role") == "user":
+            merged = list(messages)
+            content = str(merged[index].get("content") or "")
+            merged[index] = {**merged[index], "content": f"{content}\n\n{dynamic.lstrip()}"}
+            return merged
+    return [*messages, {"role": "user", "content": dynamic}]
+
+
 def apply_prefix_style(
     system_prompt: str, messages: list[dict[str, object]]
 ) -> tuple[str, list[dict[str, object]]]:
@@ -39,7 +54,7 @@ def apply_prefix_style(
         logger.info("prefix_style_fallback", reason="missing_marker")
         return system_prompt, messages
     static, dynamic = parts
-    return static, [*messages, {"role": "user", "content": dynamic}]
+    return static, _merge_dynamic_tail(messages, dynamic)
 
 
 def visible_turn_ids(

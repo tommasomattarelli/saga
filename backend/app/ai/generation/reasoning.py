@@ -7,7 +7,7 @@ from typing import Literal
 from langchain_core.messages import AIMessage
 
 from app.ai.generation.generation_contracts import RawGenerationReceipt
-from app.ai.providers.schemas import REASONING_KEY
+from app.ai.providers.schemas import REASONING_DETAILS_KEY
 from app.config_loader import load_saga_config
 
 ReasoningContext = Literal["all_turns", "current_turn"]
@@ -36,19 +36,23 @@ def get_reasoning_config() -> ReasoningConfig:
     return ReasoningConfig(keep, capture, context, cap)
 
 
-def extract_reasoning(receipt: RawGenerationReceipt) -> str | None:
-    config = get_reasoning_config()
+def _response_message(receipt: RawGenerationReceipt) -> dict | None:
     if receipt.raw_candidate is None:
         return None
     try:
         message = json.loads(receipt.raw_candidate)["choices"][0]["message"]
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
         return None
-    if not isinstance(message, dict):
+    return message if isinstance(message, dict) else None
+
+
+def extract_reasoning(receipt: RawGenerationReceipt) -> str | None:
+    message = _response_message(receipt)
+    if message is None:
         return None
     text = message.get("reasoning")
     if isinstance(text, str) and text:
-        return text[: config.max_chars_per_step]
+        return text[: get_reasoning_config().max_chars_per_step]
     details = message.get("reasoning_details")
     if not isinstance(details, list):
         return None
@@ -56,13 +60,26 @@ def extract_reasoning(receipt: RawGenerationReceipt) -> str | None:
         if isinstance(detail, dict):
             text = detail.get("text")
             if isinstance(text, str) and text:
-                return text[: config.max_chars_per_step]
+                return text[: get_reasoning_config().max_chars_per_step]
+    return None
+
+
+def extract_reasoning_details(receipt: RawGenerationReceipt) -> list[dict] | None:
+    message = _response_message(receipt)
+    if message is None:
+        return None
+    details = message.get("reasoning_details")
+    if isinstance(details, list) and details and all(isinstance(item, dict) for item in details):
+        return list(details)
+    text = message.get("reasoning")
+    if isinstance(text, str) and text:
+        return [{"type": "reasoning.text", "text": text, "format": "unknown"}]
     return None
 
 
 def attach_reasoning(message: AIMessage, receipt: RawGenerationReceipt) -> None:
     if not get_reasoning_config().keep_current_step:
         return
-    reasoning = extract_reasoning(receipt)
-    if reasoning is not None:
-        message.additional_kwargs[REASONING_KEY] = reasoning
+    details = extract_reasoning_details(receipt)
+    if details is not None:
+        message.additional_kwargs[REASONING_DETAILS_KEY] = details

@@ -83,7 +83,7 @@ def _dm_dependencies(provider: SequenceProvider, allowed_tools: set[str]):
             "app.core.dm.dm_nodes.get_generation_recovery_policy",
             return_value=GenerationRecoveryPolicy(max_sends_per_result=2),
         ),
-        patch("app.core.dm.dm_nodes.step_tools", return_value=allowed_tools),
+        patch("app.core.dm.dm_nodes.all_tool_names", return_value=allowed_tools),
     ):
         yield
 
@@ -154,6 +154,22 @@ async def test_invalid_tool_call_is_corrected_before_node_admission(
     assert isinstance(accepted, AIMessage)
     assert accepted.content == "Corrected narration."
     assert accepted.tool_calls == []
+
+
+@pytest.mark.asyncio
+async def test_closing_retry_runs_one_step_beyond_budget() -> None:
+    from app.core.dm.dm_nodes import dm_node
+
+    provider = SequenceProvider([RawGenerationReceipt(text='{"text":"The end."}')])
+    state = _state()
+    state["step_count"] = 8
+    state["closing_retry_pending"] = True
+
+    with _dm_dependencies(provider, {"request_dice"}):
+        result = await dm_node(state, config={})
+
+    assert result["step_count"] == 9
+    assert result["closing_retry_pending"] is False
 
 
 @pytest.mark.asyncio

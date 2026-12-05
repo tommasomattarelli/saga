@@ -17,7 +17,7 @@ def _system(dynamic: str = "<scene>live</scene>") -> str:
     return f"<instructions>\nfixed rules\n{_END}\n<character>x</character>\n{dynamic}"
 
 
-def test_dynamic_blocks_move_to_last_message(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_dynamic_blocks_merge_into_player_message(monkeypatch: pytest.MonkeyPatch) -> None:
     config = replace(get_prefix_config(), compaction_style=True)
     monkeypatch.setattr("app.ai.prompts.prefix_style.get_prefix_config", lambda: config)
     messages: list[dict[str, object]] = [{"role": "user", "content": "Look around."}]
@@ -26,10 +26,35 @@ def test_dynamic_blocks_move_to_last_message(monkeypatch: pytest.MonkeyPatch) ->
 
     assert system == f"<instructions>\nfixed rules\n{_END}"
     assert wire == [
-        {"role": "user", "content": "Look around."},
-        {"role": "user", "content": "\n<character>x</character>\n<scene>live</scene>"},
+        {
+            "role": "user",
+            "content": "Look around.\n\n<character>x</character>\n<scene>live</scene>",
+        }
     ]
     assert messages == [{"role": "user", "content": "Look around."}]
+
+
+def test_dynamic_tail_is_rewritten_in_place_between_steps(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = replace(get_prefix_config(), compaction_style=True)
+    monkeypatch.setattr("app.ai.prompts.prefix_style.get_prefix_config", lambda: config)
+    messages: list[dict[str, object]] = [
+        {"role": "user", "content": "Attack."},
+        {"role": "assistant", "content": None},
+        {"role": "tool", "tool_call_id": "call-1", "content": "hp 12"},
+    ]
+
+    _, first = apply_prefix_style(_system("<scene>hp 20</scene>"), messages)
+    _, second = apply_prefix_style(_system("<scene>hp 12</scene>"), messages)
+
+    assert len(first) == len(second) == 3
+    assert first[-1]["role"] == "tool"
+    assert second[-1]["role"] == "tool"
+    assert "hp 20" in cast(str, first[0]["content"])
+    assert "hp 12" in cast(str, second[0]["content"])
+    assert "Attack." in cast(str, second[0]["content"])
+    assert messages[0]["content"] == "Attack."
 
 
 def test_prefix_is_byte_identical_across_dynamic_changes(
@@ -99,12 +124,28 @@ def test_recalled_memories_stay_last_block_in_real_tail(
     context = DMPromptContext(recalled_memories=(RecalledFact(content="A promise."),))
     prompt = render_dm_prompt(state, context, set())
 
-    _, wire = apply_prefix_style(prompt, [])
+    _, wire = apply_prefix_style(prompt, [{"role": "user", "content": "Look around."}])
 
     tail = cast(str, wire[-1]["content"])
     assert "<quests>" in tail and "<recalled_memories>" in tail
     assert tail.index("<quests>") < tail.index("<recalled_memories>")
     assert tail.rstrip().endswith("</recalled_memories>")
+
+
+@pytest.mark.parametrize(
+    "fragment",
+    [
+        "refreshed after each tool result",
+        "tool results prevail",
+        "Earlier tool calls are not repeated",
+    ],
+)
+def test_scene_block_declares_refresh_and_tool_prevalence(fragment: str) -> None:
+    state = DMPromptState({}, {}, {}, QuestRegistry())
+    prompt = render_dm_prompt(state, DMPromptContext(), set())
+    scene = prompt.split("<scene>", 1)[1].split("</scene>", 1)[0]
+
+    assert fragment in scene
 
 
 def test_request_preserves_tool_declarations_mode_and_signatures(

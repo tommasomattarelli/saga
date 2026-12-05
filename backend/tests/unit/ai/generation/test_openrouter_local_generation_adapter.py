@@ -135,6 +135,25 @@ async def _send(
 
 
 @pytest.mark.asyncio
+async def test_send_dumps_wire_payload_when_enabled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[dict] = []
+
+    def record(**kwargs: object) -> None:
+        calls.append(dict(kwargs))
+
+    monkeypatch.setattr("app.ai.providers.local.dump_wire", record)
+
+    await _send(LocalProvider(provider_kind="openrouter"), _request(), _completion())
+
+    assert len(calls) == 1
+    assert calls[0]["provider"] == "openrouter"
+    assert calls[0]["kwargs"]["messages"]
+    assert calls[0]["response_id"] == "response-1"
+
+
+@pytest.mark.asyncio
 async def test_native_schema_usage_and_raw_candidate_are_lossless() -> None:
     effective = CONTRACT.schema
     effective["properties"] = {"result": {"type": "string", "minLength": 4}}

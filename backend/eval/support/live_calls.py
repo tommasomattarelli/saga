@@ -14,8 +14,7 @@ from app.ai.generation.generation_context import Generation, generation_context
 from app.ai.prompts.dm import build_dm_system_prompt
 from app.ai.providers.local import LocalProvider
 from app.ai.router import ModelConfig, get_user_generation
-from app.ai.tools.dm_tools import get_tool_schemas
-from app.ai.tools.tool_groups import resolve_active_tools_from_state
+from app.ai.tools.dm_tools import all_tool_names, get_tool_schemas
 from app.core.npc.npc_resolver import npcs_at_current_location
 from app.exceptions import AIProviderError
 from eval.probes.actor_probe import actor_request, run_actor
@@ -84,7 +83,7 @@ def source_identity() -> tuple[str, bool]:
 
 
 def dm_request(sc: Scenario, probe: str, config: ModelConfig) -> dict:
-    allowed = resolve_active_tools_from_state(sc.campaign.world_state)
+    allowed = all_tool_names()
     return {
         "system_prompt": build_dm_system_prompt(
             sc.campaign,

@@ -60,6 +60,9 @@ class GameState(TypedDict):
     allowed_tools: list[str]
     closing_step: bool
     followup_required: bool
+    # Set by tools_node when a closing step produced only rejected tool calls;
+    # route_after_tools grants one final dm_node pass to narrate the ending.
+    closing_retry_pending: NotRequired[bool]
     death_event: dict[str, Any] | None
 
     # ── Internal (set by context_node, consumed by dm_node) ──────────────────

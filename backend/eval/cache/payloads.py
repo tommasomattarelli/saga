@@ -10,12 +10,12 @@ from app.ai.npc.npc_director import NPCInput
 from app.ai.npc.npc_outcomes import NPCResult, NPCSpeaking
 from app.ai.providers.openai_compat import strip_provider_metadata
 from app.ai.router import get_gameplay_config
-from app.ai.tools.dm_tools import get_tool_schemas
+from app.ai.tools.dm_tools import all_tool_names, get_tool_schemas
 from app.core.dm.dm_helpers import messages_to_raw
 from app.core.dm.dm_nodes import step_system_prompt
 from app.core.dm.dm_tools_executor import tools_node
 from app.core.dm.game_state import GameState
-from app.core.dm.loop_policy import closing_step, step_tools
+from app.core.dm.loop_policy import closing_step
 from eval.dialogue.cases import scenario_for
 from eval.dialogue.pipeline import apply_update, initial_state
 
@@ -53,7 +53,7 @@ class Payload(BaseModel):
 
 def _request(state: GameState, model: str, max_tokens: int) -> Payload:
     closing = closing_step(state)
-    allowed = step_tools(state["world_state"], closing=closing)
+    allowed = all_tool_names()
     return Payload(
         system_prompt=step_system_prompt(state, allowed, closing),
         messages=messages_to_raw(state["messages"]),
@@ -89,7 +89,7 @@ async def build_payloads(model: str, max_tokens: int) -> dict[str, Payload]:
         )
     )
     state["step_count"] = 1
-    state["allowed_tools"] = sorted(step_tools(state["world_state"], closing=False))
+    state["allowed_tools"] = sorted(all_tool_names())
     # The real executor derives markers, NPC history and reminders from a fixed actor result.
     with patch("app.core.dm.npc_beat.invoke_npcs_parallel", actor):
         apply_update(state, await tools_node(state))

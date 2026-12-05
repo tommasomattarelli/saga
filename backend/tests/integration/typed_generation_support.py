@@ -34,13 +34,12 @@ def full_prompt(call: dict) -> str:
 
 
 def player_action_message(call: dict) -> str:
-    """The player action, before the dynamic tail appended to the wire messages."""
+    """The player action: the leading text of the user message carrying the dynamic tail."""
     messages = call.get("messages") or ()
     last = messages[-1] if messages else {}
     content = last.get("content") if isinstance(last, dict) else None
     if isinstance(content, str) and "<character" in content:
-        previous = messages[-2] if len(messages) > 1 else {}
-        content = previous.get("content") if isinstance(previous, dict) else None
+        content = content.split("<character", 1)[0].strip()
     return str(content or "")
 
 
