@@ -6,7 +6,8 @@ from uuid import uuid4
 
 from app.config_loader import load_saga_config
 
-_DEFAULT_ROOT = Path("scratch/wire-dump")
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+_DEFAULT_ROOT = _REPO_ROOT / "scratch" / "wire-dump"
 _REQUEST_FIELDS = (
     "model",
     "messages",

@@ -32,7 +32,12 @@ def route_after_dm(state: GameState) -> Literal["tools_node", "post_process_node
 
 
 def route_after_tools(state: GameState) -> Literal["dm_node", "post_process_node"]:
-    if state["step_count"] >= dm_call_limit(state) or state.get("closing_step", False):
+    closing = state["step_count"] >= dm_call_limit(state) or state.get("closing_step", False)
+    if closing:
+        # A closing step that only produced rejected tool calls gets one final
+        # LLM pass so the model narrates the ending from the structured errors.
+        if state.get("closing_retry_pending", False):
+            return "dm_node"
         return "post_process_node"
 
     ai_msg = last_ai_message(state["messages"])

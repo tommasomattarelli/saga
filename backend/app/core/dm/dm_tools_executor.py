@@ -84,6 +84,7 @@ async def tools_node(state: GameState) -> dict[str, Any]:
     step = state["step_count"] - 1  # step_count already incremented by dm_node
 
     tool_messages: dict[int, ToolMessage] = {}
+    rejected_positions: set[int] = set()
 
     get_or_create_segment(narration_segments, step)
 
@@ -96,6 +97,7 @@ async def tools_node(state: GameState) -> dict[str, Any]:
         tool = get_tool(name)
         if closing and tool is not None and not tool.terminal_safe:
             note = "This tool is unavailable in the closing step."
+            rejected_positions.add(position)
             tool_messages[position] = ToolMessage(content=note, tool_call_id=tc_id, name=name)
             operations.append(
                 origin="npc" if name == "invoke_npc" else "tool",
@@ -109,6 +111,7 @@ async def tools_node(state: GameState) -> dict[str, Any]:
 
         if name not in allowed:
             note = "Unknown tool." if tool is None else "This tool is unavailable in this step."
+            rejected_positions.add(position)
             tool_messages[position] = ToolMessage(content=note, tool_call_id=tc_id, name=name)
             operations.append(
                 origin="npc" if name == "invoke_npc" else "tool",
@@ -255,7 +258,7 @@ async def tools_node(state: GameState) -> dict[str, Any]:
         0 if progress.changed(world_state, char_data, quests) else prev_empty + 1
     )
 
-    return {
+    result: dict[str, Any] = {
         "messages": [tool_messages[index] for index in sorted(tool_messages)],
         "world_state": world_state,
         "char_data": char_data,
@@ -274,3 +277,10 @@ async def tools_node(state: GameState) -> dict[str, Any]:
         "progress_fingerprints": progress.fingerprints,
         "followup_required": needs_followup({tc["name"] for tc in tool_calls}),
     }
+    if closing:
+        # All tool calls were rejected: grant one final LLM pass for the prose,
+        # but never beyond the budget already consumed by that pass.
+        result["closing_retry_pending"] = rejected_positions == set(tool_messages) and state[
+            "step_count"
+        ] < dm_call_limit(state)
+    return result

@@ -125,7 +125,11 @@ async def context_node(state: GameState, config: RunnableConfig) -> dict[str, An
 
 
 async def dm_node(state: GameState, config: RunnableConfig) -> dict[str, Any]:
-    if state["step_count"] >= dm_call_limit(state):
+    if state.get("closing_retry_pending", False):
+        # The retry is the granted final prose pass: allow one step beyond the cap.
+        if state["step_count"] > dm_call_limit(state):
+            raise ValueError("DM call budget exhausted.")
+    elif state["step_count"] >= dm_call_limit(state):
         raise ValueError("DM call budget exhausted.")
     provider, model_cfg = await get_user_generation(state["user_id"])
     closing = closing_step(state)
@@ -262,6 +266,7 @@ async def dm_node(state: GameState, config: RunnableConfig) -> dict[str, Any]:
         "step_count": state["step_count"] + 1,
         "allowed_tools": sorted(allowed_tools),
         "closing_step": closing,
+        "closing_retry_pending": False,
         "system_prompt": system_prompt,
         **_record_narration(state, public_text),
     }

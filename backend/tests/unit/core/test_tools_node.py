@@ -81,6 +81,29 @@ class TestToolsNodeClosingStep:
         assert "closing step" in messages[0].content
         assert result["dice_results"] == []
         assert result["operations"][0].payload.outcome == "rejected"
+        assert result["closing_retry_pending"] is True
+
+    @pytest.mark.asyncio
+    async def test_retry_not_rearmed_after_budget_consumed(self):
+        from app.core.dm.dm_tools_executor import tools_node
+
+        tc = {
+            "id": "tc-close",
+            "name": "request_dice",
+            "args": {"difficulty": "hard", "stat": "STR", "check": "Athletics"},
+            "type": "tool_call",
+        }
+        ai_msg = AIMessage(content="", tool_calls=[tc])
+        state = _make_state(
+            messages=[ai_msg],
+            closing_step=True,
+            step_count=8,
+            char_data={"abilities": {"STR": 10}},
+        )
+
+        result = await tools_node(state)
+
+        assert result["closing_retry_pending"] is False
 
 
 class TestToolsNodeRequestDice:

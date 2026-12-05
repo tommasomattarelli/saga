@@ -6,6 +6,10 @@ import pytest
 from app.ai.generation import wire_dump
 
 
+def test_default_dump_root_is_repo_scratch() -> None:
+    assert wire_dump._DEFAULT_ROOT == wire_dump._REPO_ROOT / "scratch" / "wire-dump"
+
+
 def test_disabled_dump_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(wire_dump, "wire_dump_enabled", lambda: False)
 

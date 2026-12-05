@@ -157,6 +157,22 @@ async def test_invalid_tool_call_is_corrected_before_node_admission(
 
 
 @pytest.mark.asyncio
+async def test_closing_retry_runs_one_step_beyond_budget() -> None:
+    from app.core.dm.dm_nodes import dm_node
+
+    provider = SequenceProvider([RawGenerationReceipt(text='{"text":"The end."}')])
+    state = _state()
+    state["step_count"] = 8
+    state["closing_retry_pending"] = True
+
+    with _dm_dependencies(provider, {"request_dice"}):
+        result = await dm_node(state, config={})
+
+    assert result["step_count"] == 9
+    assert result["closing_retry_pending"] is False
+
+
+@pytest.mark.asyncio
 async def test_dm_node_appends_narration() -> None:
     from app.core.dm.dm_nodes import dm_node
 
