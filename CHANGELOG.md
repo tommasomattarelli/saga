@@ -15,4 +15,5 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 ### Internal
 
+- Added an opt-in wire dump of LLM request kwargs and raw responses to diagnose provider prompt-cache hits.
 - Regrouped backend modules by responsibility across `ai`, `memory`, `core` and `services`, mirrored their test layout, and removed the unused engine stub.

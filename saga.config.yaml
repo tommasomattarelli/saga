@@ -34,6 +34,7 @@ context:
     enabled: true
     min_prefix_tokens: 1024
     max_breakpoints: 4
+    wire_dump: false # opt-in diagnosis: write request kwargs + raw response under scratch/wire-dump/
   reasoning:
     keep_current_step: true
     eval_capture: true # derived eval field only; raw_candidate is captured independently
