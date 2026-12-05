@@ -115,16 +115,18 @@ async def test_real_two_beat_path_counts_dm_and_actors_without_db_or_background(
     requests = [
         {
             "system_prompt": request.args[0].system_prompt,
+            "messages": request.args[0].messages,
             "tools": request.args[0].tool_declarations,
         }
         for request in provider.send.await_args_list
         if request.args[0].role == "dm"
     ]
+    assert len({request["system_prompt"] for request in requests}) == 1
     for request in requests:
         assert request["system_prompt"].count("DIALOGUE COMPOSITION:") == 1
         assert "GOOD DM:" in request["system_prompt"]
         assert "BAD DM:" in request["system_prompt"]
     closing_request = requests[-1]
-    assert "CLOSING STEP:" in closing_request["system_prompt"]
-    assert 'tool="invoke_npc"' not in closing_request["system_prompt"]
-    assert "invoke_npc" not in {tool["function"]["name"] for tool in closing_request["tools"]}
+    assert "CLOSING STEP:" in str(closing_request["messages"])
+    assert 'tool="invoke_npc"' in closing_request["system_prompt"]
+    assert "invoke_npc" in {tool["function"]["name"] for tool in closing_request["tools"]}

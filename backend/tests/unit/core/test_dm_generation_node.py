@@ -83,7 +83,7 @@ def _dm_dependencies(provider: SequenceProvider, allowed_tools: set[str]):
             "app.core.dm.dm_nodes.get_generation_recovery_policy",
             return_value=GenerationRecoveryPolicy(max_sends_per_result=2),
         ),
-        patch("app.core.dm.dm_nodes.step_tools", return_value=allowed_tools),
+        patch("app.core.dm.dm_nodes.all_tool_names", return_value=allowed_tools),
     ):
         yield
 

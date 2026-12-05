@@ -5,7 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, ToolMessage
 
 from app.ai.tools.tools_base import ToolResult
 
@@ -54,6 +54,33 @@ class TestToolsNodeNoMessages:
         state = _make_state(messages=[ai_msg])
         result = await tools_node(state)
         assert result == {}
+
+
+class TestToolsNodeClosingStep:
+    @pytest.mark.asyncio
+    async def test_non_terminal_tool_is_rejected_with_structured_result(self):
+        from app.core.dm.dm_tools_executor import tools_node
+
+        tc = {
+            "id": "tc-close",
+            "name": "request_dice",
+            "args": {"difficulty": "hard", "stat": "STR", "check": "Athletics"},
+            "type": "tool_call",
+        }
+        ai_msg = AIMessage(content="", tool_calls=[tc])
+        state = _make_state(
+            messages=[ai_msg],
+            closing_step=True,
+            char_data={"abilities": {"STR": 10}},
+        )
+
+        result = await tools_node(state)
+
+        messages = [m for m in result["messages"] if isinstance(m, ToolMessage)]
+        assert len(messages) == 1
+        assert "closing step" in messages[0].content
+        assert result["dice_results"] == []
+        assert result["operations"][0].payload.outcome == "rejected"
 
 
 class TestToolsNodeRequestDice:

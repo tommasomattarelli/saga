@@ -25,9 +25,9 @@ class GameContext:
 
 
 def _active_tools(world_state: dict) -> set[str]:
-    from app.ai.tools.tool_groups import resolve_active_tools_from_state
+    from app.ai.tools.dm_tools import all_tool_names
 
-    return resolve_active_tools_from_state(world_state)
+    return all_tool_names()
 
 
 async def build_context(

@@ -13,6 +13,10 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 ## [Unreleased]
 
+### Highlights
+
+- [World & DM] Keep the DM's tool set and system prompt stable across steps, so reasoning continues through tool results and the closing rule rides in the dynamic tail.
+
 ### Internal
 
 - Fixed DM wire assembly by merging the dynamic scene block into the player message and refreshing it in place each step, keeping tool results last.

@@ -10,11 +10,11 @@ import structlog
 from langchain_core.messages import ToolMessage
 from pydantic import ValidationError
 
-from app.ai.tools.dm_tools import execute_tool, get_tool
+from app.ai.tools.dm_tools import all_tool_names, execute_tool, get_tool
 from app.core.dm.dice_results import _handle_dice
 from app.core.dm.dm_helpers import get_or_create_segment
 from app.core.dm.game_state import GameState
-from app.core.dm.loop_policy import dm_call_limit, needs_followup, step_tools
+from app.core.dm.loop_policy import dm_call_limit, needs_followup
 from app.core.dm.npc_beat import execute_npc_beat
 from app.core.dm.operation_recorder import OperationRecorder, capture_state
 from app.core.dm.progress import StepProgress
@@ -61,7 +61,7 @@ async def tools_node(state: GameState) -> dict[str, Any]:
         return {}
 
     closing = state.get("closing_step", state["step_count"] >= dm_call_limit(state))
-    allowed = set(state.get("allowed_tools", step_tools(state["world_state"], closing=closing)))
+    allowed = set(state.get("allowed_tools", all_tool_names()))
     preflight_tool_calls(calls, allowed)
 
     original_calls = [{**call, "_position": index} for index, call in enumerate(calls)]
@@ -93,12 +93,22 @@ async def tools_node(state: GameState) -> dict[str, Any]:
         tc_id = tc.get("id", name)
         position = tc["_position"]
 
-        if name not in allowed:
-            note = (
-                "Unknown tool."
-                if get_tool(name) is None
-                else "This tool is unavailable in this step."
+        tool = get_tool(name)
+        if closing and tool is not None and not tool.terminal_safe:
+            note = "This tool is unavailable in the closing step."
+            tool_messages[position] = ToolMessage(content=note, tool_call_id=tc_id, name=name)
+            operations.append(
+                origin="npc" if name == "invoke_npc" else "tool",
+                name=name,
+                arguments=args,
+                outcome="rejected",
+                step=step,
+                result=ErrorResult(description=note, reason="unavailable"),
             )
+            continue
+
+        if name not in allowed:
+            note = "Unknown tool." if tool is None else "This tool is unavailable in this step."
             tool_messages[position] = ToolMessage(content=note, tool_call_id=tc_id, name=name)
             operations.append(
                 origin="npc" if name == "invoke_npc" else "tool",
