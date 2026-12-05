@@ -237,6 +237,10 @@ def render_dm_prompt(
 
     # <scene>
     lines.append("\n<scene>")
+    lines.append(
+        "  This block reflects the current canonical state; it is refreshed after each tool "
+        "result and tool results prevail on any conflict."
+    )
     if position and view.node(position):
         lines.extend(render_location_block(view, position))
     else:
