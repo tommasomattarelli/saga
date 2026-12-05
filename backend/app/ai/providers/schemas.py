@@ -12,6 +12,7 @@ TOOL_CALL_SIGNATURES_KEY = "tool_call_signatures"
 # part can carry one too; it rides message entries under this second key.
 TEXT_SIGNATURE_KEY = "text_thought_signature"
 REASONING_KEY = "reasoning"
+REASONING_DETAILS_KEY = "reasoning_details"
 
 
 @dataclass

@@ -16,6 +16,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Highlights
 
 - [World & DM] Keep the DM's tool set and system prompt stable across steps, so reasoning continues through tool results and the closing rule rides in the dynamic tail.
+- [Memory & AI] Replay the provider's full reasoning details across tool steps without truncating them.
 
 ### Internal
 
