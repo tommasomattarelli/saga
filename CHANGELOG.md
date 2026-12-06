@@ -12,3 +12,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Internal
+
+- Patched npm advisories (Dependabot 204–211): cross-spawn, minimatch, react-router, i18next 24→27; added `npm audit` gate to CI.

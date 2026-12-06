@@ -120,10 +120,14 @@ test("redirects strip custom credentials declared in another JS realm", async (c
 });
 
 test("the parser's matcher rejects hostile glob amplification within a hard limit", async () => {
-  assert.equal(
-    (fromParser("minimatch/package.json") as { version: string }).version,
-    "11.0.5",
-    "Revalidate the parser's minimatch override before changing its version",
+  const minimatchVersion = (
+    fromParser("minimatch/package.json") as { version: string }
+  ).version;
+  const [major, minor, patch] = minimatchVersion.split(".").map(Number);
+  assert.ok(
+    major > 11 ||
+      (major === 11 && (minor > 0 || (minor === 0 && patch >= 8))),
+    `minimatch override ${minimatchVersion} is below the patched 11.0.8`,
   );
   const entry = fromParser.resolve("minimatch");
   const script = `
