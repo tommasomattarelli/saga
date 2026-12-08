@@ -100,6 +100,10 @@ def build_dm_generation_request(
     )
 
 
+# Eval imports this name so both paths share the same production builder.
+dm_wire_request = build_dm_generation_request
+
+
 def generation_tool_declarations(
     allowed_tools: set[str], taxonomy: dict | None = None
 ) -> list[dict[str, object]]:
