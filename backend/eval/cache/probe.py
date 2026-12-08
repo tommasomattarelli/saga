@@ -5,6 +5,7 @@ from pathlib import Path
 from uuid import UUID
 
 from app.ai.providers.local import LocalProvider
+from app.ai.router import get_instance_default
 from eval.cache.plan import MODELS, Plan, build_plan, write_plan
 from eval.cache.report import write_report
 from eval.cache.runner import run_block
@@ -20,7 +21,9 @@ async def main() -> None:
     prepare.add_argument("--model", choices=MODELS, required=True)
     prepare.add_argument("--phase", choices=("identical", "replay"), required=True)
     prepare.add_argument("--run-id", required=True)
-    prepare.add_argument("--max-output-tokens", type=int, default=1024)
+    prepare.add_argument(
+        "--max-output-tokens", type=int, default=get_instance_default().max_tokens
+    )
     prepare.add_argument("--out", type=Path, required=True)
     run = commands.add_parser("run")
     run.add_argument("--out", type=Path, required=True)

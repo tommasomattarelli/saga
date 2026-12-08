@@ -98,11 +98,11 @@ async def test_eval_resolves_personal_configuration_without_mutating_it(monkeypa
 async def test_resume_is_bound_to_checkpoint_model_and_exact_request(monkeypatch, tmp_path):
     from eval.support.live_calls import run_trial
 
-    from app.ai.providers.schemas import AgentResponse
+    from app.ai.generation.generation_contracts import RawGenerationReceipt
     from app.ai.router import ModelConfig
 
     provider = AsyncMock()
-    provider.generate_with_tools.return_value = AgentResponse(text="You set out.")
+    provider.send.return_value = RawGenerationReceipt(text="You set out.")
     generation = (provider, ModelConfig("openrouter", "model:free", 60000))
     ledger = RequestLedger(tmp_path / "ledger.jsonl", budget=3)
     sc = scenario.load("debug-shrine")
@@ -114,7 +114,7 @@ async def test_resume_is_bound_to_checkpoint_model_and_exact_request(monkeypatch
     sc.stimuli["travel_move"].player += " I take a different approach."
     await run_trial(generation, sc, "travel_move", 0, ledger, checkpoint="pr1")
     assert ledger.spent == 3
-    assert provider.generate_with_tools.await_count == 3
+    assert provider.send.await_count == 3
 
 
 async def test_rate_limit_is_recorded_and_pauses_without_retry(monkeypatch, tmp_path):
@@ -125,7 +125,7 @@ async def test_rate_limit_is_recorded_and_pauses_without_retry(monkeypatch, tmp_
     from app.ai.router import ModelConfig
 
     provider = AsyncMock()
-    provider.generate_with_tools.side_effect = openai.RateLimitError(
+    provider.send.side_effect = openai.RateLimitError(
         "Limited",
         response=httpx.Response(429, request=httpx.Request("POST", "https://test")),
         body={},
@@ -142,7 +142,7 @@ async def test_rate_limit_is_recorded_and_pauses_without_retry(monkeypatch, tmp_
         )
     assert ledger.spent == 1
     assert ledger.results()[0].status == "error"
-    provider.generate_with_tools.assert_awaited_once()
+    provider.send.assert_awaited_once()
 
 
 def test_scenario_language_is_the_same_target_the_production_builder_reads():

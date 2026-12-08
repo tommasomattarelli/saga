@@ -62,25 +62,26 @@ def test_coherent_and_conflict_travel_cases_preserve_the_same_mechanical_inputs(
 def test_travel_cases_send_identical_prompt_tools_and_action_but_different_history() -> None:
     from eval.support.live_calls import dm_request
 
+    from app.ai.providers.local import provider_kwargs
     from app.ai.router import ModelConfig
 
     config = ModelConfig("openrouter", "model:free", 60000)
-    coherent = dm_request(scenarios.load("travel-coherent"), "travel_move", config)
-    conflict = dm_request(scenarios.load("travel-conflict"), "travel_move", config)
-    coherent_messages = coherent.pop("messages")
-    conflict_messages = conflict.pop("messages")
+    coherent = provider_kwargs(
+        dm_request(scenarios.load("travel-coherent"), "travel_move", config), "openrouter"
+    )[0]
+    conflict = provider_kwargs(
+        dm_request(scenarios.load("travel-conflict"), "travel_move", config), "openrouter"
+    )[0]
+    coherent_messages = coherent["messages"]
+    conflict_messages = conflict["messages"]
 
-    assert coherent == conflict
+    assert coherent["messages"][0] == conflict["messages"][0]
+    assert coherent["tools"] == conflict["tools"]
     assert coherent_messages != conflict_messages
-    assert (
-        coherent_messages[-1]
-        == conflict_messages[-1]
-        == {
-            "role": "user",
-            "content": "I follow the forest path east toward Thornhaven.",
-        }
-    )
-    assert 'location="Shrine of First Light"' in coherent["system_prompt"]
+    action = "I follow the forest path east toward Thornhaven."
+    assert str(coherent_messages[-1]["content"]).startswith(action)
+    assert str(conflict_messages[-1]["content"]).startswith(action)
+    assert 'location="Shrine of First Light"' in str(coherent_messages[-1]["content"])
     assert any(tool["function"]["name"] == "move_to" for tool in coherent["tools"])
 
 
@@ -102,13 +103,14 @@ def test_long_coherent_travel_is_ten_realistically_sized_turns_with_the_same_inp
     assert [message["role"] for message in long.history] == ["user", "assistant"] * 10
     assert all(1000 <= len(message["content"]) <= 1800 for message in long.history[1::2])
 
+    from app.ai.providers.local import provider_kwargs
+
     config = ModelConfig("openrouter", "model:free", 60000)
-    short_request = dm_request(short, "travel_move", config)
-    long_request = dm_request(long, "travel_move", config)
-    short_messages = short_request.pop("messages")
-    long_messages = long_request.pop("messages")
-    assert short_request == long_request
-    assert short_messages[-1] == long_messages[-1]
+    short_request = provider_kwargs(dm_request(short, "travel_move", config), "openrouter")[0]
+    long_request = provider_kwargs(dm_request(long, "travel_move", config), "openrouter")[0]
+    assert short_request["messages"][0] == long_request["messages"][0]
+    assert short_request["tools"] == long_request["tools"]
+    assert short_request["messages"][-1] == long_request["messages"][-1]
 
 
 def test_empty_scenario_builds_a_prompt_with_the_current_hp_shape() -> None:

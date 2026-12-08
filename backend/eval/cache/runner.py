@@ -3,6 +3,7 @@ import time
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import cast
 from uuid import UUID
 
 import httpx
@@ -104,15 +105,10 @@ async def run_block(plan: Plan, provider: LocalProvider, directory: Path, owner:
             )
             ledger.reserve(attempt)
             try:
-                # Read SDK usage directly: production rejects length-capped prose, this probe doesn't.
                 response = await client.chat.completions.create(
-                    model=payload.model,
-                    messages=payload.wire_messages(),
-                    tools=payload.wire_tools(),
-                    tool_choice="auto",
-                    max_tokens=payload.max_tokens,
+                    **cast(dict[str, object], payload.body()),
                     extra_headers=headers,
-                )
+                )  # type: ignore[call-overload]
                 with usage_scope(role="dm", step=item.step):
                     usage = capture_usage(response, model=plan.model)
                 attempt.usage = [asdict(usage)] if usage is not None else []
