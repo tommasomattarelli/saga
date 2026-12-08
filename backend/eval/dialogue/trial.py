@@ -1,11 +1,10 @@
 import json
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from app.ai.generation.generation_context import generation_context
 from app.ai.npc.npc_director import invoke_single_npc
 from app.ai.npc.npc_outcomes import NPCSilent, NPCSpeaking
-from app.ai.prompts.dm import campaign_prompt_context
 from app.ai.router import ModelConfig
 from app.core.dm.dialogue_composition import (
     clean_narration,
@@ -14,17 +13,16 @@ from app.core.dm.dialogue_composition import (
     register_lines,
     transcript,
 )
-from app.core.dm.dm_nodes import step_system_prompt
 from app.core.dm.npc_context import NPCBeat, PublicNPCResult
 from app.core.npc.dialogue_markers import RESERVED_MARKER, strip_markers
 from app.core.npc.npc_resolver import npcs_at_current_location, resolve_npc
 from eval.dialogue.conversation import run_conversation
-from eval.dialogue.pipeline import initial_state, run_pipeline
+from eval.dialogue.pipeline import run_pipeline
 from eval.dialogue.requests import SuiteProvider
 from eval.probes.actor_probe import actor_arguments
 from eval.probes.probes import PROBES_BY_NAME, grade, language
 from eval.scenario_tools.scenario import Scenario
-from eval.support.live_calls import dm_request
+from eval.support.dm_wire import dm_wire_request_for_eval, scenario_state
 
 
 async def run_case(
@@ -93,11 +91,10 @@ async def run_case(
             },
         }, failed
     probe = "npc_followup" if case in {"npc_followup", "npc_followup_short"} else case
-    request = dm_request(sc, probe, config)
-    state = initial_state(sc, user_id)
-    state["prompt_context"] = campaign_prompt_context(
-        sc.campaign, sc.summary_context, sc.global_summary, sc.recalled_memories(probe)
+    config = replace(
+        config, destination_fingerprint=config.destination_fingerprint or "eval-wire-v1"
     )
+    state = scenario_state(sc, probe, user_id)
     registry = []
     if case in {"npc_followup", "npc_followup_short"}:
         stimulus = sc.stimuli[probe]
@@ -125,12 +122,11 @@ async def run_case(
                 ),
             )
         ]
-        request["messages"][-1]["content"] = (
+        state["messages"][-1]["content"] = (
             f"{lines[0].handle} {stimulus.npc_dialogue}\nDescriptive action/intention: {stimulus.npc_action}"
         )
-    allowed_tools = {tool["function"]["name"] for tool in request["tools"]}
-    request["system_prompt"] = step_system_prompt(state, allowed_tools, False)
-    response = await trace.generate_with_tools(**request)
+    request, _ = dm_wire_request_for_eval(state, config)
+    response = await trace.send(request)
     failed = grade(
         PROBES_BY_NAME[probe],
         strip_markers(response.text),

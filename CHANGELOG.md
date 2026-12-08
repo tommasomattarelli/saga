@@ -16,3 +16,4 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Internal
 
 - Patched npm advisories (Dependabot 204–211): cross-spawn, minimatch, react-router, i18next 24→27; added `npm audit` gate to CI.
+- Reattached LLM-driven eval harnesses to the production DM wire via pure builders and one golden test; the 2026-12-08 cache reports are marked stale.

@@ -59,11 +59,11 @@ class Scenario:
         assertion_type `statement`, no speaker, importance `ordinary`."""
         return tuple(RecalledFact(content=text) for text in self.recall.get(probe_name, ()))
 
-    def messages(self, probe_name: str) -> list[dict]:
+    def messages(self, probe_name: str, *, history: list[dict] | None = None) -> list[dict]:
         """Scenario history, then this probe's turn — with the injected NPC result
         appended for probes that test what happens *after* one."""
         stimulus = self.stimuli[probe_name]
-        messages = list(self.history)
+        messages = list(self.history if history is None else history)
         messages.append({"role": "user", "content": stimulus.player})
 
         if stimulus.npc_dialogue:

@@ -41,7 +41,7 @@ async def test_prepare_is_offline_and_tampered_manifest_cannot_run(
     await probe.main()
     path = tmp_path / "manifest.json"
     raw = json.loads(path.read_text())
-    raw["payloads"]["A"]["system_prompt"] += "changed"
+    raw["payloads"]["A"]["wire"]["model"] = "tampered"
     path.write_text(json.dumps(raw))
     monkeypatch.setattr(
         "sys.argv",

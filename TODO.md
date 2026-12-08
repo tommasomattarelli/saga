@@ -12,9 +12,6 @@
 
 Ordine di ripresa concordato (2026-10-20), prima di nuove funzionalita':
 
-- [ ] **Watchlist cache/reasoning** (baseline 2026-11-30, aggiornata 2026-12-05)
-  cached token, costo e latenza con marker espliciti, e il confronto input con/senza replay del reasoning, restano `UNVERIFIED` — nessuna run live autorizzata. Tool list e system prompt sono ora byte-identici a ogni step e il reasoning e' ri-inviato come `reasoning_details` verbatim: se la hit resta parziale, la causa e' upstream (da confermare col dump opt-in `context.cache.wire_dump`, che scrive request+response in `scratch/wire-dump/`). Trigger: se un confronto causale su OpenRouter non mostra hit aggiuntivi, disattivare `context.cache.enabled`; se `all_turns` alza i token input senza beneficio qualitativo, passare a `context.reasoning.context: current_turn`. Numeri e caveat in `scratch/context-cache-baseline/REPORT.md`; ogni run live richiede autorizzazione owner dedicata.
-
 GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimangono i dettagli del backlog esistente.
 
 ### Harness modelli (backend/eval)

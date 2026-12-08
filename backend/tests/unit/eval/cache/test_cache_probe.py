@@ -19,18 +19,19 @@ async def test_payloads_use_real_tool_effects_without_generation(monkeypatch):
 
     monkeypatch.setattr(LocalProvider, "generate", forbidden)
     monkeypatch.setattr(LocalProvider, "generate_with_tools", forbidden)
-    payloads = await build_payloads(MODELS[0], 1024)
-    again = await build_payloads(MODELS[0], 1024)
+    payloads = await build_payloads(MODELS[0], 60000)
+    again = await build_payloads(MODELS[0], 60000)
     assert payloads == again
-    first, second = payloads["A"], payloads["B"]
-    assert first.max_tokens == second.max_tokens == 1024
-    assert second.messages[:-2] == first.messages
-    assert second.messages[-2]["role"] == "assistant"
-    assert second.messages[-1]["role"] == "tool"
-    assert "[[npc:Aldric:1]]" in second.messages[-1]["content"]
-    assert first.system_prompt != second.system_prompt
-    assert "[[npc:Aldric:1]]" in second.system_prompt
-    assert first.tools == second.tools
+    first, second = payloads["A"].body(), payloads["B"].body()
+    assert first["max_tokens"] == second["max_tokens"] == 60000
+    assert first["tools"] == second["tools"]
+    assert second["messages"][:-3] == first["messages"][:-1]
+    assert second["messages"][-3]["role"] == "user"
+    assert second["messages"][-2]["role"] == "assistant"
+    assert second["messages"][-1]["role"] == "tool"
+    assert "[[npc:Aldric:1]]" in str(second["messages"][-1]["content"])
+    assert "[[npc:Aldric:1]]" in str(second["messages"][-3]["content"])
+    assert "[[npc:Aldric:1]]" not in str(first["messages"][-1]["content"])
 
 
 async def test_matrix_is_eight_calls_and_only_affinity_changes():
@@ -135,8 +136,6 @@ async def test_wire_matches_production_and_live_outputs_never_drive_replay(tmp_p
             base_url="https://openrouter.ai/api/v1",
             http_client=http,
         )
-        await provider.generate_with_tools(**plan.payloads["A"].model_dump())
-        production_body = bodies.pop()
         headers.clear()
         order.clear()
         check_reservations = True
@@ -144,8 +143,10 @@ async def test_wire_matches_production_and_live_outputs_never_drive_replay(tmp_p
         assert provider.client.max_retries == 2
         assert "x-session-id" not in provider.client.default_headers
 
-    assert bodies[0] == production_body
-    assert bodies == [plan.payloads[r.payload].body() for r in plan.requests]
+    for body, item in zip(bodies, plan.requests, strict=True):
+        expected = dict(plan.payloads[item.payload].body())
+        expected.update(expected.pop("extra_body", {}))
+        assert body == expected
     assert headers == [r.session_id for r in plan.requests]
     assert order == ["generation"] * 8 + ["metadata"] * 8
     attempts = RequestLedger(ledger_path).results()

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator, Mapping
-from typing import Literal
+from typing import Literal, cast
 
 import openai
 import structlog
@@ -27,6 +27,52 @@ from app.ai.providers.usage import capture_usage, extract_usage_metadata
 from app.exceptions import AIProviderError
 
 logger = structlog.get_logger()
+
+
+def provider_kwargs(
+    request: GenerationRequest, provider_kind: str
+) -> tuple[dict[str, object], str, str | list[dict[str, object]]]:
+    system_prompt = request.system_prompt
+    if request.format_mode is FormatMode.PROMPT_ONLY:
+        canonical_schema = json.dumps(
+            request.canonical_schema,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        system_prompt += f"\n\nReturn a JSON value matching this schema:\n{canonical_schema}"
+
+    system_content = apply_cache_control(system_prompt, request)
+    messages: list[dict[str, object]] = [
+        {"role": "system", "content": system_content},
+        *strip_provider_metadata(request.messages),
+    ]
+    kwargs: dict[str, object] = {
+        "model": request.model,
+        "messages": messages,
+        "max_tokens": request.output_limit.effective,
+    }
+    if request.format_mode is FormatMode.STRICT_NATIVE:
+        kwargs["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": request.contract.name,
+                "strict": True,
+                "schema": request.wire_schema,
+            },
+        }
+    elif request.format_mode is FormatMode.JSON_MODE:
+        kwargs["response_format"] = {"type": "json_object"}
+
+    tools = request.tool_declarations
+    if tools:
+        kwargs["tools"] = tools
+        kwargs["tool_choice"] = "auto"
+
+    provider_enforced = request.format_mode is not FormatMode.PROMPT_ONLY or bool(tools)
+    if provider_kind == "openrouter" and provider_enforced:
+        kwargs["extra_body"] = {"provider": {"require_parameters": True}}
+    return kwargs, system_prompt, system_content
 
 
 class OpenAICompatibleResponseError(AIProviderError):
@@ -72,46 +118,8 @@ class LocalProvider(AIProvider):
         if request.provider != self.provider_kind:
             raise ValueError("The generation request provider does not match this adapter.")
 
-        system_prompt = request.system_prompt
-        if request.format_mode is FormatMode.PROMPT_ONLY:
-            canonical_schema = json.dumps(
-                request.canonical_schema,
-                ensure_ascii=False,
-                sort_keys=True,
-                separators=(",", ":"),
-            )
-            system_prompt += f"\n\nReturn a JSON value matching this schema:\n{canonical_schema}"
-
-        system_content = apply_cache_control(system_prompt, request)
-        messages: list[dict[str, object]] = [
-            {"role": "system", "content": system_content},
-            *strip_provider_metadata(request.messages),
-        ]
-        kwargs: dict[str, object] = {
-            "model": request.model,
-            "messages": messages,
-            "max_tokens": request.output_limit.effective,
-        }
-        if request.format_mode is FormatMode.STRICT_NATIVE:
-            kwargs["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": request.contract.name,
-                    "strict": True,
-                    "schema": request.wire_schema,
-                },
-            }
-        elif request.format_mode is FormatMode.JSON_MODE:
-            kwargs["response_format"] = {"type": "json_object"}
-
-        tools = request.tool_declarations
-        if tools:
-            kwargs["tools"] = tools
-            kwargs["tool_choice"] = "auto"
-
-        provider_enforced = request.format_mode is not FormatMode.PROMPT_ONLY or bool(tools)
-        if self.provider_kind == "openrouter" and provider_enforced:
-            kwargs["extra_body"] = {"provider": {"require_parameters": True}}
+        kwargs, system_prompt, system_content = provider_kwargs(request, self.provider_kind)
+        messages = cast(list[dict[str, object]], kwargs["messages"])
 
         client = self.client.with_options(max_retries=0)
         try:

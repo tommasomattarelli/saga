@@ -21,9 +21,9 @@ from eval.probes.probes import PROBES_BY_NAME, grade
 from eval.scenario_tools.scenario import Scenario
 
 
-def initial_state(sc: Scenario, user_id: uuid.UUID) -> GameState:
+def initial_state(sc: Scenario, user_id: uuid.UUID, probe: str = "npc_speaks") -> GameState:
     return {
-        "player_action": sc.stimuli["npc_speaks"].player,
+        "player_action": sc.stimuli[probe].player,
         "campaign_id": "non-persisting-evaluation",
         "user_id": str(user_id),
         "messages": raw_history_to_lc(
@@ -31,7 +31,7 @@ def initial_state(sc: Scenario, user_id: uuid.UUID) -> GameState:
                 *sc.history,
                 {
                     "role": "user",
-                    "content": sc.stimuli["npc_speaks"].player,
+                    "content": sc.stimuli[probe].player,
                 },
             ]
         ),
@@ -64,7 +64,7 @@ def initial_state(sc: Scenario, user_id: uuid.UUID) -> GameState:
             sc.campaign,
             sc.summary_context,
             sc.global_summary,
-            sc.recalled_memories("npc_speaks"),
+            sc.recalled_memories(probe),
         ),
         "model_config": {},
     }

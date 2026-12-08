@@ -8,8 +8,9 @@ import pytest
 from eval.dialogue.cases import scenario_for
 from eval.dialogue.trial import run_case
 
+from app.ai.generation.generation_contracts import RawGenerationReceipt
 from app.ai.npc.npc_outcomes import NPCSpeaking
-from app.ai.providers.schemas import AgentResponse
+from app.ai.providers.local import provider_kwargs
 from app.ai.router import ModelConfig
 
 
@@ -19,27 +20,19 @@ async def test_followup_uses_runtime_reminder_and_reports_raw_vs_clean_echo(
 ):
     sc = scenario_for(case_name)
     line = sc.stimuli["npc_followup"].npc_dialogue
-    response = AgentResponse(f'[[npc:Aldric:1]] "{line}"\n\nThe elder nods.')
-    trace = SimpleNamespace(
-        generate_with_tools=AsyncMock(return_value=response), count=1, errors=False
-    )
-    monkeypatch.setattr(
-        dialogue_trial,
-        "dm_request",
-        lambda *_: {
-            "system_prompt": "legacy prompt",
-            "messages": [{"role": "user", "content": "player"}],
-            "tools": [{"function": {"name": "invoke_npc"}}],
-        },
-    )
+    response = RawGenerationReceipt(text=f'[[npc:Aldric:1]] "{line}"\n\nThe elder nods.')
+    trace = SimpleNamespace(send=AsyncMock(return_value=response), count=1, errors=False)
     data, _ = await run_case(
         case_name, sc, trace, ModelConfig("openrouter", "m:free", 1000), uuid.uuid4()
     )
-    sent = trace.generate_with_tools.await_args.kwargs
-    assert "language reminder" in sent["system_prompt"].casefold()
-    assert "[[npc:Aldric:1]]" in sent["system_prompt"]
-    assert '"completed_beats": [{"step": 0, "actors": ["Aldric"]}]' in sent["system_prompt"]
-    assert line in sent["messages"][-1]["content"]
+    sent = provider_kwargs(trace.send.await_args.args[0], "openrouter")[0]
+    messages = sent["messages"]
+    assert isinstance(messages, list)
+    tail = str(next(m["content"] for m in reversed(messages) if m["role"] == "user"))
+    assert "language reminder" in tail.casefold()
+    assert "[[npc:Aldric:1]]" in tail
+    assert '"completed_beats": [{"step": 0, "actors": ["Aldric"]}]' in tail
+    assert line in str(messages[-1]["content"])
     assert data["metrics"]["raw_echo_exact"] == 1
     assert data["metrics"]["final_echo_exact"] == 0
     assert data["metrics"]["echo_guard_removals"] == 1

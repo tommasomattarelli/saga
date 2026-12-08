@@ -26,6 +26,7 @@ from eval.support.live_calls import (
     run_trial,
     validate_free_models,
 )
+from eval.support.provider_trace import generation_request_evidence
 
 
 def sample_identity(row: Attempt) -> tuple[str, str]:
@@ -128,7 +129,7 @@ async def main() -> None:
                     continue
                 request = dm_request(sc, probe, get_instance_default())
                 print(
-                    f"{sc.name} / {probe}: {len(json.dumps(request))} request chars; language={sc.language}"
+                    f"{sc.name} / {probe}: {len(json.dumps(generation_request_evidence(request)))} request chars; language={sc.language}"
                 )
         return
     if not all([args.user, args.ledger, args.budget, args.checkpoint]):
