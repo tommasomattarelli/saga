@@ -106,7 +106,7 @@ Repository skills live in `.agents/skills/`. Invoke them through the active harn
 - **Body**: only when the *why* isn't obvious from the subject — 1–3 short lines. Substantial rationale goes in an ADR, not the commit body.
 - **Never** add co-author trailers (`Co-Authored-By`, tool attribution, etc.). Plain messages only.
 - One logical change per commit (standard 10).
-- **Granularity**: a commit is one *logical* unit (a module + its tests, world content, docs) — not one *small* unit. Never a sprint-wide mega-commit, and never a commit for two lines either: a branch should land in **six or seven commits at most**. If it wants more, the branch is doing more than one reviewable thing and should be split.
+- **Granularity**: a commit is one *logical* unit — a module with its tests, a coherent fix, a docs unit — not one *small* unit and not a sprint-wide mega-commit. Prefer several small, reviewable commits over a single +1000/−300 diff: a large commit hides review. A branch should stay reviewable; if it grows past ~10 commits, check that you are not mixing unrelated work or committing intermediate test-first steps — group same-logic commits with an interactive rebase before review instead of splitting one decision into many tiny commits.
 - **Amend, don't stack**: a fix to work already committed on the branch — a forgotten file, a typo, a lint fix — is an `--amend` to the commit that owns it, not a new one. Follow-up commits are for genuinely new logical units. (Amending is safe here: branches are pushed by one person and reviewed as a whole.)
 
 ## Issue Convention

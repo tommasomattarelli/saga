@@ -2,12 +2,21 @@
 
 The evaluation harnesses measure prompt and dialogue behavior against controlled
 scenarios. They are operator tools, not part of the application runtime. Run the
-commands below from `backend/`.
+commands below from `backend/`, either through the module named in each command or
+through `python -m eval.cli <harness> …`.
+
+Every harness that sends a DM request builds it through the production wire
+builder (`app/core/dm/dm_generation.py`) and the pure provider kwargs helper
+(`app/ai/providers/local.py`); `tests/unit/eval/test_dm_wire_fidelity.py` pins the
+two paths to the same body. Grading stays deterministic; an LLM judge is a
+separate future decision. Evidence captured before that alignment is not
+decision-grade for the current production wire.
 
 ## Layout
 
 | Path | Responsibility |
 |---|---|
+| `eval/cli.py` | Single entry point: `python -m eval.cli <harness> …` dispatches to the modules below without merging their budgets or manifests |
 | `eval/dialogue/` | Multi-turn dialogue suite and trial orchestration |
 | `eval/probes/` | Reusable checks and bounded actor probes |
 | `eval/scenario_tools/` | Scenario loading and offline transcript build |
@@ -219,7 +228,9 @@ variant quality, recall effectiveness, ADR acceptance or permission to merge mai
 ## OpenRouter cache diagnostic
 
 This diagnostic is separate from the narrative suite. It builds real DM prompts
-from `debug-thornhaven` and makes no NPC generation. One invocation handles one
+from `debug-thornhaven` through the production wire builder and makes no NPC
+generation. Bodies carry the production tool declarations, prompt-only contract
+and `max_tokens`; the 1024-token probe cap is gone. One invocation handles one
 model and one phase, with exactly eight generation requests; there is no
 automatic retry, next phase or next model. Review after each block before
 starting another:
@@ -243,4 +254,6 @@ cache warmth is unknown, the shared regime can benefit from earlier requests,
 and different session IDs are routing keys rather than isolated cache slots.
 The probe does not measure live NPC interleaving, background memory calls or
 causal cache benefit. Missing usage or provider metadata remains unknown, not a
-zero or a confirmed cache hit.
+zero or a confirmed cache hit. Evidence captured before the wire alignment —
+including `scratch/cache-diagnostic/2026-12-08-*` — measures an older body shape
+and must not be used to change production cache or reasoning settings.
