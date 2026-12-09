@@ -13,6 +13,10 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 ## [Unreleased]
 
+### Highlights
+
+- [Gameplay] DM now names the player canonically in attack tool arguments, avoiding phantom NPC targets (#122).
+
 ### Internal
 
 - Patched npm advisories (Dependabot 204–211): cross-spawn, minimatch, react-router, i18next 24→27; added `npm audit` gate to CI.
