@@ -1,6 +1,6 @@
 # ADR 0024 — Eval harness wire fidelity
 
-- **Status**: Proposed (owner interview closed 2026-12-08; implementation not started)
+- **Status**: **Accepted** — owner-confirmed closed 2026-12-10; implementation shipped in PR #134 with both stacks green. The 2026-12-08 cache reports remain stale (M).
 - **Date**: 2026-12-08
 - **Context items / sources**: ADR 0018 (BYOAK per-user configuration), ADR 0019 (no two synchronized copies of a contract), ADR 0021 (no handwritten second schema of truth), ADR 0022/0023 (cache and graph evidence), `backend/eval/README.md`, `saga.config.yaml`, the two read-only code maps produced in this interview, and the 2026-12-08 cache probe evidence under `scratch/cache-diagnostic/`.
 
@@ -159,6 +159,8 @@ Work happens on `refactor/eval-wire-fidelity`, never on `main`, in twelve small 
 | N | ADR Proposed + TODO; CHANGELOG at commit | Decided |
 | O | `$ponytail full`, no unnecessary new tests, minimal LOC | Decided |
 | P | Branch and commit count | Decided — `refactor/eval-wire-fidelity`, 12 granular commits, docs first |
+
+**Sn note (2026-12-10, owner).** This ADR is accepted and closed: PR #134 attached every LLM-driven eval harness to the production wire and added the golden equality test, with backend and frontend checks green. Decision N records the design-time state; decision M still holds — the 2026-12-08 cache reports were not rerun.
 
 ## 7. Implementation plan
 
