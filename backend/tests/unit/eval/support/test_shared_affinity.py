@@ -77,7 +77,7 @@ async def test_smoke_cli_shares_checkpoint_model_identity_across_all_trials(
 
     original, requests = provider
 
-    async def resolve(owner, model):
+    async def resolve(owner, model, allow_paid=False):
         return original, ModelConfig(
             "openrouter",
             model,

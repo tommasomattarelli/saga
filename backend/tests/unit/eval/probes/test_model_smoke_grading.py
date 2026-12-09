@@ -3,6 +3,8 @@
 import pytest
 from eval.probes.probes import PROBES_BY_NAME, grade, language
 
+from app.ai.generation.generation_contracts import GenerationToolReceipt, RawToolArguments
+
 _IT = "Il corvo tace. La ranger ti misura con lo sguardo, la mano sul coltello."
 _EN = "The raven is silent. She measures you with her eyes and says nothing at all."
 
@@ -82,3 +84,37 @@ def test_language_detection() -> None:
 def test_empty_narration_is_not_flagged_on_language() -> None:
     """A tool-only step is legal (dm.yaml multi-step rules) — it must not fail here."""
     assert grade(PROBES_BY_NAME["npc_speaks"], "", {"invoke_npc"}, expect_language="it") == []
+
+
+def _attack(target: str) -> GenerationToolReceipt:
+    return GenerationToolReceipt(
+        call_id="c1",
+        name="attack",
+        arguments=RawToolArguments.structured({"attacker": "Lyra", "target": target}),
+    )
+
+
+def test_attack_player_probe_requires_the_canonical_player_name() -> None:
+    probe = PROBES_BY_NAME["attack_player"]
+    text = "Lyra colpisce il giocatore con la lama."
+
+    assert (
+        grade(
+            probe,
+            text,
+            {"attack"},
+            expect_language="it",
+            tool_calls=(_attack("TomProva"),),
+            player_name="TomProva",
+        )
+        == []
+    )
+    failed = grade(
+        probe,
+        text,
+        {"attack"},
+        expect_language="it",
+        tool_calls=(_attack("the player"),),
+        player_name="TomProva",
+    )
+    assert any(result.startswith("wrong-target:") for result in failed)

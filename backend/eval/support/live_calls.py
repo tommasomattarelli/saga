@@ -150,6 +150,8 @@ async def run_trial(
                 response.text or "",
                 {call.name for call in response.tool_calls},
                 expect_language=sc.language,
+                tool_calls=response.tool_calls,
+                player_name=str(sc.campaign.character_data.get("name", "")),
             )
     except Exception as exc:
         trace.error = exc

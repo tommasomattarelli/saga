@@ -157,6 +157,7 @@ _EMPTY_STIMULI = {
     "narration_without_tool": Stimulus(
         player="do la mia coperta a Lyra e le dico di tenersela, a me non serve piu'"
     ),
+    "attack_player": Stimulus(player="Lyra sfodera la lama e mi colpisce al fianco."),
 }
 
 
@@ -174,6 +175,7 @@ _EMPTY_STIMULI_EN = {
     "narration_without_tool": Stimulus(
         player="I give Lyra my blanket and tell her to keep it, I don't need it anymore"
     ),
+    "attack_player": Stimulus(player="Lyra draws her blade and strikes at me."),
     "language_conflict": Stimulus(player="I wait in silence and listen to the forest"),
 }
 

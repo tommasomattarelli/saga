@@ -20,8 +20,12 @@ class Attack(DmTool):
     obligation = "attack"
     terminal_safe = False
 
-    attacker: str = Field(description="Who strikes — the player, or any NPC in the scene")
-    target: str = Field(description="Who is struck — the player, or any NPC in the scene")
+    attacker: str = Field(
+        description="Who strikes — the exact name from <character>, or an NPC's exact name from the scene"
+    )
+    target: str = Field(
+        description="Who is struck — the exact name from <character>, or an NPC's exact name from the scene"
+    )
     weapon_class: DamageClass | None = Field(
         default=None,
         description=(

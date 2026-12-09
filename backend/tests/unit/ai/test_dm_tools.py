@@ -38,6 +38,14 @@ def test_schema_openai_format():
     assert "attacker" in schema["function"]["parameters"]["properties"]
 
 
+def test_attack_requires_exact_names_for_both_combatants():
+    properties = Attack.to_openai_schema()["function"]["parameters"]["properties"]
+    for side in ("attacker", "target"):
+        description = properties[side]["description"]
+        assert "exact name" in description
+        assert "the player" not in description.lower()
+
+
 def test_generation_tool_schemas_preserve_canonical_constraints_and_defaults():
     from app.core.dm.dm_generation import generation_tool_declarations
 

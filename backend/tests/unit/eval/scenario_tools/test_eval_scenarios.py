@@ -25,6 +25,12 @@ def test_reconstructed_scenario_is_labelled_and_moves_the_player() -> None:
     assert "npc_speaks" not in sc.unsupported
 
 
+def test_empty_scenarios_have_an_attack_player_stimulus() -> None:
+    assert "attack_player" not in scenarios.load("empty").unsupported
+    assert "attack_player" not in scenarios.load("empty-conflict").unsupported
+    assert "attack_player" not in scenarios.load("empty-conflict-it").unsupported
+
+
 def test_overlay_inherits_the_captured_state_and_moves_only_its_language() -> None:
     base = scenarios.load("debug-thornhaven")
     overlay = scenarios.load("debug-thornhaven-it")
