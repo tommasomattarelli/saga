@@ -24,6 +24,7 @@ from eval.support.live_calls import (
     dm_request,
     resolve_eval_generation,
     run_trial,
+    validate_eval_models,
     validate_free_models,
 )
 from eval.support.provider_trace import generation_request_evidence
@@ -106,6 +107,7 @@ async def main() -> None:
         "--user", help="owner UUID; profile and credential are resolved without changing settings"
     )
     parser.add_argument("--provider", default="openrouter", choices=["openrouter"])
+    parser.add_argument("--allow-paid-model", action="append", default=[], metavar="MODEL_ID")
     parser.add_argument("--ledger")
     parser.add_argument("--budget", type=int)
     parser.add_argument("--checkpoint")
@@ -144,10 +146,15 @@ async def main() -> None:
                 parser.error(
                     "Session affinity changed; use a fresh checkpoint instead of resuming historical calls."
                 )
-    await validate_free_models(args.models)
+    if args.allow_paid_model:
+        await validate_eval_models(args.models, paid_models=set(args.allow_paid_model))
+    else:
+        await validate_free_models(args.models)
     try:
         for model in args.models:
-            generation = await resolve_eval_generation(uuid.UUID(args.user), model)
+            generation = await resolve_eval_generation(
+                uuid.UUID(args.user), model, allow_paid=model in args.allow_paid_model
+            )
             for sc in scenarios:
                 for probe in selected:
                     if probe != "actor_language" and probe in sc.unsupported:
