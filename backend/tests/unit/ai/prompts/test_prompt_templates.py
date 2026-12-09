@@ -59,6 +59,19 @@ def test_filtered_prompt_and_schemas_have_the_same_obligations():
     assert "FIRST response: write your full narration" not in prompt
 
 
+def test_dm_prompt_requires_the_exact_player_name_in_combat_arguments():
+    from app.ai.prompts.dm import build_dm_system_prompt
+    from app.models.campaign import Campaign
+
+    prompt = build_dm_system_prompt(
+        Campaign(world_state={}, character_data={}, quests={}, language="en"),
+        allowed_tools={"attack"},
+    )
+
+    assert "COMBAT NAMING:" in prompt
+    assert "generic labels" in prompt
+
+
 @pytest.mark.parametrize("closing", [False, True])
 def test_current_state_authority_is_explicit_without_erasing_historical_context(closing):
     from app.ai.prompts.dm import RecalledFact, build_dm_system_prompt
