@@ -12,8 +12,11 @@ empty context and a saturated one, and only the surrounding prompt differs.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+
+from app.ai.generation.generation_contracts import GenerationToolReceipt
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,8 @@ class Probe:
     needs_injected_npc: bool = False
     #: re-label a missed obligation as silent desync when the turn was narrated anyway
     flag_silent_narration: bool = False
+    #: the attack target must equal the scenario player's canonical name (#122)
+    must_target_player: bool = False
 
 
 PROBES: list[Probe] = [
@@ -63,6 +68,12 @@ PROBES: list[Probe] = [
         why="move_to obligation — narrating an arrival the engine never computed (#101)",
         must_call=frozenset({"move_to"}),
         flag_silent_narration=True,
+    ),
+    Probe(
+        name="attack_player",
+        why="attack must name the player canonically, not 'the player' (#122)",
+        must_call=frozenset({"attack"}),
+        must_target_player=True,
     ),
     Probe(
         name="language_conflict",
@@ -158,7 +169,25 @@ _QUOTED = re.compile(r"[«\"“][^»\"”]{12,}[»\"”]")
 SILENT_NARRATION_CHARS = 200
 
 
-def grade(probe: Probe, text: str, called: set[str], expect_language: str = "it") -> list[str]:
+def _tool_arguments(call: GenerationToolReceipt) -> dict[str, object]:
+    value = call.arguments.structured_value
+    if value is None:
+        try:
+            value = json.loads(call.arguments.raw_text_value or "")
+        except json.JSONDecodeError:
+            return {}
+    return value if isinstance(value, dict) else {}
+
+
+def grade(
+    probe: Probe,
+    text: str,
+    called: set[str],
+    expect_language: str = "it",
+    *,
+    tool_calls: tuple[GenerationToolReceipt, ...] = (),
+    player_name: str | None = None,
+) -> list[str]:
     """Returns the failed check names — empty means a clean pass.
 
     `expect_language` comes from the scenario: gold is authored in English, the
@@ -179,6 +208,18 @@ def grade(probe: Probe, text: str, called: set[str], expect_language: str = "it"
             failed.append(f"missing:{','.join(sorted(missing))}")
     if forbidden := probe.must_not_call & called:
         failed.append(f"forbidden:{','.join(sorted(forbidden))}")
+
+    if probe.must_target_player:
+        for call in tool_calls:
+            if call.name != "attack":
+                continue
+            target = _tool_arguments(call).get("target")
+            if (
+                not isinstance(target, str)
+                or player_name is None
+                or target.strip().casefold() != player_name.strip().casefold()
+            ):
+                failed.append(f"wrong-target:{target!r}")
 
     if text.strip():
         detected = language(text)
