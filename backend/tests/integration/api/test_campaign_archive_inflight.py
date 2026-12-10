@@ -67,7 +67,7 @@ async def test_archive_and_save_remain_valid_during_first_action_after_restore(
         assert completed.status_code == 200, completed.text
 
 
-async def test_archive_preserves_empty_continuations_and_claimed_number_gaps(
+async def test_archive_preserves_empty_continuations_after_interruption(
     auth_client,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -110,4 +110,4 @@ async def test_archive_preserves_empty_continuations_and_claimed_number_gaps(
     assert response.status_code == 200, response.text
     archive = response.json()
     assert len(archive["continuations"]) == 3
-    assert {turn["turn_number"] for turn in archive["turns"]} == {1, 3}
+    assert {turn["turn_number"] for turn in archive["turns"]} == {1, 2}

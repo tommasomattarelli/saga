@@ -215,6 +215,12 @@ async def interrupt_action(claim: ActionClaim, message: str) -> None:
             request.execution_token = request.execution_expires_at = None
             if campaign.active_action_request_id == claim.request_id:
                 campaign.active_action_request_id = None
+                if (
+                    campaign.turn_number == request.claimed_turn_number
+                    and campaign.active_head_turn_id == claim.starting_head_turn_id
+                ):
+                    # A reserved number with no committed turn must not advance the visible counter.
+                    campaign.turn_number -= 1
             await db.commit()
 
 

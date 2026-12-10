@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import func, select
 
+from app.exceptions import ValidationError
 from app.models.campaign import Campaign, Difficulty
 from app.models.turn import Turn
 from app.models.turn_request import TurnRequest
@@ -133,6 +134,31 @@ async def test_load_fences_inflight_action_and_historical_replay(
     campaign = await db_session.get(Campaign, UUID(campaign_id), populate_existing=True)
     assert campaign is not None and campaign.active_head_turn_id is None
     assert campaign.context_epoch == 1 and campaign.turn_number == 0
+    assert await db_session.scalar(select(func.count()).select_from(Turn)) == 0
+
+
+async def test_failed_before_generation_releases_the_claimed_turn_number(
+    auth_client,
+    db_session,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    campaign_id, body = await campaign_and_action(auth_client)
+
+    def fail_generation(*args, **kwargs):
+        raise ValidationError("Add a personal key for `google`.")
+
+    monkeypatch.setattr("app.api.turns.validate_user_generation", fail_generation)
+    response = await auth_client.post(f"/api/campaigns/{campaign_id}/action", json=body)
+
+    assert response.status_code == 422
+    campaign = await db_session.get(Campaign, UUID(campaign_id), populate_existing=True)
+    assert campaign is not None
+    assert campaign.turn_number == 0 and campaign.active_action_request_id is None
+    request = await db_session.scalar(
+        select(TurnRequest).where(TurnRequest.request_id == UUID(body["request_id"]))
+    )
+    assert request is not None
+    assert request.state == "interrupted" and request.claimed_turn_number == 1
     assert await db_session.scalar(select(func.count()).select_from(Turn)) == 0
 
 
