@@ -112,7 +112,7 @@ async def test_missing_credentials_interrupt_claim_without_persisting_a_turn(
     assert "key" in response.json()["detail"].lower()
     campaign = await db_session.get(Campaign, uuid.UUID(campaign_id), populate_existing=True)
     assert campaign is not None
-    assert campaign.turn_number == 1
+    assert campaign.turn_number == 0
     assert campaign.active_action_request_id is None
     request = await db_session.get(TurnRequest, uuid.UUID(body["request_id"]))
     assert request is not None and request.state == "interrupted"

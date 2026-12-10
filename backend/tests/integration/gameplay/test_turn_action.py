@@ -84,7 +84,7 @@ async def test_dm_graph_failure_returns_500_without_persisting_turn(auth_client,
         == 0
     )
     campaign = await db_session.get(Campaign, uuid.UUID(campaign_id), populate_existing=True)
-    assert campaign is not None and campaign.turn_number == 1
+    assert campaign is not None and campaign.turn_number == 0
     request = await db_session.get(TurnRequest, uuid.UUID(body["request_id"]))
     assert request is not None and request.state == "interrupted"
 
