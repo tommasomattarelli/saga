@@ -16,6 +16,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Highlights
 
 - [Gameplay] DM now names the player canonically in attack tool arguments, avoiding phantom NPC targets (#122).
+- [World & DM] Prompt now weaves actor lines into scene prose and forbids re-narrating an attempt or predicting results (#124).
 - [API] Interrupted actions no longer consume a turn number (#120).
 
 ### Internal
