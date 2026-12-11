@@ -193,9 +193,6 @@ GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimang
 - [ ] **LangSmith: stato completo vs payload**
   distinguere nelle tracce lo stato completo passato ai nodi LangGraph (`world_state` e `world_baseline`) dal payload effettivamente inviato al modello; verificare i prompt reali, non inferirli dalla vista dello stato
 
-- [ ] **Deliberation sul midturn nel reasoning** (2026-12-05, bassa priorita', solo tuning)
-  il modello a volte spende reasoning per decidere se narrare prima del tool result o chiamare il tool; il testo non finisce al giocatore, ma con il replay quei token tornano come input. Il prompt dice solo `RESULT-AWARE NARRATION: Before a tool result you may describe the current scene and an attempt...`: rendere esplicito nel tuning pass se uno step con tool debba emettere solo tool call e lasciare la prosa dopo il risultato. Nessun cambiamento ora.
-
 - [ ] **Slop-buster**
   lista parole/n-gram in saga.config.yaml + check post-prosa nel DM (qualita' prosa = pillar) [ai_rpg]
 
@@ -286,6 +283,9 @@ GUI, mappa, avatar e OAuth restano successivi alla stabilizzazione; sotto rimang
 
 - [ ] **narrative-probe v2**
   per valutare la qualita' narrativa dei modelli in uso [otgm] — `model_smoke.py` misura gia' la compliance ai tool.
+
+- [ ] **Eval turno reale su DB di test** (2026-12-11)
+  riprogettazione: replay di turni completi contro il DB di test, non step isolati come `model_smoke.py` e non `GameState` in memoria come `eval/dialogue/`; `eval/integrated_memory/` copre solo la memoria. Attaccare API autenticata e grafo di produzione con campagna effimera, catturando `narration_segments`, tool receipt e stato finale, e giudicare prosa e raccordo NPC con review umana (nessun judge LLM senza una decisione dedicata). Partire da baseline multiple — turno parlato, attacco, tool multi-step — e confrontare modelli free e paid con ledger e budget espliciti. Serve ADR prima di scrivere l'harness.
 
 - [ ] **LLM-fixture-file**
   per test end-to-end deterministici [ai_rpg]
