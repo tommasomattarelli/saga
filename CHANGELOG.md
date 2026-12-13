@@ -16,5 +16,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 ### Highlights
 
 - [World & DM] DM prompt now forbids first-person narration and NPC handles that no actor result issued.
-- [World & DM] NPC presence, dialogue routing and campaign language verified compliant on the current model suite (#51, #52, #53, #108).
+- [World & DM] Campaign-language compliance verified across the current model suite (#51).
+- [World & DM] Actor dialogue routing and no-paraphrase contracts verified across the current model suite (#52, #53).
+- [World & DM] NPCs listed as present are no longer declared absent in the eval baseline (#108).
 - [World & DM] Actor tool obligations no longer show literal call syntax in the prompt, so calls are not copied into prose (#138).
