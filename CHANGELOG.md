@@ -12,3 +12,8 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Highlights
+
+- [World & DM] DM prompt now forbids first-person narration and NPC handles that no actor result issued.
+- [World & DM] NPC presence, dialogue routing and campaign language verified compliant on the current model suite (#51, #52, #53, #108).

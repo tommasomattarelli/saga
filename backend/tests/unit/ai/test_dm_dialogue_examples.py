@@ -71,6 +71,8 @@ def test_step_prose_contract_and_actor_line_weaving_are_in_dm_core() -> None:
     assert "prose is optional and never replaces a required call" in core
     assert "Do not predict outcomes and do not re-describe an attempt" in core
     assert "Never repeat the player's exact words" in core
+    assert "Never narrate in the first person" in core
+    assert "Example 5: handles come only from actor results" in core
     assert "Adjacent handles are acceptable only for instantaneous beats" in core
     assert "Example 4: weaving three lines from one actor" in core
     assert "GOOD DM: Lyra studies the menhir" in core
