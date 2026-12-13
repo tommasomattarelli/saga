@@ -56,6 +56,7 @@ def test_actor_tool_obligation_keeps_call_policy_without_duplicating_placement_e
 
     assert "parallel beat" in obligation and "subsequent beat" in obligation
     assert "Example exchange:" in obligation
+    assert "invoke_npc(name=" not in obligation
     assert "Intentional silence is valid" in obligation
     assert "without retrying" in obligation
     assert "Example 1: placement" not in obligation
