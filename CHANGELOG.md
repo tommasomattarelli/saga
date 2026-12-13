@@ -12,3 +12,11 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 `[Unreleased]` is reset; this root file keeps only `[Unreleased]`.
 
 ## [Unreleased]
+
+### Highlights
+
+- [World & DM] DM prompt now forbids first-person narration and NPC handles that no actor result issued.
+- [World & DM] Campaign-language compliance verified across the current model suite (#51).
+- [World & DM] Actor dialogue routing and no-paraphrase contracts verified across the current model suite (#52, #53).
+- [World & DM] NPCs listed as present are no longer declared absent in the eval baseline (#108).
+- [World & DM] Actor tool obligations no longer show literal call syntax in the prompt, so calls are not copied into prose (#138).
