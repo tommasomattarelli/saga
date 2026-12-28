@@ -88,7 +88,8 @@ class InvokeNpc(DmTool):
             "of the player has not genuinely changed). Emit all independent NPC calls "
             "together in one response (one beat). Dependent reactions belong to a later beat. "
             "Copy the returned placement handles into your next narration; actions do not "
-            "themselves execute mechanics."
+            "themselves execute mechanics. Do not also call change_npc_psychology for the "
+            "same event, in this step or a later one: the actor owns that update."
         )
 
     @classmethod

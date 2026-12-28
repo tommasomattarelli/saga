@@ -15,7 +15,7 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 ### Highlights
 
-- [World & DM] NPC psychology now reflects meaningful aggression and stays unchanged on routine exchanges (#100).
+- [World & DM] NPC psychology now reflects meaningful aggression once per event and stays unchanged on routine exchanges (#100).
 
 ### Internal
 

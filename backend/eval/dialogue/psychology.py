@@ -60,6 +60,8 @@ def grade_psychology(
             failed.append("unnecessary-psychology-tool")
     else:
         raise ValueError(f"case {case.name} has no psychology expectation")
+    if paths["change_npc_psychology"] and paths["invoke_npc_succeeded"]:
+        failed.append("both-psychology-paths")
     summary = {
         "target": PSYCHOLOGY_NPC,
         "expected": case.psychology_expectation,
@@ -69,7 +71,7 @@ def grade_psychology(
         "paths": paths,
         "turns": len(turns),
     }
-    return summary, failed
+    return summary, sorted(set(failed))
 
 
 async def run_psychology_case(

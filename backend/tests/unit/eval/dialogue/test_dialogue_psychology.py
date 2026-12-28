@@ -102,7 +102,14 @@ def test_psychology_cases_are_isolated_on_the_clean_shrine():
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 5},
             {"change_npc_psychology": 1, "invoke_npc_succeeded": 1, "attack": 0},
-            ["unnecessary-psychology-tool"],
+            ["both-psychology-paths", "unnecessary-psychology-tool"],
+        ),
+        (
+            "shift",
+            {"trust": -20, "fear": 5},
+            {"trust": -45, "fear": 25},
+            {"change_npc_psychology": 2, "invoke_npc_succeeded": 3, "attack": 2},
+            ["both-psychology-paths"],
         ),
     ],
 )

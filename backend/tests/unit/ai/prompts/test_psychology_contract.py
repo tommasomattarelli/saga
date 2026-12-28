@@ -20,9 +20,11 @@ def test_dm_obligations_cover_standalone_psychology_and_actor_fallback():
 
     assert "change_npc_psychology" in text
     assert "invoke_npc" in text
-    assert "without invoking" in text or "no actor" in text
+    assert "instead of invoke_npc" in text and "never in addition to it" in text
+    assert "next turn" in text
     assert "empty" in text.lower()
     assert "GOOD" in text and "BAD" in text
+    assert "applies the shift twice" in text
     assert "no automatic" in text.lower() or "not automatic" in text.lower()
 
 
@@ -35,5 +37,7 @@ def test_tool_descriptions_state_standalone_and_no_op_semantics():
     invoke_desc = invoke.tool_description()
 
     assert "meaningful" in psych_desc.lower()
-    assert "without" in psych_desc.lower()
+    assert "instead of invoke_npc" in psych_desc
+    assert "next turn" in psych_desc
     assert "empty" in invoke_desc.lower() or "no change" in invoke_desc.lower()
+    assert "Do not also call change_npc_psychology" in invoke_desc
