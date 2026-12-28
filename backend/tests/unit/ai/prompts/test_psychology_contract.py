@@ -22,6 +22,7 @@ def test_dm_obligations_cover_standalone_psychology_and_actor_fallback():
     assert "invoke_npc" in text
     assert "instead of invoke_npc" in text and "never in addition to it" in text
     assert "next turn" in text
+    assert "already applied by the actor" in text
     assert "empty" in text.lower()
     assert "GOOD" in text and "BAD" in text
     assert "applies the shift twice" in text

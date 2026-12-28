@@ -132,6 +132,11 @@ async def execute_npc_beat(
             note = f"{event.npc_name} intentionally remains silent."
         if result.action:
             note += f"\nDescriptive action/intention: {result.action}"
+        changes = ", ".join(f"{axis} {delta:+d}" for axis, delta in result.axis_changes.items())
+        note += (
+            f"\nApplied psychology changes: {changes or 'none'}. "
+            "Do not call change_npc_psychology for this same event."
+        )
         notes[candidate.call_index] = note
         operations.append(
             origin="npc",
