@@ -23,6 +23,8 @@ def test_cases_have_five_single_calls_and_bounded_two_beat_case():
         ("actor_scene", 1),
         ("two_npc_natural", 7),
         ("two_npc_conversation", 14),
+        ("psych_escalation", 18),
+        ("psych_noop", 6),
     ]
 
 
