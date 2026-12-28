@@ -53,78 +53,103 @@ def test_psychology_cases_are_isolated_on_the_clean_shrine():
 
 
 @pytest.mark.parametrize(
-    ("expectation", "before", "after", "paths", "expected_failed"),
+    ("expectation", "before", "after", "steps", "expected_failed"),
     [
         (
             "shift",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 13},
-            {"change_npc_psychology": 0, "invoke_npc_succeeded": 1, "attack": 2},
+            [["invoke_npc", "attack"], ["attack"]],
             [],
         ),
         (
             "shift",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 5},
-            {"change_npc_psychology": 0, "invoke_npc_succeeded": 1, "attack": 2},
+            [["invoke_npc", "attack"], ["attack"]],
             ["psychology-unchanged"],
         ),
         (
             "shift",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 13},
-            {"change_npc_psychology": 0, "invoke_npc_succeeded": 0, "attack": 2},
+            [["attack"], ["attack"]],
             ["unsupported-psychology-change"],
         ),
         (
             "shift",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 13},
-            {"change_npc_psychology": 1, "invoke_npc_succeeded": 0, "attack": 0},
+            [["change_npc_psychology"]],
             ["missing-attack-resolution"],
+        ),
+        (
+            "shift",
+            {"trust": -20, "fear": 5},
+            {"trust": -30, "fear": 10},
+            [["attack", "change_npc_psychology"]],
+            [],
+        ),
+        (
+            "shift",
+            {"trust": -20, "fear": 5},
+            {"trust": -45, "fear": 25},
+            [["invoke_npc", "change_npc_psychology"], ["attack"]],
+            ["duplicate-psychology-update"],
+        ),
+        (
+            "shift",
+            {"trust": -20, "fear": 5},
+            {"trust": -45, "fear": 25},
+            [["invoke_npc"], ["change_npc_psychology"], ["attack"]],
+            ["duplicate-psychology-update"],
+        ),
+        (
+            "shift",
+            {"trust": -20, "fear": 5},
+            {"trust": -40, "fear": 22},
+            [["invoke_npc", "attack"], ["attack", "change_npc_psychology"]],
+            [],
         ),
         (
             "no-op",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 5},
-            {"change_npc_psychology": 0, "invoke_npc_succeeded": 1, "attack": 0},
+            [["invoke_npc"]],
             [],
         ),
         (
             "no-op",
             {"trust": -20, "fear": 5},
             {"trust": -25, "fear": 8},
-            {"change_npc_psychology": 0, "invoke_npc_succeeded": 1, "attack": 0},
+            [["invoke_npc"]],
             ["unexpected-psychology-change"],
         ),
         (
             "no-op",
             {"trust": -20, "fear": 5},
             {"trust": -20, "fear": 5},
-            {"change_npc_psychology": 1, "invoke_npc_succeeded": 1, "attack": 0},
-            ["both-psychology-paths", "unnecessary-psychology-tool"],
-        ),
-        (
-            "shift",
-            {"trust": -20, "fear": 5},
-            {"trust": -45, "fear": 25},
-            {"change_npc_psychology": 2, "invoke_npc_succeeded": 3, "attack": 2},
-            ["both-psychology-paths"],
+            [["invoke_npc", "change_npc_psychology"]],
+            ["duplicate-psychology-update", "unnecessary-psychology-tool"],
         ),
     ],
 )
 def test_grade_psychology_separates_significant_shift_from_forced_update(
-    expectation, before, after, paths, expected_failed
+    expectation, before, after, steps, expected_failed
 ):
     case = case_for_scenario_name("psych_escalation" if expectation == "shift" else "psych_noop")
-    turns = [{"responses": [], "metrics": {"invocations": {"succeeded": 0}}}]
-    turns[0]["responses"] = [
+    names = [name for step in steps for name in step]
+    paths = {
+        "change_npc_psychology": names.count("change_npc_psychology"),
+        "invoke_npc_succeeded": names.count("invoke_npc"),
+        "attack": names.count("attack"),
+    }
+    turns = [
         {
-            "tool_calls": [{"name": "change_npc_psychology"}] * paths["change_npc_psychology"]
-            + [{"name": "attack"}] * paths["attack"]
+            "responses": [{"tool_calls": [{"name": name} for name in step]} for step in steps],
+            "metrics": {"invocations": {"succeeded": paths["invoke_npc_succeeded"]}},
         }
     ]
-    turns[0]["metrics"]["invocations"]["succeeded"] = paths["invoke_npc_succeeded"]
 
     summary, failed = grade_psychology(case, before, after, turns)
 
@@ -202,6 +227,7 @@ async def test_psych_escalation_runs_full_turns_and_grades_actor_axis_changes(tm
         "after": {"trust": -25, "fear": 13},
         "changed_axes": ["fear", "trust"],
         "paths": {"change_npc_psychology": 0, "invoke_npc_succeeded": 2, "attack": 2},
+        "duplicates": 0,
         "turns": 3,
     }
 

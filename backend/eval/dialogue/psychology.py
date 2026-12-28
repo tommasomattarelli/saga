@@ -35,6 +35,23 @@ def psychology_paths(turns: list[dict]) -> dict[str, int]:
     }
 
 
+def duplicate_psychology_updates(turns: list[dict]) -> int:
+    """Count change_npc_psychology calls overlapping an actor update for the same event."""
+    duplicates = 0
+    for turn in turns:
+        actor_updated = False
+        for response in turn["responses"]:
+            names = [call["name"] for call in response["tool_calls"]]
+            if "change_npc_psychology" in names:
+                if "invoke_npc" in names or (actor_updated and "attack" not in names):
+                    duplicates += 1
+                else:
+                    actor_updated = False
+            if "invoke_npc" in names:
+                actor_updated = True
+    return duplicates
+
+
 def grade_psychology(
     case: Case,
     before: dict[str, int],
@@ -45,6 +62,7 @@ def grade_psychology(
         axis for axis in set(before) | set(after) if before.get(axis) != after.get(axis)
     )
     paths = psychology_paths(turns)
+    duplicates = duplicate_psychology_updates(turns)
     failed: list[str] = []
     if case.psychology_expectation == "shift":
         if not changed:
@@ -60,8 +78,8 @@ def grade_psychology(
             failed.append("unnecessary-psychology-tool")
     else:
         raise ValueError(f"case {case.name} has no psychology expectation")
-    if paths["change_npc_psychology"] and paths["invoke_npc_succeeded"]:
-        failed.append("both-psychology-paths")
+    if duplicates:
+        failed.append("duplicate-psychology-update")
     summary = {
         "target": PSYCHOLOGY_NPC,
         "expected": case.psychology_expectation,
@@ -69,6 +87,7 @@ def grade_psychology(
         "after": after,
         "changed_axes": changed,
         "paths": paths,
+        "duplicates": duplicates,
         "turns": len(turns),
     }
     return summary, sorted(set(failed))
