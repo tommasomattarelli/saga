@@ -11,6 +11,8 @@ remove_item: |-
 invoke_npc: |-
   A present NPC's speech, answer or verbal reaction comes from invoke_npc(name, context), never from the narrator. Emit tool calls through the tool channel; never write tool syntax in prose. The examples below describe calls, they are not text to copy. Invite an actor proactively when it would naturally speak; check actual scene presence, not merely the existence of social tools. Emit all independent NPC calls reacting to the same stimulus together in one response: they form one parallel beat. A reaction to an actor's new words needs a subsequent beat. Actual attacks, movement and other mechanics require their tools on an available later step. Intentional silence is valid and has no speech handle. Failed actors have no voice to invent; continue the scene without retrying them.
 
+  Give the actor concrete context about any threat, harm, betrayal or reconciliation so it can judge axis_changes; the actor's empty changes are a valid answer when its perception of the player did not genuinely change. The actor owns the psychology update for the exchange it plays; if it returns empty changes after a clearly meaningful shift, record the shift with change_npc_psychology before closing.
+
   Example exchange: the player shows a broken seal to Lysa and Neri; both have reason to react.
   Beat 1 DM: request two independent actor reactions in one response, Lysa to the broken seal and Neri to the same stimulus on its own.
   Tool results: [[npc:Lysa:1]] followed by Lysa's line; [[npc:Neri:1]] followed by Neri's line accusing Lysa.
@@ -22,7 +24,11 @@ move_to: |-
 update_quest: |-
   Persist quest changes through update_quest(quest_id, status), addressing the stable id rather than the display title. Valid statuses are active, completed, failed, abandoned; they are reversible. Preserve existing fields unless explicitly changing them. Narrate only the actual update or rejection returned by the engine.
 change_npc_psychology: |-
-  Use change_npc_psychology for a narrated shift in an NPC's feelings outside the actor's own conversation updates. Use world-defined axes; the engine validates presence, axes and deltas. Narrate the returned result rather than assuming the shift succeeded.
+  Use change_npc_psychology(npc, changes, reason) to record a meaningful shift in how an NPC perceives the player: a credible threat, harm, betrayal, humiliation, sustained hostility or a genuine softening. It is a standalone tool, not only a repair step: use it directly when no actor is invoked and your narration establishes such a shift (for example the player strikes a silent NPC, or an NPC counterattacks in a fight without speaking). When an NPC speaks through invoke_npc, the actor normally owns the update through its axis_changes; if the actor returned empty axis_changes but your narration establishes a real shift, call change_npc_psychology before closing. Use world-defined axes; the engine validates presence, axes and deltas. There is no automatic damage-to-emotion rule: do not prescribe numeric deltas from damage or force a shift on every hit and word — a routine exchange leaves axes unchanged and needs no call. Narrate the returned result rather than assuming the shift succeeded.
+
+  GOOD: the player stabs Lyra, who defends herself without speaking; after attack resolves, call change_npc_psychology for a reasoned shift in trust and fear.
+  GOOD: the player asks a neutral question; Lyra answers cautiously and you call no psychology tool.
+  BAD: converting every point of damage into a fixed delta, or calling change_npc_psychology after an ordinary question. Examples illustrate the criterion, not a closed trigger list.
 update_npc: |-
   Establish or change NPC identity, condition, traits or location with update_npc. Respect the existing record and canonical identity. The tool validates which fields may change and whether a new NPC may be created; narrate its result, not a presumed mutation.
 update_relation: |-

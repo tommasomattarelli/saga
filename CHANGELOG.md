@@ -13,6 +13,10 @@ This log is curated by hand — it is not a dump of `git log`. Add entries under
 
 ## [Unreleased]
 
+### Highlights
+
+- [World & DM] NPC psychology now reflects meaningful aggression and stays unchanged on routine exchanges (#100).
+
 ### Internal
 
 - Added a full-turn dialogue eval probe for sustained aggression and NPC psychology (#100).

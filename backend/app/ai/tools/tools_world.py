@@ -202,8 +202,14 @@ class ChangeNpcPsychology(DmTool):
     @classmethod
     def tool_description(cls) -> str:
         return (
-            "Shift an NPC's psychology axes toward the player after a meaningful "
-            "interaction. Axes are defined by the world (see the scene block)."
+            "Shift an NPC's psychology axes toward the player after a meaningful change in "
+            "how the NPC perceives the player (credible threat, harm, betrayal, humiliation, "
+            "sustained hostility or a real softening). Standalone tool: use it directly "
+            "without invoking an actor — e.g. a silent or non-invoked NPC in a fight — "
+            "and also when an invoked actor returned empty axis_changes but the narrated "
+            "events clearly establish a shift. A routine exchange needs no call and leaves axes "
+            "unchanged; there is no automatic damage-to-emotion rule. Axes are defined by "
+            "the world (see the scene block); the engine validates presence, axes and deltas."
         )
 
     def execute(self, world_state: dict, char_data: dict) -> ToolResult:

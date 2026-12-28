@@ -83,10 +83,12 @@ class InvokeNpc(DmTool):
     @classmethod
     def tool_description(cls) -> str:
         return (
-            "Invite an NPC's spoken lines, intentional silence or descriptive action/intention. "
-            "Emit all independent NPC calls together in one response (one beat). Dependent "
-            "reactions belong to a later beat. Copy the returned placement handles into "
-            "your next narration; actions do not themselves execute mechanics."
+            "Invite an NPC's spoken lines, intentional silence or descriptive action/intention, "
+            "plus any axis_changes caused by this exchange (empty when the NPC's perception "
+            "of the player has not genuinely changed). Emit all independent NPC calls "
+            "together in one response (one beat). Dependent reactions belong to a later beat. "
+            "Copy the returned placement handles into your next narration; actions do not "
+            "themselves execute mechanics."
         )
 
     @classmethod
