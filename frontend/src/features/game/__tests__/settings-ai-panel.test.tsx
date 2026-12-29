@@ -1014,8 +1014,7 @@ describe("SettingsAiPanel", () => {
 
     await waitFor(() => {
       const late = queryClient.getQueryData(settingsQueryKey("u1")) as
-        | { generation_model: string }
-        | undefined;
+        { generation_model: string } | undefined;
       expect(late?.generation_model).toBe("gpt-late");
     });
     const cached = queryClient.getQueryData(settingsQueryKey("u2")) as {

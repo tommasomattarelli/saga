@@ -16,8 +16,10 @@ from app.core.dm.dialogue_composition import (
 from app.core.dm.npc_context import NPCBeat, PublicNPCResult
 from app.core.npc.dialogue_markers import RESERVED_MARKER, strip_markers
 from app.core.npc.npc_resolver import npcs_at_current_location, resolve_npc
+from eval.dialogue.cases import case_for_scenario_name
 from eval.dialogue.conversation import run_conversation
 from eval.dialogue.pipeline import run_pipeline
+from eval.dialogue.psychology import run_psychology_case
 from eval.dialogue.requests import SuiteProvider
 from eval.probes.actor_probe import actor_arguments
 from eval.probes.probes import PROBES_BY_NAME, grade, language
@@ -32,6 +34,8 @@ async def run_case(
     config: ModelConfig,
     user_id: uuid.UUID,
 ) -> tuple[dict, list[str]]:
+    if case_for_scenario_name(sc.name).psychology_expectation is not None:
+        return await run_psychology_case(sc, trace, config, user_id)
     if case == "two_npc_conversation":
         return await run_conversation(sc, trace, config, user_id)
     if case in {"two_npc_two_beat", "two_npc_natural"}:

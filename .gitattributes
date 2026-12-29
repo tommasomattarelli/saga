@@ -10,3 +10,6 @@
 *.woff binary
 *.woff2 binary
 *.pdf binary
+
+# Auto generated
+package-lock.json linguist-generated=true

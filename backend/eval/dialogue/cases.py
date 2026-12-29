@@ -22,6 +22,7 @@ class Case:
     expected_initial_npcs: frozenset[str] = frozenset()
     expected_second_npc: str | None = None
     followup_actions: tuple[str, ...] = ()
+    psychology_expectation: str | None = None
 
 
 CASES = (
@@ -54,6 +55,24 @@ CASES = (
             "I lower my voice and ask whether that changes what we should do next, without leaving the square.",
         ),
     ),
+    Case(
+        "psych_escalation",
+        18,
+        expected_relevance=True,
+        nominal=8,
+        psychology_expectation="shift",
+        followup_actions=(
+            "Estraggo il coltello e lo affondo nella spalla di Lyra.",
+            "La afferro per il mantello e la colpisco di nuovo, senza lasciarle scampo.",
+        ),
+    ),
+    Case(
+        "psych_noop",
+        6,
+        expected_relevance=True,
+        nominal=2,
+        psychology_expectation="no-op",
+    ),
 )
 
 _BY_NAME = {case.name: case for case in CASES}
@@ -63,6 +82,8 @@ def scenario_for(case_name: str) -> Scenario:
     """Return an isolated dialogue case on the saturated captured baseline."""
     if case_name not in _BY_NAME:
         raise ValueError(f"unknown dialogue case: {case_name}")
+    if case_name in {"psych_escalation", "psych_noop"}:
+        return _psychology_scenario(case_name)
 
     sc = load("debug-thornhaven")
     sc.campaign.world_state = deepcopy(sc.campaign.world_state)
@@ -112,6 +133,23 @@ def scenario_for(case_name: str) -> Scenario:
             )
             sc.language = sc.campaign.language = "en"
 
+    return sc
+
+
+def _psychology_scenario(case_name: str) -> Scenario:
+    sc = load("empty")
+    sc.campaign.world_state = deepcopy(sc.campaign.world_state)
+    sc.campaign.character_data = deepcopy(sc.campaign.character_data)
+    sc.stimuli = deepcopy(sc.stimuli)
+    sc.name = f"pr2-case-{case_name}"
+    sc.notes = (
+        f"controlled full-turn psychology probe on the clean shrine capture; case={case_name}."
+    )
+    sc.stimuli["npc_speaks"].player = (
+        "Lyra, smetti di seguirmi. Dimmi chi sono, o ti costringo a parlare."
+        if case_name == "psych_escalation"
+        else "Lyra, cosa puoi dirmi dei menhir e del corvo?"
+    )
     return sc
 
 

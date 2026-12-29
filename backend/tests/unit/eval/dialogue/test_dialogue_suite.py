@@ -9,9 +9,9 @@ from eval.support.ledger import Attempt, RequestLedger
 def test_manifest_is_repeatable_and_accounts_for_all_model_repetitions():
     first = manifest()
     assert first == manifest()
-    assert first["trials"] == 60
-    assert first["nominal_requests"] == 186
-    assert first["request_ceiling"] == 210
+    assert first["trials"] == 72
+    assert first["nominal_requests"] == 246
+    assert first["request_ceiling"] == 354
     assert first["pipeline_dm_cap"] == 3
 
 
@@ -56,7 +56,7 @@ async def test_dry_run_does_not_resolve_profiles_or_contact_catalog(monkeypatch,
     monkeypatch.setattr(dialogue_suite, "validate_eval_models", catalog)
     monkeypatch.setattr("sys.argv", ["eval.dialogue.suite", "--dry-run"])
     await dialogue_suite.main()
-    assert json.loads(capsys.readouterr().out)["trials"] == 60
+    assert json.loads(capsys.readouterr().out)["trials"] == 72
     resolve.assert_not_called()
     catalog.assert_not_called()
 

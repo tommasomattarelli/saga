@@ -267,14 +267,12 @@ describe("SettingsEmbeddingIndex", () => {
     await waitFor(() => {
       const userId = useAuthStore.getState().user?.id ?? null;
       const late = queryClient.getQueryData(embeddingIndexQueryKey(userId, "c1")) as
-        | { active?: { model?: string } }
-        | undefined;
+        { active?: { model?: string } } | undefined;
       expect(late?.active?.model).toBe("late-a");
     });
     const userId = useAuthStore.getState().user?.id ?? null;
     const other = queryClient.getQueryData(embeddingIndexQueryKey(userId, "c2")) as
-      | { active?: { model?: string } }
-      | undefined;
+      { active?: { model?: string } } | undefined;
     expect(other?.active?.model).not.toBe("late-a");
   });
 

@@ -136,6 +136,7 @@ def manifest(
                             "expected_second_npc": by_name[name].expected_second_npc,
                             "actor_scene_context": name == "actor_scene",
                             "followup_actions": by_name[name].followup_actions,
+                            "psychology_expectation": by_name[name].psychology_expectation,
                         },
                     }
                 ),
