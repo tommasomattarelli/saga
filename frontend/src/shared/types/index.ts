@@ -139,12 +139,7 @@ export type DiceOutcome =
   | "critical_success";
 
 export type DifficultyLevel =
-  | "trivial"
-  | "easy"
-  | "normal"
-  | "hard"
-  | "very_hard"
-  | "near_impossible";
+  "trivial" | "easy" | "normal" | "hard" | "very_hard" | "near_impossible";
 
 export interface DiceRollResult {
   expression: string;

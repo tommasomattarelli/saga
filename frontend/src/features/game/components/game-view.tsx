@@ -131,8 +131,7 @@ export default function GameView() {
   }
 
   const clock = campaign.world_state?.clock as
-    | { current_day?: number; time_of_day?: string }
-    | undefined;
+    { current_day?: number; time_of_day?: string } | undefined;
   const location = campaign.world_state?.location as string | undefined;
 
   const panels = [
